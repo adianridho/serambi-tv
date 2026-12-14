@@ -44,7 +44,7 @@ public class JadwalDream extends DreamService {
     private ImageView background;
     private final List<String> photos = new ArrayList<>();
     private File ownPhotos;
-    private LinearLayout page;
+    private LinearLayout page, row;
     private TextView clock, date, countdown, events;
     private Typeface font;
     private Schedule schedule;
@@ -72,7 +72,7 @@ public class JadwalDream extends DreamService {
         clock = text(page, 130, Color.WHITE, 400);
         date = text(page, 20, Color.LTGRAY, 300);
 
-        LinearLayout row = new LinearLayout(this);
+        row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(32), 0, 0);
         for (int i = 0; i < 6; i++) {
@@ -187,7 +187,7 @@ public class JadwalDream extends DreamService {
             updateMinute(now);
             if (video == null) showPhoto(System.currentTimeMillis() / 60000);
         }
-        Schedule.Next next = schedule.next(now);
+        Schedule.Next next = ibadah() ? schedule.next(now) : null;
         if (next == null) {
             countdown.setText("");
             return;
@@ -209,6 +209,16 @@ public class JadwalDream extends DreamService {
 
     private void updateMinute(LocalDateTime now) {
         clock.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
+        // Mode Umum: hanya jam, tanggal, dan foto.
+        boolean ibadah = ibadah();
+        row.setVisibility(ibadah ? View.VISIBLE : View.GONE);
+        countdown.setVisibility(ibadah ? View.VISIBLE : View.GONE);
+        events.setVisibility(ibadah ? View.VISIBLE : View.GONE);
+        if (!ibadah) {
+            date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID"))));
+            geser();
+            return;
+        }
         String city = Updater.prefs(this).getString("kabko", "");
         date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID")))
                 + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this))
@@ -234,9 +244,18 @@ public class JadwalDream extends DreamService {
             cards[i].setScaleX(on ? 1.08f : 1f);
             cards[i].setScaleY(on ? 1.08f : 1f);
         }
-        // Digeser sedikit tiap menit agar layar tidak membekas.
+        geser();
+    }
+
+    // Digeser sedikit tiap menit agar layar tidak membekas.
+    private void geser() {
         page.setTranslationX(dp(minute % 5 * 4 - 8));
         page.setTranslationY(dp(minute % 3 * 6 - 6));
+    }
+
+    private boolean ibadah() {
+        Mode mode = Mode.saved(this);
+        return mode != null && mode.azan();
     }
 
     private TextView text(LinearLayout parent, int size, int color, int weight) {

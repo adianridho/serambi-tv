@@ -72,6 +72,8 @@ public class WatchService extends AccessibilityService {
     private void check() {
         // Hanya saat TV menyala; TV tidak dibangunkan.
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
+        Mode mode = Mode.saved(this);
+        if (mode == null || !mode.azan()) return;
         // TV yang menyala terus tetap diperbarui tiap 6 jam.
         if (System.currentTimeMillis() - lastUpdate > 6 * 3600_000L) refresh();
         long modified = Updater.file(this).lastModified();
