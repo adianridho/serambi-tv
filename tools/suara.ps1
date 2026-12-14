@@ -4,6 +4,7 @@ if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:
 $s = "${Ip}:5555"
 $tujuan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
 adb connect $s | Out-Null
+if (-not "$(adb -s $s shell pm path id.serambitv.azan)".Trim()) { throw "Serambi TV belum terpasang di TV. Pasang dulu dengan install.ps1." }
 adb -s $s shell mkdir -p "$tujuan/subuh"
 foreach ($f in Get-ChildItem $Folder -File -Filter *.mp3) { adb -s $s push $f.FullName "$tujuan/$($f.Name)" | Out-Null }
 $dirSubuh = Join-Path $Folder $Subuh

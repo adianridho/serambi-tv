@@ -4,6 +4,8 @@
 set -uo pipefail
 IP="${1:?pakai: catat.sh <ip-tv>}"
 DIR="$(cd "$(dirname "$0")" && pwd)"; S="$IP:5555"
+# Tanpa aplikasi, folder buatan adb kelak tidak bisa dibaca aplikasi.
+[ -n "$(adb -s "$S" shell pm path id.serambitv.azan </dev/null | tr -d '\r')" ] || exit 0
 isi() { [ -f "$DIR/$1-$IP.txt" ] && tr -d '\r' < "$DIR/$1-$IP.txt" | awk 'NF'; }
 TMP="$(mktemp)"
 {

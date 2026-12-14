@@ -5,7 +5,8 @@ $s = "${Ip}:5555"
 adb connect $s | Out-Null
 function Baca($nama) { $f = "$PSScriptRoot\$nama-$Ip.txt"; if (Test-Path $f) { @(Get-Content $f); Remove-Item $f } }
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
-foreach ($p in 'com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx', 'com.google.android.leanbacklauncher') { adb -s $s shell pm enable $p 2>$null | Out-Null }
+$asal = @(if (Test-Path "$PSScriptRoot\beranda-$Ip.txt") { ("$(@(Get-Content "$PSScriptRoot\beranda-$Ip.txt")[0])" -split '/')[0].Trim() }) | Where-Object { $_ }
+foreach ($p in @('com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx', 'com.google.android.leanbacklauncher', 'com.mitv.tvhome.atv') + $asal) { adb -s $s shell pm enable $p 2>$null | Out-Null }
 $a = @(Baca 'nilai-awal')
 if ($a.Count) {
     if ($a[0] -eq 'null' -or -not $a[0]) { adb -s $s shell settings delete secure enabled_accessibility_services }

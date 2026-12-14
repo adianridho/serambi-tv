@@ -6,7 +6,8 @@ sh_tv() { adb -s "$S" shell "$@" </dev/null | tr -d '\r'; }
 baris() { sed -n "$2p" "$DIR/$1-$IP.txt" 2>/dev/null | tr -d '\r'; }
 adb connect "$S" >/dev/null
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
-for p in com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.google.android.leanbacklauncher; do sh_tv pm enable "$p" >/dev/null 2>&1; done
+asal="$(baris beranda 1 | cut -d/ -f1)"
+for p in com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.google.android.leanbacklauncher com.mitv.tvhome.atv $asal; do sh_tv pm enable "$p" >/dev/null 2>&1; done
 if [ -f "$DIR/nilai-awal-$IP.txt" ]; then
   lama="$(baris nilai-awal 1)"; on="$(baris nilai-awal 2)"
   if [ -z "$lama" ] || [ "$lama" = null ]; then sh_tv settings delete secure enabled_accessibility_services

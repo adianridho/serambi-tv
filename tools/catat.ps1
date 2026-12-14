@@ -2,6 +2,8 @@
 param([Parameter(Mandatory)][string]$Ip)
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
+# Tanpa aplikasi, folder buatan adb kelak tidak bisa dibaca aplikasi.
+if (-not "$(adb -s $s shell pm path id.serambitv.azan)".Trim()) { return }
 function Isi($nama) { $f = "$PSScriptRoot\$nama-$Ip.txt"; if (Test-Path $f) { @(Get-Content $f | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } }
 $baris = @()
 Isi 'dimatikan' | ForEach-Object { $baris += "paket $_" }
