@@ -62,4 +62,12 @@ Dipakai apa adanya selain diperkecil; lisensi tiap foto berlaku, bukan MIT. Nama
 ## Suara tanda
 
 - res/raw/bel.mp3: dibuat sendiri untuk proyek ini.
-- Ucapan imsak dan berbuka: dibuat dengan ElevenLabs oleh pemilik proyek. Tidak disertakan di repo dan tidak berlisensi MIT.
+- Ucapan imsak dan berbuka: dibuat dengan ElevenLabs oleh pemilik proyek. Berkasnya tidak disertakan di repo, ikut di dalam APK rilis, dan tidak berlisensi MIT.
+
+## Rekaman azan (suara-azan/)
+
+Dari https://islamiques.net/download-mp3-adzan-merdu/, tanpa tujuan komersial, **tidak** berlisensi MIT. Permintaan penghapusan: lihat suara-azan/SUMBER.md.
+
+## Tangkapan layar (docs/gambar)
+
+Menampilkan foto latar yang tercantum di atas, dengan lisensinya masing-masing.
