@@ -11,4 +11,5 @@ if (Test-Path $simpan) {
 }
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
 adb -s $s shell pm enable com.google.android.tvlauncher
+adb -s $s shell settings put secure screensaver_components com.google.android.backdrop/.Backdrop
 adb -s $s uninstall id.serambitv.azan
