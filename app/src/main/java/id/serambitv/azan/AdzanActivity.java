@@ -20,6 +20,10 @@ public class AdzanActivity extends Activity {
     private Runnable restoreVolume;
     private boolean jeda;
 
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(Bahasa.wrap(base));
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -29,10 +33,12 @@ public class AdzanActivity extends Activity {
         v.setTextColor(Color.WHITE);
         v.setTextSize(48);
         String name = getIntent().getStringExtra("prayer");
-        String title = "Waktu " + (name == null ? "salat" : name.charAt(0) + name.substring(1).toLowerCase(java.util.Locale.ROOT));
         boolean imsak = "IMSAK".equals(name);
-        if (imsak) title += "\nSelesaikan sahur";
-        else if ("MAGHRIB".equals(name) && getIntent().getBooleanExtra("ramadan", false)) title = "Selamat berbuka puasa\n" + title;
+        String title = name == null ? getString(R.string.waktu_salat) : getString(R.string.waktu, imsak ? getString(R.string.imsak)
+                : getResources().getStringArray(R.array.salat)[Schedule.Prayer.valueOf(name).ordinal()]);
+        if (imsak) title += "\n" + getString(R.string.selesai_sahur);
+        else if ("MAGHRIB".equals(name) && getIntent().getBooleanExtra("ramadan", false))
+            title = getString(R.string.selamat_berbuka) + "\n" + title;
         v.setText(title);
         setContentView(v);
 

@@ -16,8 +16,8 @@ final class Volume {
         return Updater.prefs(c).getInt("volume", FOLLOW_TV);
     }
 
-    static String label(int percent) {
-        return percent == FOLLOW_TV ? "Ikuti volume TV" : percent + "%";
+    static String label(Context c, int percent) {
+        return percent == FOLLOW_TV ? c.getString(R.string.ikut_volume) : percent + "%";
     }
 
     /** Pasang volume azan; hasilnya dijalankan untuk mengembalikan volume semula. */

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="label_azan">Serambi TV (automatic adhan)</string>
+    <string name="label_saver">Serambi TV - Prayer times</string>
+    <string name="imsak">Imsak</string>
+    <string name="berbuka">Iftar</string>
+    <string name="menuju">"Until %1$s  %2$s"</string>
+    <string name="waktu">Time for %1$s</string>
+    <string name="waktu_salat">Prayer time</string>
+    <string name="selesai_sahur">Finish your suhoor</string>
+    <string name="selamat_berbuka">Enjoy your iftar</string>
+    <string name="lokasi_belum">No location selected</string>
+    <string name="momen_hari_ini">Today is %1$s</string>
+    <string name="judul_azan">Serambi TV — Adhan settings</string>
+    <string name="peringatan_layanan">WARNING: automatic adhan is off. Press to turn it on in Accessibility</string>
+    <string name="lokasi">Location: %1$s</string>
+    <string name="lokasi_kosong">Location: not selected</string>
+    <string name="bawaan">Built-in (KLCC)</string>
+    <string name="baris_suara">%1$s: %2$s</string>
+    <string name="azan_nama">%1$s adhan</string>
+    <string name="volume_azan">Adhan volume</string>
+    <string name="volume_isi">Adhan volume: %1$s</string>
+    <string name="ikut_volume">Follow TV volume</string>
+    <string name="hijriah_isi">Hijri date: %1$s</string>
+    <string name="hijriah_judul">Today’s Hijri date</string>
+    <string name="latar_isi">Screensaver background: %1$s</string>
+    <string name="latar_judul">Screensaver background</string>
+    <string name="video_tidak_ada">That video is not on the TV yet</string>
+    <string name="remote_aktif">Phone remote: on</string>
+    <string name="remote_mati">Phone remote: off</string>
+    <string name="remote_judul">Phone remote</string>
+    <string name="remote_penjelasan">The phone remote is off. When on, a phone on the same Wi-Fi can control the TV with a PIN.</string>
+    <string name="remote_buka">Open in your phone browser (same Wi-Fi):\n%1$s\n\nPIN: %2$s\n\nArrow and OK buttons need permission once: choose Allow buttons, then tick \"Always allow\" in the TV dialog.</string>
+    <string name="tanpa_jaringan">The TV is not connected to a network</string>
+    <string name="matikan">Turn off</string>
+    <string name="aktifkan">Turn on</string>
+    <string name="tutup">Close</string>
+    <string name="izinkan_tombol">Allow buttons</string>
+    <string name="menunggu_izin">Waiting for permission on the TV...</string>
+    <string name="tombol_diizinkan">Remote buttons allowed</string>
+    <string name="belum_diizinkan">Not allowed yet</string>
+    <string name="hari_ini">"Today  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSource: Bimas Islam, Indonesia"</string>
+    <string name="pilih_lokasi">Choose a location so the adhan can play</string>
+    <string name="jadwal_belum">Schedule not downloaded yet. Check the internet.</string>
+    <string name="gagal_bimas">Cannot reach Bimas Islam</string>
+    <string name="provinsi">Province</string>
+    <string name="kota">Regency/City</string>
+    <string name="mengunduh">Downloading schedule...</string>
+    <string name="tersimpan">Schedule saved</string>
+    <string name="gagal_unduh">Schedule download failed</string>
+    <string name="simpan">Save</string>
+    <string name="batal">Cancel</string>
+    <string-array name="salat">
+        <item>Fajr</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Maghrib</item>
+        <item>Isha</item>
+    </string-array>
+    <string-array name="momen">
+        <item>Islamic New Year</item>
+        <item>Mawlid</item>
+        <item>Isra and Miraj</item>
+        <item>Nuzul al-Quran</item>
+        <item>Eid al-Fitr</item>
+        <item>Eid al-Adha</item>
+    </string-array>
+    <string-array name="latar_pilihan">
+        <item>Mosque photos</item>
+        <item>Campfire video</item>
+        <item>Waterfall video</item>
+        <item>Aquarium video</item>
+    </string-array>
+    <string-array name="bulan_hijriah">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Awwal</item>
+        <item>Jumada al-Thani</item>
+        <item>Rajab</item>
+        <item>Sha’ban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qadah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
+    <string-array name="hari_islam">
+        <item>Ithnayn</item>
+        <item>Thulatha</item>
+        <item>Arbia</item>
+        <item>Khamis</item>
+        <item>Jumuah</item>
+        <item>Sabt</item>
+        <item>Ahad</item>
+    </string-array>
+    <plurals name="momen_lagi">
+        <item quantity="one">%1$s in %2$d day</item>
+        <item quantity="other">%1$s in %2$d days</item>
+    </plurals>
+    <plurals name="ramadan_lagi">
+        <item quantity="one">Ramadan in %1$d day</item>
+        <item quantity="other">Ramadan in %1$d days</item>
+    </plurals>
+</resources>

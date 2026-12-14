@@ -22,6 +22,10 @@ public class MainActivity extends Activity {
     private Runnable restoreVolume;
     private File root;
 
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(Bahasa.wrap(base));
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         root = soundRoot(this);
@@ -46,18 +50,18 @@ public class MainActivity extends Activity {
     private void draw(int focused) {
         box.removeAllViews();
         TextView title = new TextView(this);
-        title.setText("Serambi TV — Pengaturan azan");
+        title.setText(R.string.judul_azan);
         title.setTextColor(Color.WHITE);
         title.setTextSize(28);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
         if (!serviceOn()) {
-            Button fix = button("PERINGATAN: azan otomatis mati. Tekan untuk menyalakan di Aksesibilitas");
+            Button fix = button(getString(R.string.peringatan_layanan));
             fix.setTextColor(Color.rgb(255, 196, 107));
             fix.setOnClickListener(v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         }
         Button place = button(Updater.prefs(this).getString("kabko", "").isEmpty()
-                ? "Lokasi: belum dipilih" : "Lokasi: " + Updater.prefs(this).getString("kabko", ""));
+                ? getString(R.string.lokasi_kosong) : getString(R.string.lokasi, Updater.prefs(this).getString("kabko", "")));
         place.setOnClickListener(v -> pickProvince());
         if (focused < 0) place.requestFocus();
         TextView today = new TextView(this);
@@ -68,22 +72,22 @@ public class MainActivity extends Activity {
         SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
         for (Schedule.Prayer p : Schedule.Prayer.values()) {
             File f = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
-            String name = p.name().charAt(0) + p.name().substring(1).toLowerCase(java.util.Locale.ROOT);
-            Button b = button(name + ": " + (f == null ? "Bawaan (KLCC)" : Sounds.label(f.getName())));
+            String name = getResources().getStringArray(R.array.salat)[p.ordinal()];
+            Button b = button(getString(R.string.baris_suara, name, f == null ? getString(R.string.bawaan) : Sounds.label(f.getName())));
             b.setOnClickListener(v -> pick(p, name));
             if (p.ordinal() == focused) b.requestFocus();
         }
-        Button volume = button("Volume azan: " + Volume.label(Volume.saved(this)));
+        Button volume = button(getString(R.string.volume_isi, Volume.label(this, Volume.saved(this))));
         volume.setOnClickListener(v -> pickVolume());
         if (focused == Schedule.Prayer.values().length) volume.requestFocus();
-        Button hijri = button("Tanggal Hijriah: " + Hijri.label(java.time.LocalDate.now(
-                Kemenag.zone(Updater.prefs(this).getString("prov", ""))), Hijri.saved(this)));
+        Button hijri = button(getString(R.string.hijriah_isi, Hijri.label(java.time.LocalDate.now(
+                Kemenag.zone(Updater.prefs(this).getString("prov", ""))), Hijri.saved(this), bulan())));
         hijri.setOnClickListener(v -> pickHijri());
         if (focused == Schedule.Prayer.values().length + 1) hijri.requestFocus();
-        Button latar = button("Latar screensaver: " + Latar.label(Latar.saved(this)));
+        Button latar = button(getString(R.string.latar_isi, Latar.label(this, Latar.saved(this))));
         latar.setOnClickListener(v -> pickLatar());
         if (focused == Schedule.Prayer.values().length + 2) latar.requestFocus();
-        Button remote = button("Remote HP: " + (Remote.enabled(this) ? "aktif" : "mati"));
+        Button remote = button(getString(Remote.enabled(this) ? R.string.remote_aktif : R.string.remote_mati));
         remote.setOnClickListener(v -> pickRemote());
         if (focused == Schedule.Prayer.values().length + 3) remote.requestFocus();
     }
@@ -116,14 +120,18 @@ public class MainActivity extends Activity {
         for (String line : Updater.read(this).split("\n")) {
             String[] f = line.split(",");
             if (f.length >= 6 && f[0].equals(day)) {
-                return "Hari ini  Subuh " + f[1] + "  Dzuhur " + f[2] + "  Ashar " + f[3]
-                        + "  Maghrib " + f[4] + "  Isya " + f[5] + "\nSumber: Bimas Islam Kemenag";
+                String[] salat = getResources().getStringArray(R.array.salat);
+                return getString(R.string.hari_ini, salat[0], f[1], salat[1], f[2], salat[2], f[3], salat[3], f[4], salat[4], f[5]);
             }
         }
-        return prov.isEmpty() ? "Pilih lokasi agar azan berbunyi" : "Jadwal belum terunduh. Periksa internet.";
+        return getString(prov.isEmpty() ? R.string.pilih_lokasi : R.string.jadwal_belum);
     }
 
     private interface Fetch { List<Kemenag.Item> run() throws Exception; }
+
+    private String[] bulan() {
+        return getResources().getStringArray(R.array.bulan_hijriah);
+    }
 
     private void choose(String title, Fetch fetch, java.util.function.Consumer<Kemenag.Item> then) {
         new Thread(() -> {
@@ -137,26 +145,26 @@ public class MainActivity extends Activity {
                             .setItems(names, (d, i) -> then.accept(items.get(i))).show();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> toast("Tidak bisa menghubungi Bimas Islam"));
+                runOnUiThread(() -> toast(getString(R.string.gagal_bimas)));
             }
         }).start();
     }
 
     private void pickProvince() {
-        choose("Provinsi", Kemenag::provinces, p ->
-                choose("Kabupaten/Kota", () -> Kemenag.cities(p.id), k -> save(p.name, k.name)));
+        choose(getString(R.string.provinsi), Kemenag::provinces, p ->
+                choose(getString(R.string.kota), () -> Kemenag.cities(p.id), k -> save(p.name, k.name)));
     }
 
     private void save(String prov, String city) {
         Updater.prefs(this).edit().putString("prov", prov).putString("kabko", city).commit();
         Updater.file(this).delete();
         draw(-1);
-        toast("Mengunduh jadwal...");
+        toast(getString(R.string.mengunduh));
         new Thread(() -> {
             boolean ok = Updater.update(getApplicationContext());
             runOnUiThread(() -> {
                 draw(-1);
-                toast(ok ? "Jadwal tersimpan" : "Jadwal gagal diunduh");
+                toast(getString(ok ? R.string.tersimpan : R.string.gagal_unduh));
             });
         }).start();
     }
@@ -170,20 +178,20 @@ public class MainActivity extends Activity {
         File dir = Sounds.dir(root, p);
         List<String> files = Sounds.list(dir);
         String[] labels = new String[files.size() + 1];
-        labels[0] = "Bawaan (KLCC)";
+        labels[0] = getString(R.string.bawaan);
         for (int i = 0; i < files.size(); i++) labels[i + 1] = Sounds.label(files.get(i));
         File now = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
         final int[] sel = { now == null ? 0 : files.indexOf(now.getName()) + 1 };
 
         new AlertDialog.Builder(this)
-                .setTitle("Azan " + name)
+                .setTitle(getString(R.string.azan_nama, name))
                 .setSingleChoiceItems(labels, sel[0], (d, i) -> {
                     sel[0] = i;
                     play(i == 0 ? null : new File(dir, files.get(i - 1)));
                 })
-                .setPositiveButton("Simpan", (d, w) -> prefs.edit().putString("suara_" + p,
+                .setPositiveButton(R.string.simpan, (d, w) -> prefs.edit().putString("suara_" + p,
                         sel[0] == 0 ? Sounds.BUILT_IN : files.get(sel[0] - 1)).apply())
-                .setNegativeButton("Batal", null)
+                .setNegativeButton(R.string.batal, null)
                 .setOnDismissListener(d -> { stop(); draw(p.ordinal()); })
                 .show();
     }
@@ -192,21 +200,21 @@ public class MainActivity extends Activity {
         String[] labels = new String[Volume.CHOICES.length];
         int current = 0;
         for (int i = 0; i < labels.length; i++) {
-            labels[i] = Volume.label(Volume.CHOICES[i]);
+            labels[i] = Volume.label(this, Volume.CHOICES[i]);
             if (Volume.CHOICES[i] == Volume.saved(this)) current = i;
         }
         final int[] sel = { current };
         new AlertDialog.Builder(this)
-                .setTitle("Volume azan")
+                .setTitle(R.string.volume_azan)
                 .setSingleChoiceItems(labels, current, (d, i) -> {
                     sel[0] = i;
                     // Contoh bunyi pada volume yang dipilih.
                     play(null);
                     restoreVolume = Volume.apply(this, Volume.CHOICES[i]);
                 })
-                .setPositiveButton("Simpan", (d, w) ->
+                .setPositiveButton(R.string.simpan, (d, w) ->
                         Updater.prefs(this).edit().putInt("volume", Volume.CHOICES[sel[0]]).apply())
-                .setNegativeButton("Batal", null)
+                .setNegativeButton(R.string.batal, null)
                 .setOnDismissListener(d -> { stop(); draw(Schedule.Prayer.values().length); })
                 .show();
     }
@@ -214,9 +222,9 @@ public class MainActivity extends Activity {
     private void pickHijri() {
         java.time.LocalDate today = java.time.LocalDate.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
         String[] labels = new String[Hijri.CORRECTIONS.length];
-        for (int i = 0; i < labels.length; i++) labels[i] = Hijri.label(today, Hijri.CORRECTIONS[i]);
+        for (int i = 0; i < labels.length; i++) labels[i] = Hijri.label(today, Hijri.CORRECTIONS[i], bulan());
         new AlertDialog.Builder(this)
-                .setTitle("Tanggal Hijriah hari ini")
+                .setTitle(R.string.hijriah_judul)
                 .setSingleChoiceItems(labels, Hijri.saved(this) + 2, (d, i) -> {
                     Updater.prefs(this).edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
                     d.dismiss();
@@ -228,10 +236,10 @@ public class MainActivity extends Activity {
     private void pickLatar() {
         int current = java.util.Arrays.asList(Latar.IDS).indexOf(Latar.saved(this));
         new AlertDialog.Builder(this)
-                .setTitle("Latar screensaver")
-                .setSingleChoiceItems(Latar.LABELS, Math.max(0, current), (d, i) -> {
+                .setTitle(R.string.latar_judul)
+                .setSingleChoiceItems(R.array.latar_pilihan, Math.max(0, current), (d, i) -> {
                     String id = Latar.IDS[i];
-                    if (i > 0 && Latar.video(this, id) == null) toast("Videonya belum ada di TV");
+                    if (i > 0 && Latar.video(this, id) == null) toast(getString(R.string.video_tidak_ada));
                     else Updater.prefs(this).edit().putString("latar", id).apply();
                     d.dismiss();
                 })
@@ -242,25 +250,23 @@ public class MainActivity extends Activity {
     private void pickRemote() {
         boolean on = Remote.enabled(this);
         String ip = Remote.address();
-        String message = !on ? "Remote HP mati. Kalau diaktifkan, HP di Wi-Fi yang sama bisa mengendalikan TV dengan PIN."
-                : "Buka di browser HP (Wi-Fi yang sama):\n" + (ip == null ? "TV belum tersambung jaringan" : "http://" + ip + ":" + Remote.PORT)
-                + "\n\nPIN: " + Remote.pin(this)
-                + "\n\nTombol arah dan OK butuh izin sekali: pilih Izinkan tombol, lalu di dialog TV centang \"Selalu izinkan\".";
+        String message = !on ? getString(R.string.remote_penjelasan) : getString(R.string.remote_buka,
+                ip == null ? getString(R.string.tanpa_jaringan) : "http://" + ip + ":" + Remote.PORT, Remote.pin(this));
         AlertDialog.Builder b = new AlertDialog.Builder(this)
-                .setTitle("Remote HP")
+                .setTitle(R.string.remote_judul)
                 .setMessage(message)
-                .setPositiveButton(on ? "Matikan" : "Aktifkan", (d, i) -> {
+                .setPositiveButton(on ? R.string.matikan : R.string.aktifkan, (d, i) -> {
                     Updater.prefs(this).edit().putBoolean("remote", !on).commit();
                     draw(Schedule.Prayer.values().length + 3);
                     if (!on) pickRemote();
                 })
-                .setNegativeButton("Tutup", null);
-        if (on) b.setNeutralButton("Izinkan tombol", (d, i) -> {
-            toast("Menunggu izin di TV...");
+                .setNegativeButton(R.string.tutup, null);
+        if (on) b.setNeutralButton(R.string.izinkan_tombol, (d, i) -> {
+            toast(getString(R.string.menunggu_izin));
             android.content.Context app = getApplicationContext();
             new Thread(() -> {
                 boolean ok = Remote.authorize(app);
-                runOnUiThread(() -> toast(ok ? "Tombol remote sudah diizinkan" : "Belum diizinkan"));
+                runOnUiThread(() -> toast(getString(ok ? R.string.tombol_diizinkan : R.string.belum_diizinkan)));
             }).start();
         });
         b.show();

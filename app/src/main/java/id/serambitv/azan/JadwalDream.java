@@ -1,5 +1,6 @@
 package id.serambitv.azan;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -32,7 +33,8 @@ import java.util.Locale;
 
 /** Screensaver: jam besar, tanggal, kota, jadwal hari ini, dan hitung mundur ke salat berikutnya. */
 public class JadwalDream extends DreamService {
-    private static final String[] NAMES = { "Imsak", "Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya" };
+    /** Konteks berbahasa pilihan, diperbarui tiap menit. */
+    private Context teks;
     /** Kartu untuk lima salat (urutan Schedule.Prayer); kartu 0 adalah imsak. */
     private static final int[] PRAYER_CARD = { 1, 2, 3, 4, 5 };
     private static final int GREEN = Color.rgb(31, 138, 84);
@@ -80,7 +82,6 @@ public class JadwalDream extends DreamService {
             cards[i].setOrientation(LinearLayout.VERTICAL);
             cards[i].setPadding(0, dp(14), 0, dp(14));
             names[i] = text(cards[i], 16, Color.LTGRAY, 300);
-            names[i].setText(NAMES[i]);
             times[i] = text(cards[i], 30, Color.WHITE, 300);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(132), -2);
             lp.setMargins(dp(4), 0, dp(4), 0);
@@ -198,6 +199,7 @@ public class JadwalDream extends DreamService {
         if (now.getMinute() != minute) {
             minute = now.getMinute();
             schedule = Schedule.parse(Updater.read(this));
+            teks = Bahasa.wrap(this);
             updateMinute(now);
             if (video == null) showPhoto(System.currentTimeMillis() / 60000);
         }
@@ -206,19 +208,19 @@ public class JadwalDream extends DreamService {
             countdown.setText("");
             return;
         }
-        String target = NAMES[PRAYER_CARD[next.prayer.ordinal()]];
+        String target = nama(PRAYER_CARD[next.prayer.ordinal()]);
         LocalDateTime at = next.at;
         // Saat Ramadan: hitung mundur ke imsak sebelum subuh, dan "berbuka" menjelang maghrib.
         if (Hijri.isRamadan(at.toLocalDate(), Hijri.saved(this))) {
             LocalTime[] extra = schedule.extras(at.toLocalDate());
             if (next.prayer == Schedule.Prayer.SUBUH && extra != null && now.isBefore(at.toLocalDate().atTime(extra[0]))) {
-                target = "Imsak";
+                target = nama(0);
                 at = at.toLocalDate().atTime(extra[0]);
             } else if (next.prayer == Schedule.Prayer.MAGHRIB) {
-                target = "Berbuka";
+                target = teks.getString(R.string.berbuka);
             }
         }
-        countdown.setText("Menuju " + target + "  " + Schedule.hms(Duration.between(now, at)));
+        countdown.setText(teks.getString(R.string.menuju, target, Schedule.hms(Duration.between(now, at))));
     }
 
     private void updateMinute(LocalDateTime now) {
@@ -230,21 +232,22 @@ public class JadwalDream extends DreamService {
         events.setVisibility(ibadah ? View.VISIBLE : View.GONE);
         int hari = ibadah ? Hijri.hariKeRamadan(now.toLocalDate(), Hijri.saved(this)) : -1;
         ramadan.setVisibility(hari > 0 ? View.VISIBLE : View.GONE);
-        ramadan.setText("Ramadan " + hari + " hari lagi");
+        if (hari > 0) ramadan.setText(teks.getResources().getQuantityString(R.plurals.ramadan_lagi, hari, hari));
         if (!ibadah) {
-            date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID"))));
+            date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Bahasa.locale(this))));
             geser();
             return;
         }
         String city = Updater.prefs(this).getString("kabko", "");
-        date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID")))
-                + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this))
-                + "  \u00b7  " + (city.isEmpty() ? "Lokasi belum dipilih" : city));
+        date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Bahasa.locale(this)))
+                + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this), teks.getResources().getStringArray(R.array.bulan_hijriah))
+                + "  \u00b7  " + (city.isEmpty() ? teks.getString(R.string.lokasi_belum) : city));
 
         events.setText(momen(now.toLocalDate()));
         LocalTime[] today = schedule.times(now.toLocalDate());
         LocalTime[] extra = schedule.extras(now.toLocalDate());
         Schedule.Next next = schedule.next(now);
+        for (int i = 0; i < 6; i++) names[i].setText(nama(i));
         for (int i = 0; i < 5; i++) times[PRAYER_CARD[i]].setText(today == null ? "--:--" : today[i].toString());
         times[0].setText(extra == null ? "--:--" : extra[0].toString());
 
@@ -270,14 +273,17 @@ public class JadwalDream extends DreamService {
         page.setTranslationY(dp(minute % 3 * 6 - 6));
     }
 
-    private static final String[] MOMEN = { "Tahun Baru Hijriah", "Maulid Nabi", "Isra Mikraj", "Nuzulul Quran",
-            "Idulfitri", "Iduladha" };
+    /** Nama kartu: 0 imsak, 1-5 lima salat. */
+    private String nama(int kartu) {
+        return kartu == 0 ? teks.getString(R.string.imsak) : teks.getResources().getStringArray(R.array.salat)[kartu - 1];
+    }
 
     private String momen(java.time.LocalDate hariIni) {
         Hijri.Hitung h = Hijri.terdekat(hariIni, Hijri.saved(this));
         if (h == null) return "";
-        String nama = MOMEN[h.momen.ordinal()];
-        return h.hari == 0 ? "Hari ini " + nama : nama + " " + h.hari + " hari lagi";
+        String nama = teks.getResources().getStringArray(R.array.momen)[h.momen.ordinal()];
+        return h.hari == 0 ? teks.getString(R.string.momen_hari_ini, nama)
+                : teks.getResources().getQuantityString(R.plurals.momen_lagi, h.hari, nama, h.hari);
     }
 
     private boolean ibadah() {

@@ -85,15 +85,23 @@ final class Hijri {
     }
 
     static String label(LocalDate day, int correction) {
+        return label(day, correction, MONTHS);
+    }
+
+    static String label(LocalDate day, int correction, String[] bulan) {
         int[] h = of(day.plusDays(correction));
-        return h[2] + " " + MONTHS[h[1] - 1] + " " + h[0] + " H";
+        return h[2] + " " + bulan[h[1] - 1] + " " + h[0] + " H";
     }
 
     private static final String[] DAYS = { "Itsnain", "Tsulasa", "Arbiaa", "Khamis", "Jumat", "Sabtu", "Ahad" };
 
     /** Nama hari Islam dan tanggal Hijriah. Koreksi menggeser tanggalnya saja, bukan nama harinya. */
     static String full(LocalDate day, int correction) {
-        return DAYS[day.getDayOfWeek().getValue() - 1] + ", " + label(day, correction);
+        return full(day, correction, DAYS, MONTHS);
+    }
+
+    static String full(LocalDate day, int correction, String[] hari, String[] bulan) {
+        return hari[day.getDayOfWeek().getValue() - 1] + ", " + label(day, correction, bulan);
     }
 
     static boolean isRamadan(LocalDate day, int correction) {

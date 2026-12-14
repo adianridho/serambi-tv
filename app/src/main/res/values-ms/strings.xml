@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="label_azan">Serambi TV (azan automatik)</string>
+    <string name="label_saver">Serambi TV - Waktu solat</string>
+    <string name="imsak">Imsak</string>
+    <string name="berbuka">Berbuka</string>
+    <string name="menuju">"Menuju %1$s  %2$s"</string>
+    <string name="waktu">Waktu %1$s</string>
+    <string name="waktu_salat">Waktu solat</string>
+    <string name="selesai_sahur">Selesaikan sahur</string>
+    <string name="selamat_berbuka">Selamat berbuka puasa</string>
+    <string name="lokasi_belum">Lokasi belum dipilih</string>
+    <string name="momen_hari_ini">Hari ini %1$s</string>
+    <string name="judul_azan">Serambi TV — Tetapan azan</string>
+    <string name="peringatan_layanan">AMARAN: azan automatik dimatikan. Tekan untuk menghidupkannya di Kebolehaksesan</string>
+    <string name="lokasi">Lokasi: %1$s</string>
+    <string name="lokasi_kosong">Lokasi: belum dipilih</string>
+    <string name="bawaan">Lalai (KLCC)</string>
+    <string name="baris_suara">%1$s: %2$s</string>
+    <string name="azan_nama">Azan %1$s</string>
+    <string name="volume_azan">Kelantangan azan</string>
+    <string name="volume_isi">Kelantangan azan: %1$s</string>
+    <string name="ikut_volume">Ikut kelantangan TV</string>
+    <string name="hijriah_isi">Tarikh Hijrah: %1$s</string>
+    <string name="hijriah_judul">Tarikh Hijrah hari ini</string>
+    <string name="latar_isi">Latar screensaver: %1$s</string>
+    <string name="latar_judul">Latar screensaver</string>
+    <string name="video_tidak_ada">Video belum ada pada TV</string>
+    <string name="remote_aktif">Alat kawalan telefon: hidup</string>
+    <string name="remote_mati">Alat kawalan telefon: mati</string>
+    <string name="remote_judul">Alat kawalan telefon</string>
+    <string name="remote_penjelasan">Alat kawalan telefon dimatikan. Jika dihidupkan, telefon pada Wi-Fi yang sama boleh mengawal TV dengan PIN.</string>
+    <string name="remote_buka">Buka dalam pelayar telefon (Wi-Fi yang sama):\n%1$s\n\nPIN: %2$s\n\nButang arah dan OK perlukan kebenaran sekali: pilih Benarkan butang, kemudian tandakan \"Sentiasa benarkan\" pada dialog TV.</string>
+    <string name="tanpa_jaringan">TV belum disambungkan ke rangkaian</string>
+    <string name="matikan">Matikan</string>
+    <string name="aktifkan">Hidupkan</string>
+    <string name="tutup">Tutup</string>
+    <string name="izinkan_tombol">Benarkan butang</string>
+    <string name="menunggu_izin">Menunggu kebenaran pada TV...</string>
+    <string name="tombol_diizinkan">Butang kawalan sudah dibenarkan</string>
+    <string name="belum_diizinkan">Belum dibenarkan</string>
+    <string name="hari_ini">"Hari ini  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSumber: Bimas Islam Kemenag"</string>
+    <string name="pilih_lokasi">Pilih lokasi supaya azan berbunyi</string>
+    <string name="jadwal_belum">Jadual belum dimuat turun. Semak internet.</string>
+    <string name="gagal_bimas">Tidak dapat menghubungi Bimas Islam</string>
+    <string name="provinsi">Wilayah</string>
+    <string name="kota">Daerah/Bandar</string>
+    <string name="mengunduh">Memuat turun jadual...</string>
+    <string name="tersimpan">Jadual disimpan</string>
+    <string name="gagal_unduh">Jadual gagal dimuat turun</string>
+    <string name="simpan">Simpan</string>
+    <string name="batal">Batal</string>
+    <string-array name="salat">
+        <item>Subuh</item>
+        <item>Zohor</item>
+        <item>Asar</item>
+        <item>Maghrib</item>
+        <item>Isyak</item>
+    </string-array>
+    <string-array name="momen">
+        <item>Tahun Baru Hijrah</item>
+        <item>Maulidur Rasul</item>
+        <item>Israk Mikraj</item>
+        <item>Nuzul Al-Quran</item>
+        <item>Hari Raya Aidilfitri</item>
+        <item>Hari Raya Aidiladha</item>
+    </string-array>
+    <string-array name="latar_pilihan">
+        <item>Foto masjid</item>
+        <item>Video unggun api</item>
+        <item>Video air terjun</item>
+        <item>Video akuarium</item>
+    </string-array>
+    <string-array name="bulan_hijriah">
+        <item>Muharam</item>
+        <item>Safar</item>
+        <item>Rabiulawal</item>
+        <item>Rabiulakhir</item>
+        <item>Jamadilawal</item>
+        <item>Jamadilakhir</item>
+        <item>Rejab</item>
+        <item>Syaaban</item>
+        <item>Ramadan</item>
+        <item>Syawal</item>
+        <item>Zulkaedah</item>
+        <item>Zulhijah</item>
+    </string-array>
+    <string-array name="hari_islam">
+        <item>Isnin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Khamis</item>
+        <item>Jumaat</item>
+        <item>Sabtu</item>
+        <item>Ahad</item>
+    </string-array>
+    <plurals name="momen_lagi">
+        <item quantity="other">%1$s %2$d hari lagi</item>
+    </plurals>
+    <plurals name="ramadan_lagi">
+        <item quantity="other">Ramadan %1$d hari lagi</item>
+    </plurals>
+</resources>
