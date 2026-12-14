@@ -35,7 +35,8 @@ public class WatchService extends AccessibilityService {
     private final BroadcastReceiver test = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             String p = i.getStringExtra("prayer");
-            call(p == null ? Schedule.Prayer.DZUHUR : Schedule.Prayer.valueOf(p));
+            // "ramadan" untuk mencoba tampilan Ramadan di luar bulannya.
+            show(p == null ? "DZUHUR" : p, i.getBooleanExtra("ramadan", false));
         }
     };
 
@@ -68,19 +69,28 @@ public class WatchService extends AccessibilityService {
             schedule = Schedule.parse(Updater.read(this));
         }
         SharedPreferences prefs = Updater.prefs(this);
-        Schedule.Due due = schedule.due(LocalDateTime.now(Kemenag.zone(prefs.getString("prov", ""))), prefs.getString("lastKey", ""));
+        LocalDateTime now = LocalDateTime.now(Kemenag.zone(prefs.getString("prov", "")));
+        // Saat Ramadan, imsak ikut diingatkan (tanpa azan).
+        String imsak = schedule.imsakDue(now, prefs.getString("lastImsak", ""));
+        if (imsak != null && Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this))) {
+            prefs.edit().putString("lastImsak", imsak).commit();
+            show("IMSAK", false);
+            return;
+        }
+        Schedule.Due due = schedule.due(now, prefs.getString("lastKey", ""));
         if (due == null) return;
         // Disimpan lebih dulu agar tidak dobel kalau layanan dimulai ulang.
         prefs.edit().putString("lastKey", due.key).commit();
-        call(due.prayer);
+        show(due.prayer.name(), Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)));
     }
 
-    private void call(Schedule.Prayer prayer) {
+    private void show(String prayer, boolean ramadan) {
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
         Log.i(TAG, "azan " + prayer);
         wakeFromScreensaver();
         Intent adzan = new Intent(this, AdzanActivity.class)
-                .putExtra("prayer", prayer.name())
+                .putExtra("prayer", prayer)
+                .putExtra("ramadan", ramadan)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         handler.postDelayed(() -> startActivity(adzan), 800);
     }

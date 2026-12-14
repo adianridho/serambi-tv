@@ -163,14 +163,30 @@ public class JadwalDream extends DreamService {
             showPhoto(System.currentTimeMillis() / 60000);
         }
         Schedule.Next next = schedule.next(now);
-        countdown.setText(next == null ? "" : "Menuju " + NAMES[PRAYER_CARD[next.prayer.ordinal()]]
-                + "  " + Schedule.hms(Duration.between(now, next.at)));
+        if (next == null) {
+            countdown.setText("");
+            return;
+        }
+        String target = NAMES[PRAYER_CARD[next.prayer.ordinal()]];
+        LocalDateTime at = next.at;
+        // Saat Ramadan: hitung mundur ke imsak sebelum subuh, dan "berbuka" menjelang maghrib.
+        if (Hijri.isRamadan(at.toLocalDate(), Hijri.saved(this))) {
+            LocalTime[] extra = schedule.extras(at.toLocalDate());
+            if (next.prayer == Schedule.Prayer.SUBUH && extra != null && now.isBefore(at.toLocalDate().atTime(extra[0]))) {
+                target = "Imsak";
+                at = at.toLocalDate().atTime(extra[0]);
+            } else if (next.prayer == Schedule.Prayer.MAGHRIB) {
+                target = "Berbuka";
+            }
+        }
+        countdown.setText("Menuju " + target + "  " + Schedule.hms(Duration.between(now, at)));
     }
 
     private void updateMinute(LocalDateTime now) {
         clock.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
         String city = Updater.prefs(this).getString("kabko", "");
         date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID")))
+                + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this))
                 + "  \u00b7  " + (city.isEmpty() ? "Lokasi belum dipilih" : city));
 
         LocalTime[] today = schedule.times(now.toLocalDate());

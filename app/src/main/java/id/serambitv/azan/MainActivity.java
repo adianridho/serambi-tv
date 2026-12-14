@@ -66,6 +66,10 @@ public class MainActivity extends Activity {
         Button volume = button("Volume azan: " + Volume.label(Volume.saved(this)));
         volume.setOnClickListener(v -> pickVolume());
         if (focused == Schedule.Prayer.values().length) volume.requestFocus();
+        Button hijri = button("Tanggal Hijriah: " + Hijri.label(java.time.LocalDate.now(
+                Kemenag.zone(Updater.prefs(this).getString("prov", ""))), Hijri.saved(this)));
+        hijri.setOnClickListener(v -> pickHijri());
+        if (focused == Schedule.Prayer.values().length + 1) hijri.requestFocus();
     }
 
     private Button button(String text) {
@@ -176,6 +180,20 @@ public class MainActivity extends Activity {
                         Updater.prefs(this).edit().putInt("volume", Volume.CHOICES[sel[0]]).apply())
                 .setNegativeButton("Batal", null)
                 .setOnDismissListener(d -> { stop(); draw(Schedule.Prayer.values().length); })
+                .show();
+    }
+
+    private void pickHijri() {
+        java.time.LocalDate today = java.time.LocalDate.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
+        String[] labels = new String[Hijri.CORRECTIONS.length];
+        for (int i = 0; i < labels.length; i++) labels[i] = Hijri.label(today, Hijri.CORRECTIONS[i]);
+        new AlertDialog.Builder(this)
+                .setTitle("Tanggal Hijriah hari ini")
+                .setSingleChoiceItems(labels, Hijri.saved(this) + 2, (d, i) -> {
+                    Updater.prefs(this).edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
+                    d.dismiss();
+                })
+                .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 1))
                 .show();
     }
 

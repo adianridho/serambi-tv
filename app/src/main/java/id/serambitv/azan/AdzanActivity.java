@@ -28,8 +28,18 @@ public class AdzanActivity extends Activity {
         v.setTextColor(Color.WHITE);
         v.setTextSize(48);
         String name = getIntent().getStringExtra("prayer");
-        v.setText("Waktu " + (name == null ? "salat" : name.charAt(0) + name.substring(1).toLowerCase()));
+        String title = "Waktu " + (name == null ? "salat" : name.charAt(0) + name.substring(1).toLowerCase());
+        boolean imsak = "IMSAK".equals(name);
+        if (imsak) title += "\nSelesaikan sahur";
+        else if ("MAGHRIB".equals(name) && getIntent().getBooleanExtra("ramadan", false)) title = "Selamat berbuka puasa\n" + title;
+        v.setText(title);
         setContentView(v);
+
+        // Imsak hanya pengingat di layar, ditutup sendiri.
+        if (imsak) {
+            v.postDelayed(this::finish, 30_000);
+            return;
+        }
 
         AudioAttributes attrs = new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)

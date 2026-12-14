@@ -83,6 +83,16 @@ public final class Schedule {
         return (minutes >= 60 ? minutes / 60 + " jam " : "") + minutes % 60 + " menit";
     }
 
+    /** Kunci imsak hari ini bila waktunya baru masuk dan belum diingatkan, atau null. */
+    public String imsakDue(LocalDateTime now, String lastKey) {
+        LocalTime[] x = extras.get(now.toLocalDate());
+        if (x == null) return null;
+        LocalDateTime at = now.toLocalDate().atTime(x[0]);
+        if (now.isBefore(at) || Duration.between(at, now).getSeconds() >= 60) return null;
+        String key = now.toLocalDate() + ":IMSAK";
+        return key.equals(lastKey) ? null : key;
+    }
+
     /** Salat yang waktunya baru masuk (kurang dari 60 detik) dan belum dipanggil. */
     public Due due(LocalDateTime now, String lastKey) {
         LocalTime[] t = days.get(now.toLocalDate());
