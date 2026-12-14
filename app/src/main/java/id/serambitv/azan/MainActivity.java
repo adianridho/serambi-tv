@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
         box.setGravity(Gravity.CENTER);
         box.setBackgroundColor(Color.rgb(8, 40, 32));
         setContentView(box);
-        draw(0);
+        draw(-1);
     }
 
     static File soundRoot(android.content.Context c) {
@@ -45,19 +45,88 @@ public class MainActivity extends Activity {
         title.setTextSize(28);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
+        Button place = button(Updater.prefs(this).getString("kabko", "").isEmpty()
+                ? "Lokasi: belum dipilih" : "Lokasi: " + Updater.prefs(this).getString("kabko", ""));
+        place.setOnClickListener(v -> pickProvince());
+        if (focused < 0) place.requestFocus();
+        TextView today = new TextView(this);
+        today.setTextColor(Color.WHITE);
+        today.setGravity(Gravity.CENTER);
+        today.setText(todayText());
+        box.addView(today);
         SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
         for (Schedule.Prayer p : Schedule.Prayer.values()) {
             File f = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
             String name = p.name().charAt(0) + p.name().substring(1).toLowerCase();
-            Button b = new Button(this);
-            b.setAllCaps(false);
-            b.setText(name + ": " + (f == null ? "Bawaan (KLCC)" : Sounds.label(f.getName())));
+            Button b = button(name + ": " + (f == null ? "Bawaan (KLCC)" : Sounds.label(f.getName())));
             b.setOnClickListener(v -> pick(p, name));
-            box.addView(b, new LinearLayout.LayoutParams(
-                    (int) (520 * getResources().getDisplayMetrics().density),
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
             if (p.ordinal() == focused) b.requestFocus();
         }
+    }
+
+    private Button button(String text) {
+        Button b = new Button(this);
+        b.setAllCaps(false);
+        b.setText(text);
+        box.addView(b, new LinearLayout.LayoutParams(
+                (int) (520 * getResources().getDisplayMetrics().density),
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        return b;
+    }
+
+    private String todayText() {
+        String prov = Updater.prefs(this).getString("prov", "");
+        String day = java.time.LocalDate.now(Kemenag.zone(prov)).toString();
+        for (String line : Updater.read(this).split("\n")) {
+            String[] f = line.split(",");
+            if (f.length == 6 && f[0].equals(day)) {
+                return "Hari ini  Subuh " + f[1] + "  Dzuhur " + f[2] + "  Ashar " + f[3]
+                        + "  Maghrib " + f[4] + "  Isya " + f[5] + "\nSumber: Bimas Islam Kemenag";
+            }
+        }
+        return prov.isEmpty() ? "Pilih lokasi agar azan berbunyi" : "Jadwal belum terunduh. Periksa internet.";
+    }
+
+    private interface Fetch { List<Kemenag.Item> run() throws Exception; }
+
+    private void choose(String title, Fetch fetch, java.util.function.Consumer<Kemenag.Item> then) {
+        new Thread(() -> {
+            try {
+                List<Kemenag.Item> items = fetch.run();
+                String[] names = new String[items.size()];
+                for (int i = 0; i < names.length; i++) names[i] = items.get(i).name;
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    new AlertDialog.Builder(this).setTitle(title)
+                            .setItems(names, (d, i) -> then.accept(items.get(i))).show();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> toast("Tidak bisa menghubungi Bimas Islam"));
+            }
+        }).start();
+    }
+
+    private void pickProvince() {
+        choose("Provinsi", Kemenag::provinces, p ->
+                choose("Kabupaten/Kota", () -> Kemenag.cities(p.id), k -> save(p.name, k.name)));
+    }
+
+    private void save(String prov, String city) {
+        Updater.prefs(this).edit().putString("prov", prov).putString("kabko", city).commit();
+        Updater.file(this).delete();
+        draw(-1);
+        toast("Mengunduh jadwal...");
+        new Thread(() -> {
+            boolean ok = Updater.update(getApplicationContext());
+            runOnUiThread(() -> {
+                draw(-1);
+                toast(ok ? "Jadwal tersimpan" : "Jadwal gagal diunduh");
+            });
+        }).start();
+    }
+
+    private void toast(String text) {
+        android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show();
     }
 
     private void pick(Schedule.Prayer p, String name) {

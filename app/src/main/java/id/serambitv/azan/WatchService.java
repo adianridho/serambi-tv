@@ -13,9 +13,6 @@ import android.os.PowerManager;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 
 public class WatchService extends AccessibilityService {
@@ -23,7 +20,10 @@ public class WatchService extends AccessibilityService {
     static final String TEST = "id.serambitv.azan.TEST";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private Schedule schedule;
+    private Schedule schedule = Schedule.parse("");
+    private long loaded = -1;
+    private long lastUpdate;
+    private android.net.ConnectivityManager.NetworkCallback network;
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -40,7 +40,11 @@ public class WatchService extends AccessibilityService {
     };
 
     @Override protected void onServiceConnected() {
-        schedule = Schedule.parse(readAsset("jadwal.csv"));
+        // Perbarui jadwal setiap kali TV tersambung ke internet.
+        network = new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onAvailable(android.net.Network n) { handler.post(WatchService.this::refresh); }
+        };
+        ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(network);
         IntentFilter f = new IntentFilter(TEST);
         // Hanya pengirim berizin DUMP (shell adb) yang boleh memaksa azan.
         if (android.os.Build.VERSION.SDK_INT >= 33) {
@@ -56,8 +60,15 @@ public class WatchService extends AccessibilityService {
     private void check() {
         // Hanya saat TV menyala; TV tidak dibangunkan.
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
-        SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
-        Schedule.Due due = schedule.due(LocalDateTime.now(), prefs.getString("lastKey", ""));
+        // TV yang menyala terus tetap diperbarui tiap 6 jam.
+        if (System.currentTimeMillis() - lastUpdate > 6 * 3600_000L) refresh();
+        long modified = Updater.file(this).lastModified();
+        if (modified != loaded) {
+            loaded = modified;
+            schedule = Schedule.parse(Updater.read(this));
+        }
+        SharedPreferences prefs = Updater.prefs(this);
+        Schedule.Due due = schedule.due(LocalDateTime.now(Kemenag.zone(prefs.getString("prov", ""))), prefs.getString("lastKey", ""));
         if (due == null) return;
         // Disimpan lebih dulu agar tidak dobel kalau layanan dimulai ulang.
         prefs.edit().putString("lastKey", due.key).commit();
@@ -72,20 +83,19 @@ public class WatchService extends AccessibilityService {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
-    private String readAsset(String name) {
-        try (InputStream in = getAssets().open(name)) {
-            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
-            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
-            return new String(out.toByteArray(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            Log.w(TAG, "jadwal tidak terbaca", e);
-            return "";
-        }
+    private void refresh() {
+        // Jaringan yang putus-sambung tidak memicu unduhan beruntun.
+        if (System.currentTimeMillis() - lastUpdate < 10 * 60_000L) return;
+        lastUpdate = System.currentTimeMillis();
+        new Thread(() -> {
+            // Kalau gagal, coba lagi 10 menit kemudian.
+            if (!Updater.update(getApplicationContext())) handler.post(() -> lastUpdate -= 6 * 3600_000L - 10 * 60_000L);
+        }).start();
     }
 
     @Override public void onDestroy() {
         handler.removeCallbacks(tick);
+        if (network != null) ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(network);
         try { unregisterReceiver(test); } catch (IllegalArgumentException ignored) { }
         super.onDestroy();
     }
