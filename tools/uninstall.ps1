@@ -19,6 +19,7 @@ foreach ($x in @(@('jam', 'time_12_24'), @('diam', 'screen_off_timeout'))) {
     $v = "$(Baca $x[0])".Trim()
     if ($v -eq 'null') { adb -s $s shell settings delete system $x[1] } elseif ($v) { adb -s $s shell settings put system $x[1] $v }
 }
+Baca 'beranda' | Out-Null
 adb -s $s uninstall id.serambi.tvhome
 adb -s $s uninstall id.serambitv.azan
 Write-Host "Selesai. Untuk menghidupkan aplikasi yang didebloat: .\tools\restore.ps1 -Ip $Ip"

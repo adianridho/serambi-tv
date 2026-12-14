@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="baris_pembaruan">Pembaruan aplikasi</string>
+    <string name="baris_pulihkan">Kembalikan seperti semula</string>
+    <string name="versi_ada">Versi %1$s tersedia</string>
+    <string name="sudah_terbaru">Sudah versi terbaru</string>
+    <string name="pembaruan_belum">Alamat pembaruan belum diatur</string>
+    <string name="pasang">Pasang</string>
+    <string name="mengunduh_apk">Mengunduh pembaruan...</string>
+    <string name="pasang_gagal">Pembaruan gagal dipasang</string>
+    <string name="pulihkan_tanya">Menu bawaan, aplikasi yang dimatikan, dan setelan TV dikembalikan seperti sebelum Serambi TV dipasang. Azan otomatis ikut mati. Lanjutkan?</string>
+    <string name="pulihkan_tombol">Kembalikan</string>
+    <string name="pulihkan_kosong">Tidak ada catatan perubahan di TV ini</string>
+    <string name="pulihkan_selesai">Selesai. Perubahan dikembalikan: %1$d</string>
+    <string name="pulihkan_gagal">Perubahan gagal dikembalikan: %1$d. Coba lagi.</string>
+    <string name="pulihkan_izin">TV belum mengizinkan. Nyalakan USB atau network debugging lalu coba lagi.</string>
     <string name="baris_pengingat">Pengingat sebelum salat</string>
     <string name="baris_tanda">Tanda imsak dan berbuka</string>
     <string name="baris_ucapan">Ucapan imsak dan berbuka</string>

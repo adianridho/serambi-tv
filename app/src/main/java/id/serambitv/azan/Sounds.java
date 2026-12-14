@@ -32,6 +32,9 @@ final class Sounds {
         File dir = dir(root, p);
         List<String> files = list(dir);
         if (files.contains(saved)) return new File(dir, saved);
+        // Pilihan pemilik dari rekaman yang dipasang skrip.
+        String utama = p == Schedule.Prayer.SUBUH ? "subuh-2.mp3" : "azan-1.mp3";
+        if ((saved == null || saved.isEmpty()) && files.contains(utama)) return new File(dir, utama);
         // Lafaz Subuh berbeda, jadi Subuh selalu mengutamakan folder subuh.
         if (p == Schedule.Prayer.SUBUH && !files.isEmpty()) return new File(dir, files.get(0));
         return null;

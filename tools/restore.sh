@@ -2,7 +2,8 @@
 # Hidupkan lagi semua yang dimatikan debloat.  tools/restore.sh <ip-tv>
 set -uo pipefail
 IP="${1:?pakai: restore.sh <ip-tv>}"; S="$IP:5555"
-CATATAN="$(cd "$(dirname "$0")" && pwd)/dimatikan-$IP.txt"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+CATATAN="$DIR/dimatikan-$IP.txt"
 adb connect "$S" >/dev/null
 [ -f "$CATATAN" ] || { echo "Tidak ada yang perlu dikembalikan."; exit 0; }
 SISA=
@@ -11,3 +12,4 @@ for p in $(tr -d '\r' < "$CATATAN"); do
   if [[ "$hasil" == *enabled* ]]; then echo "hidup   $p"; else SISA="$SISA $p"; echo "GAGAL   $p : $hasil"; fi
 done
 if [ -n "$SISA" ]; then printf '%s\n' $SISA > "$CATATAN"; else rm "$CATATAN"; fi
+bash "$DIR/catat.sh" "$IP"

@@ -7,13 +7,13 @@ import org.junit.Test;
 
 public class BarisTest {
     @Test public void umumTanpaBarisIbadah() {
-        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.LATAR, Baris.GANTI_FOTO, Baris.REMOTE), Baris.untuk(Mode.UMUM));
+        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.LATAR, Baris.GANTI_FOTO, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
     }
 
-    @Test public void muslimLengkap() { assertEquals(17, Baris.untuk(Mode.MUSLIM).size()); }
+    @Test public void muslimLengkap() { assertEquals(19, Baris.untuk(Mode.MUSLIM).size()); }
 
     // Pemasangan baru harus bisa memilih kota.
-    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(17, Baris.untuk(null).size()); }
+    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(19, Baris.untuk(null).size()); }
 
     @Test public void geserMelingkar() {
         assertEquals(3, Baris.geser(0, -1, 4));

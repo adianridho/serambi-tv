@@ -15,6 +15,7 @@
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application android:allowBackup="false" android:label="Serambi TV" android:banner="@drawable/banner">
 
         <activity
@@ -88,5 +89,6 @@
             android:name=".HijriProvider"
             android:authorities="id.serambitv.azan.hijriah"
             android:exported="true" />
+        <receiver android:name=".Pasang$Hasil" android:exported="false" />
     </application>
 </manifest>

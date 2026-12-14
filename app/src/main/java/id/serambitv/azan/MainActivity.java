@@ -43,7 +43,10 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         root = soundRoot(this);
+        // Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya.
         new File(root, "subuh").mkdirs();
+        new File(getExternalFilesDir(null), "album").mkdirs();
+        new File(getExternalFilesDir(null), "video").mkdirs();
         if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
         draw();
         // Pemasangan baru: pilih mode dulu (sekali, tidak saat layar digambar ulang).
@@ -221,6 +224,8 @@ public class MainActivity extends Activity {
             case TAMPIL_INFAK: return getString(R.string.baris_tampil_infak);
             case DATA_HP: return getString(R.string.baris_data_hp);
             case LATAR: return getString(R.string.baris_latar);
+            case PEMBARUAN: return getString(R.string.baris_pembaruan);
+            case PULIHKAN: return getString(R.string.baris_pulihkan);
             default: return getString(R.string.remote_judul);
         }
     }
@@ -263,6 +268,11 @@ public class MainActivity extends Activity {
                 int d = Latar.detik(this);
                 return panah(d < 60 ? getString(R.string.detik, d) : getString(R.string.menit, d / 60));
             }
+            case PEMBARUAN: {
+                Pembaruan u = Pasang.tersimpan(this);
+                return Pasang.lebihBaru(this, u) ? getString(R.string.versi_ada, u.versiNama) : Pasang.versi(this);
+            }
+            case PULIHKAN: return getString(R.string.buka_petunjuk);
             default: return getString(Remote.enabled(this) ? R.string.nyala : R.string.padam);
         }
     }
@@ -369,6 +379,65 @@ public class MainActivity extends Activity {
                 .setPositiveButton(R.string.tutup, null).show();
     }
 
+    private void cekPembaruan() {
+        if (Pasang.repo(this).isEmpty()) {
+            toast(getString(R.string.pembaruan_belum));
+            return;
+        }
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> {
+            Pembaruan u = Pasang.tarik(app);
+            runOnUiThread(() -> {
+                segar();
+                if (!Pasang.lebihBaru(this, u)) toast(getString(R.string.sudah_terbaru));
+                else if (Baris.bolehDialog(isFinishing(), isDestroyed())) {
+                    new AlertDialog.Builder(this).setTitle(getString(R.string.versi_ada, u.versiNama))
+                            .setPositiveButton(R.string.pasang, (d, i) -> {
+                                toast(getString(R.string.mengunduh_apk));
+                                new Thread(() -> {
+                                    if (!Pasang.pasang(app, u)) runOnUiThread(() -> toast(getString(R.string.pasang_gagal)));
+                                }).start();
+                            })
+                            .setNegativeButton(R.string.tutup, null).show();
+                }
+            });
+        }).start();
+    }
+
+    private void tanyaPulihkan() {
+        if (!Baris.bolehDialog(isFinishing(), isDestroyed())) return;
+        new AlertDialog.Builder(this).setTitle(R.string.baris_pulihkan).setMessage(R.string.pulihkan_tanya)
+                // Fokus awal di Tutup agar tidak terpulihkan karena OK ditekan dua kali.
+                .setPositiveButton(R.string.pulihkan_tombol, (d, i) -> pulihkan())
+                .setNegativeButton(R.string.tutup, null).show()
+                .getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
+    }
+
+    private void pulihkan() {
+        File berkas = new File(getExternalFilesDir(null), Pulihkan.BERKAS);
+        List<String> perintah;
+        try {
+            perintah = Pulihkan.perintah(new String(java.nio.file.Files.readAllBytes(berkas.toPath()),
+                    java.nio.charset.StandardCharsets.UTF_8));
+        } catch (java.io.IOException e) {
+            perintah = java.util.Collections.emptyList();
+        }
+        if (perintah.isEmpty()) {
+            toast(getString(R.string.pulihkan_kosong));
+            return;
+        }
+        toast(getString(R.string.menunggu_izin));
+        android.content.Context app = getApplicationContext();
+        List<String> semua = perintah;
+        new Thread(() -> {
+            int gagal = Remote.jalankan(app, semua);
+            if (gagal == 0) berkas.delete();
+            runOnUiThread(() -> toast(gagal < 0 ? getString(R.string.pulihkan_izin)
+                    : gagal == 0 ? getString(R.string.pulihkan_selesai, semua.size())
+                    : getString(R.string.pulihkan_gagal, gagal)));
+        }).start();
+    }
+
     private static int berikut(int[] pilihan, int kini, int arah) {
         int i = 0;
         while (i < pilihan.length - 1 && pilihan[i] != kini) i++;
@@ -380,6 +449,8 @@ public class MainActivity extends Activity {
         else if (b == Baris.REMOTE) pickRemote();
         else if (b == Baris.MODE) pilihMode();
         else if (b == Baris.DATA_HP) dataHp();
+        else if (b == Baris.PEMBARUAN) cekPembaruan();
+        else if (b == Baris.PULIHKAN) tanyaPulihkan();
         else if (salat(b) != null) {
             // OK: dengarkan contoh, tekan lagi untuk berhenti.
             if (bunyi == b) stop();

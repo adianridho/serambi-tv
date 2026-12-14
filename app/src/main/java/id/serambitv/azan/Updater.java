@@ -36,6 +36,9 @@ final class Updater {
         Negara negara = Negara.saved(p);
         if (Negara.wilayah(p).isEmpty()) return false;
         String tanda = Negara.tanda(p);
+        // Ralat jadwal dan koreksi Hijriah dari repo, berlaku juga saat sumber resmi tidak terjangkau.
+        Pembaruan repo = Pasang.tarik(c);
+        terapkanHijriah(p, repo, negara);
         try {
             LocalDate today = LocalDate.now(Negara.zona(c));
             List<String> fresh;
@@ -54,7 +57,9 @@ final class Updater {
             File tmp = new File(c.getFilesDir(), "jadwal.tmp");
             // Jadwal wilayah lain tidak boleh tercampur.
             String lama = tanda.equals(p.getString("jadwal_tanda", tanda)) ? read(c) : "";
-            Files.write(tmp.toPath(), Kemenag.merge(lama, baru, today).getBytes(StandardCharsets.UTF_8));
+            String gabung = Kemenag.merge(lama, baru, today);
+            if (repo != null) gabung = Kemenag.merge(gabung, repo.jadwal(tanda), today);
+            Files.write(tmp.toPath(), gabung.getBytes(StandardCharsets.UTF_8));
             if (!tmp.renameTo(file(c))) throw new IOException("gagal menyimpan jadwal");
             p.edit().putLong("diperbarui", System.currentTimeMillis()).putString("jadwal_tanda", tanda).apply();
             Log.i(WatchService.TAG, "jadwal diperbarui: " + tanda + ", " + baru.size() + " hari");
@@ -62,8 +67,26 @@ final class Updater {
         } catch (Exception e) {
             // Jadwal tersimpan tetap dipakai.
             Log.w(WatchService.TAG, "jadwal gagal diperbarui", e);
+            ralat(c, repo, tanda);
             return false;
         }
+    }
+
+    private static void ralat(Context c, Pembaruan repo, String tanda) {
+        if (repo == null || repo.jadwal(tanda).isEmpty() || !tanda.equals(prefs(c).getString("jadwal_tanda", ""))) return;
+        try {
+            String gabung = Kemenag.merge(read(c), repo.jadwal(tanda), LocalDate.now(Negara.zona(c)));
+            Files.write(file(c).toPath(), gabung.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            Log.w(WatchService.TAG, "ralat jadwal gagal disimpan", e);
+        }
+    }
+
+    // Hanya saat angka di repo berubah, supaya pilihan manual sesudahnya tidak ditimpa terus.
+    private static void terapkanHijriah(SharedPreferences p, Pembaruan repo, Negara negara) {
+        Integer geser = repo == null ? null : repo.hijriah.get(negara.name());
+        if (geser == null || geser == p.getInt("hijriah_repo", 0)) return;
+        p.edit().putInt("hijriah_repo", geser).putInt("hijriah", geser).apply();
     }
 
     private static List<String> indonesia(String prov, String city, LocalDate today) throws Exception {

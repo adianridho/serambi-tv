@@ -32,3 +32,4 @@ for p in $MATIKAN; do
   hasil="$(adb -s "$S" shell pm disable-user --user 0 "$p" </dev/null 2>&1)"
   if [[ "$hasil" == *disabled* ]]; then echo "$p" >> "$DIR/dimatikan-$IP.txt"; echo "mati    $p"; else echo "GAGAL   $p : $hasil"; fi
 done
+bash "$DIR/catat.sh" "$IP"

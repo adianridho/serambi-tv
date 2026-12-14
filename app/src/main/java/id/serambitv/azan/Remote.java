@@ -129,6 +129,21 @@ final class Remote implements RemoteServer.Actions {
         }
     }
 
+    /**
+     * Menjalankan perintah pemulihan lewat ADB dalam satu sambungan; TV menampilkan dialog izin bila perlu.
+     * Mengembalikan jumlah perintah yang gagal, atau -1 bila tidak bisa tersambung. Di luar thread utama.
+     */
+    static int jalankan(Context c, java.util.List<String> perintah) {
+        try (AdbLink l = AdbLink.connect("127.0.0.1", 5555, key(c), true)) {
+            int gagal = Pulihkan.jumlahGagal(l.jalankan(Pulihkan.skrip(perintah)));
+            Log.i(WatchService.TAG, "pemulihan: " + perintah.size() + " perintah, gagal " + gagal);
+            return gagal;
+        } catch (Exception e) {
+            Log.w(WatchService.TAG, "pemulihan gagal", e);
+            return -1;
+        }
+    }
+
     private void drop() {
         try {
             if (link != null) link.close();

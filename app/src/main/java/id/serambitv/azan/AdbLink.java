@@ -87,6 +87,20 @@ final class AdbLink implements Closeable {
         remote = m.arg0;
     }
 
+    /** Jalankan satu perintah shell dan kembalikan keluarannya. */
+    String jalankan(String perintah) throws IOException {
+        open("exec:" + perintah);
+        java.io.ByteArrayOutputStream hasil = new java.io.ByteArrayOutputStream();
+        while (true) {
+            Message m = read();
+            if (m.command == CLSE) break;
+            if (m.command != WRTE) continue;
+            if (hasil.size() < 1 << 16) hasil.write(m.data);
+            send(OKAY, 1, remote, new byte[0]);
+        }
+        return new String(hasil.toByteArray(), StandardCharsets.UTF_8);
+    }
+
     /** Kirim ke aliran yang terbuka dan tunggu diterima. */
     void write(byte[] data) throws IOException {
         send(WRTE, 1, remote, data);

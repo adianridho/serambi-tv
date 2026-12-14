@@ -11,3 +11,4 @@ foreach ($p in Get-Content $catatan) {
     if ($hasil -match 'enabled') { "hidup   $p" } else { $sisa += $p; "GAGAL   $p : $hasil" }
 }
 if ($sisa) { Set-Content $catatan $sisa -Encoding ascii } else { Remove-Item $catatan }
+& "$PSScriptRoot\catat.ps1" -Ip $Ip

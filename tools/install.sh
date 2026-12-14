@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
 # Pasang Serambi TV (Mac/Linux).  tools/install.sh <ip-tv> [--beranda] [--jam24] [--diam MENIT]
+#   [--notif ya|tidak] [--negara Indonesia]  notif pemasangan ke pembuat (tanpa --notif ditanyakan)
 set -uo pipefail
 IP="${1:?pakai: install.sh <ip-tv> [--beranda] [--jam24] [--diam MENIT]}"; shift
-BERANDA=; JAM24=; DIAM=
+BERANDA=; JAM24=; DIAM=; NOTIF=; NEGARA=
 while [ $# -gt 0 ]; do case "$1" in
-  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --diam) DIAM="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
+  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --diam) DIAM="${2:?}"; shift ;; --notif) NOTIF="${2:?}"; shift ;; --negara) NEGARA="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
 DIR="$(cd "$(dirname "$0")" && pwd)"; S="$IP:5555"
-APK="${APK:-$DIR/../app/build/outputs/apk/debug/app-debug.apk}"
+# APK hasil bangun sendiri; bila tidak ada, unduh rilis dari repo (tanpa perlu JDK).
+if [ -z "${APK:-}" ]; then
+  for a in release/app-release.apk debug/app-debug.apk; do [ -f "$DIR/../app/build/outputs/apk/$a" ] && { APK="$DIR/../app/build/outputs/apk/$a"; break; }; done
+fi
+if [ -z "${APK:-}" ]; then
+  repo="$(sed -n 's/^repo=//p' "$DIR/../alamat.properties" | tr -d '\r')"
+  [ -n "$repo" ] || { echo "APK belum ada. Bangun dulu: ./gradlew assembleDebug" >&2; exit 1; }
+  APK="$(mktemp -d)/serambi-tv.apk"
+  curl -fsSL "https://github.com/$repo/releases/latest/download/serambi-tv.apk" -o "$APK" || { echo "APK gagal diunduh" >&2; exit 1; }
+fi
 SVC=id.serambitv.azan/id.serambitv.azan.WatchService
 sh_tv() { adb -s "$S" shell "$@" </dev/null | tr -d '\r'; }
 simpan() { local f="$DIR/$1-$IP.txt"; shift; [ -f "$f" ] || printf '%s\n' "$@" > "$f"; }
 adb connect "$S" >/dev/null
-adb -s "$S" install -r "$APK" || { echo "Pemasangan gagal" >&2; exit 1; }
+adb -s "$S" install -r "$APK" || { bash "$DIR/notif.sh" "$IP" gagal "$NEGARA" "$NOTIF"; echo "Pemasangan gagal" >&2; exit 1; }
 lama="$(sh_tv settings get secure enabled_accessibility_services)"
 simpan nilai-awal "$lama" "$(sh_tv settings get secure accessibility_enabled)"
 daftar="$( { printf '%s\n' "$lama" | tr ':' '\n' | grep -vxF -e null -e "$SVC" -e ''; echo "$SVC"; } | paste -sd: - )"
@@ -23,6 +33,8 @@ sh_tv settings put secure screensaver_components id.serambitv.azan/.JadwalDream
 [ -z "$DIAM" ] || { simpan diam "$(sh_tv settings get system screen_off_timeout)"; sh_tv settings put system screen_off_timeout $((DIAM*60000)); }
 if [ -n "$BERANDA" ]; then
   menu() { sh_tv cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -n 1 | cut -d/ -f1; }
+  awal="$(sh_tv cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -n 1)"
+  case "$awal" in id.serambi*) ;; */*) simpan beranda "$awal" ;; esac
   sh_tv cmd package set-home-activity id.serambitv.azan/.BerandaActivity >/dev/null
   kini="$(menu)"
   case "$kini" in com.google.android.tvlauncher|com.google.android.apps.tv.launcherx|com.google.android.leanbacklauncher)
@@ -31,4 +43,13 @@ if [ -n "$BERANDA" ]; then
   esac
   if [ "$(menu)" = id.serambitv.azan ]; then echo "Beranda Serambi aktif."; else echo "Beranda belum menjadi menu utama. Menu bawaan dibiarkan hidup." >&2; fi
 fi
+# Buka aplikasi dulu agar foldernya dibuat oleh aplikasi sendiri, baru berkas disalin ke dalamnya.
+sh_tv am start -W -n id.serambitv.azan/.MainActivity >/dev/null
+sleep 3
+# Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
+if [ -d "$DIR/../suara-azan" ] && ! sh_tv ls /sdcard/Android/data/id.serambitv.azan/files/adzan 2>/dev/null | grep -q '\.mp3'; then
+  bash "$DIR/suara.sh" "$IP" "$DIR/../suara-azan" subuh
+fi
+bash "$DIR/catat.sh" "$IP"
 echo "Serambi TV terpasang."
+bash "$DIR/notif.sh" "$IP" berhasil "$NEGARA" "$NOTIF"

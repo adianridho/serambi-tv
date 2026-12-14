@@ -39,3 +39,4 @@ foreach ($p in $matikan) {
     $hasil = "$(adb -s $s shell pm disable-user --user 0 $p 2>&1)"
     if ($hasil -match 'disabled') { Add-Content $catatan $p -Encoding ascii; "mati    $p" } else { "GAGAL   $p : $hasil" }
 }
+& "$PSScriptRoot\catat.ps1" -Ip $Ip

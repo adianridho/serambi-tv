@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="baris_pembaruan">App update</string>
+    <string name="baris_pulihkan">Restore the TV</string>
+    <string name="versi_ada">Version %1$s available</string>
+    <string name="sudah_terbaru">Already up to date</string>
+    <string name="pembaruan_belum">No update address is set</string>
+    <string name="pasang">Install</string>
+    <string name="mengunduh_apk">Downloading update...</string>
+    <string name="pasang_gagal">The update could not be installed</string>
+    <string name="pulihkan_tanya">The original home screen, disabled apps and TV settings go back to how they were before Serambi TV. Automatic adhan turns off too. Continue?</string>
+    <string name="pulihkan_tombol">Restore</string>
+    <string name="pulihkan_kosong">This TV has no record of changes</string>
+    <string name="pulihkan_selesai">Done. Changes restored: %1$d</string>
+    <string name="pulihkan_gagal">Changes not restored: %1$d. Try again.</string>
+    <string name="pulihkan_izin">The TV did not allow it. Turn on USB or network debugging and try again.</string>
     <string name="baris_pengingat">Reminder before prayer</string>
     <string name="baris_tanda">Imsak and iftar signal</string>
     <string name="baris_ucapan">Spoken imsak and iftar</string>

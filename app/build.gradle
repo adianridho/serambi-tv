@@ -1,5 +1,8 @@
 plugins { id "com.android.application" }
 
+def alamat = new Properties()
+if (rootProject.file("alamat.properties").exists()) rootProject.file("alamat.properties").withInputStream { alamat.load(it) }
+
 android {
     namespace "id.serambitv.azan"
     compileSdk 34
@@ -9,6 +12,22 @@ android {
         targetSdk 34
         versionCode 2
         versionName "1.0"
+        resValue "string", "repo_github", alamat.getProperty("repo", "").trim()
+    }
+    // Kunci rilis ada di folder kunci/ milik pemilik proyek; tidak ikut repo.
+    def kunci = rootProject.file("kunci/keystore.properties")
+    if (kunci.exists()) {
+        def k = new Properties()
+        kunci.withInputStream { k.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file("kunci/" + k.getProperty("storeFile"))
+                storePassword k.getProperty("password")
+                keyAlias k.getProperty("alias")
+                keyPassword k.getProperty("password")
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
     }
     // Ucapan imsak/berbuka tidak ikut repo publik; dipakai bila berkasnya ada di src/privat.
     if (file("src/privat/res").exists()) sourceSets.main.res.srcDir "src/privat/res"
