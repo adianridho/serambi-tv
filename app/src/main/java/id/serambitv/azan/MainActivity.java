@@ -78,6 +78,9 @@ public class MainActivity extends Activity {
         Button latar = button("Latar screensaver: " + Latar.label(Latar.saved(this)));
         latar.setOnClickListener(v -> pickLatar());
         if (focused == Schedule.Prayer.values().length + 2) latar.requestFocus();
+        Button remote = button("Remote HP: " + (Remote.enabled(this) ? "aktif" : "mati"));
+        remote.setOnClickListener(v -> pickRemote());
+        if (focused == Schedule.Prayer.values().length + 3) remote.requestFocus();
     }
 
     private Button button(String text) {
@@ -217,6 +220,33 @@ public class MainActivity extends Activity {
                 })
                 .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 2))
                 .show();
+    }
+
+    private void pickRemote() {
+        boolean on = Remote.enabled(this);
+        String ip = Remote.address();
+        String message = !on ? "Remote HP mati. Kalau diaktifkan, HP di Wi-Fi yang sama bisa mengendalikan TV dengan PIN."
+                : "Buka di browser HP (Wi-Fi yang sama):\n" + (ip == null ? "TV belum tersambung jaringan" : "http://" + ip + ":" + Remote.PORT)
+                + "\n\nPIN: " + Remote.pin(this)
+                + "\n\nTombol arah dan OK butuh izin sekali: pilih Izinkan tombol, lalu di dialog TV centang \"Selalu izinkan\".";
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("Remote HP")
+                .setMessage(message)
+                .setPositiveButton(on ? "Matikan" : "Aktifkan", (d, i) -> {
+                    Updater.prefs(this).edit().putBoolean("remote", !on).commit();
+                    draw(Schedule.Prayer.values().length + 3);
+                    if (!on) pickRemote();
+                })
+                .setNegativeButton("Tutup", null);
+        if (on) b.setNeutralButton("Izinkan tombol", (d, i) -> {
+            toast("Menunggu izin di TV...");
+            android.content.Context app = getApplicationContext();
+            new Thread(() -> {
+                boolean ok = Remote.authorize(app);
+                runOnUiThread(() -> toast(ok ? "Tombol remote sudah diizinkan" : "Belum diizinkan"));
+            }).start();
+        });
+        b.show();
     }
 
     private void play(File f) {

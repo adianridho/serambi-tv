@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Remote Serambi TV</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:#101413;color:#fff;font:17px system-ui,sans-serif;text-align:center}
+main{max-width:380px;margin:auto;padding:16px}
+h1{font-size:18px;margin:4px 0 14px;color:#8fd0ae}
+button,input{font:inherit;border:0;border-radius:16px;color:#fff;background:#232b28}
+button{height:60px;user-select:none}
+button:active{background:#2e7d5b}
+input{height:52px;width:100%;padding:0 14px;text-align:center}
+.r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.pad button{height:76px;font-size:26px}
+.ok{background:#2e7d5b}
+#msg{min-height:22px;color:#ffc46b;font-size:14px;margin:6px 0}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Remote Serambi TV</h1>
+<form id="login">
+  <input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN di layar TV" autocomplete="off">
+  <p><button style="width:100%">Sambungkan</button></p>
+</form>
+<div id="remote" hidden>
+  <div class="r"><button data-k="power">&#9211; Daya</button><button data-k="mute">Senyap</button><button data-k="settings">Setelan</button></div>
+  <div class="r pad">
+    <span></span><button data-k="up">&#9650;</button><span></span>
+    <button data-k="left">&#9664;</button><button data-k="ok" class="ok">OK</button><button data-k="right">&#9654;</button>
+    <span></span><button data-k="down">&#9660;</button><span></span>
+  </div>
+  <div class="r"><button data-k="back">Kembali</button><button data-k="home">Beranda</button><button data-k="menu">Menu</button></div>
+  <div class="r"><button data-k="voldown">Vol &#8722;</button><button data-k="play">&#9199;</button><button data-k="volup">Vol +</button></div>
+  <div class="r"><button data-a="youtube">YouTube</button><button data-a="netflix">Netflix</button><button data-a="vidio">Vidio</button></div>
+  <form id="type"><input id="text" placeholder="Ketik untuk TV, lalu kirim" autocomplete="off"></form>
+  <div class="r" style="margin-top:10px"><button data-k="del">Hapus</button><span></span><button data-k="enter">Enter</button></div>
+</div>
+<div id="msg"></div>
+</main>
+<script>
+var token='';
+try{token=localStorage.getItem('token')||''}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function show(on){$('remote').hidden=!on;$('login').hidden=on}
+function say(t){$('msg').textContent=t}
+function post(path,body){
+  return fetch(path,{method:'POST',headers:{'X-Token':token},body:body}).then(function(r){
+    return r.text().then(function(t){
+      if(r.status==401){show(false)}
+      say(r.ok?'':t);
+      return r.ok?t:null;
+    });
+  }).catch(function(){say('TV tidak terjangkau. Pastikan Wi-Fi sama dan TV menyala.');return null});
+}
+$('login').onsubmit=function(e){
+  e.preventDefault();
+  post('/login',$('pin').value).then(function(t){
+    if(t){token=t;try{localStorage.setItem('token',t)}catch(x){}show(true)}
+  });
+};
+$('type').onsubmit=function(e){
+  e.preventDefault();
+  post('/text',$('text').value).then(function(t){if(t){$('text').value=''}});
+};
+var timer;
+function stop(){clearTimeout(timer)}
+document.querySelectorAll('[data-k],[data-a]').forEach(function(b){
+  if(b.dataset.a){b.onclick=function(){post('/app',b.dataset.a)};return}
+  // Ditahan: arah dan volume berulang.
+  var repeat=/^(up|down|left|right|volup|voldown|del)$/.test(b.dataset.k);
+  b.onpointerdown=function(){
+    var send=function(wait){post('/key',b.dataset.k).then(function(t){
+      if(repeat&&t&&held)timer=setTimeout(function(){send(120)},wait)})};
+    held=true;send(400);
+  };
+  b.onpointerup=b.onpointerleave=b.onpointercancel=function(){held=false;stop()};
+});
+var held=false;
+show(!!token);
+</script>
+</body>
+</html>

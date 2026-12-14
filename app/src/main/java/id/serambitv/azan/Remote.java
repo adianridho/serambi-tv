@@ -1,0 +1,215 @@
+package id.serambitv.azan;
+
+import android.accessibilityservice.AccessibilityService;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
+import android.util.Base64;
+import android.util.Log;
+import android.view.KeyEvent;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.security.GeneralSecurityException;
+import java.security.KeyFactory;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.SecureRandom;
+import java.security.interfaces.RSAPrivateCrtKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.RSAPublicKeySpec;
+import java.util.Collections;
+
+/** Remote HP di dalam layanan aksesibilitas: server web + tombol lewat ADB ke TV sendiri. */
+final class Remote implements RemoteServer.Actions {
+    static final int PORT = 8787;
+
+    private final AccessibilityService service;
+    private final RemoteServer server;
+    private AdbLink link;
+
+    private Remote(AccessibilityService service) throws IOException {
+        this.service = service;
+        server = new RemoteServer(new RemoteAuth(pin(service), System::currentTimeMillis), page(service), this);
+        server.start(PORT);
+    }
+
+    static boolean enabled(Context c) {
+        return Updater.prefs(c).getBoolean("remote", false);
+    }
+
+    /** Menyalakan atau mematikan sesuai setelan. */
+    static Remote sync(AccessibilityService s, Remote current) {
+        if (enabled(s) && current == null) {
+            try {
+                Log.i(WatchService.TAG, "remote aktif di port " + PORT);
+                return new Remote(s);
+            } catch (IOException e) {
+                Log.w(WatchService.TAG, "remote gagal", e);
+                return null;
+            }
+        }
+        if (!enabled(s) && current != null) {
+            current.stop();
+            return null;
+        }
+        return current;
+    }
+
+    synchronized void stop() {
+        server.stop();
+        drop();
+    }
+
+    static String pin(Context c) {
+        SharedPreferences p = Updater.prefs(c);
+        String pin = p.getString("remotePin", null);
+        if (pin == null) {
+            pin = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+            p.edit().putString("remotePin", pin).commit();
+        }
+        return pin;
+    }
+
+    /** Alamat IPv4 lokal TV, atau null bila tidak tersambung. */
+    static String address() {
+        try {
+            for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                for (InetAddress a : Collections.list(n.getInetAddresses())) {
+                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) return a.getHostAddress();
+                }
+            }
+        } catch (IOException ignored) { }
+        return null;
+    }
+
+    private static byte[] page(Context c) throws IOException {
+        try (InputStream in = c.getAssets().open("remote.html")) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] b = new byte[4096];
+            for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
+            return out.toByteArray();
+        }
+    }
+
+    private static synchronized KeyPair key(Context c) throws IOException, GeneralSecurityException {
+        File f = new File(c.getFilesDir(), "adbkey");
+        if (!f.exists()) {
+            KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
+            g.initialize(2048);
+            Files.write(f.toPath(), g.generateKeyPair().getPrivate().getEncoded());
+        }
+        KeyFactory factory = KeyFactory.getInstance("RSA");
+        RSAPrivateCrtKey priv = (RSAPrivateCrtKey) factory.generatePrivate(
+                new PKCS8EncodedKeySpec(Files.readAllBytes(f.toPath())));
+        return new KeyPair(factory.generatePublic(
+                new RSAPublicKeySpec(priv.getModulus(), priv.getPublicExponent())), priv);
+    }
+
+    /** Meminta izin debugging; TV menampilkan dialognya. Panggil di luar thread utama. */
+    static boolean authorize(Context c) {
+        try (AdbLink l = AdbLink.connect("127.0.0.1", 5555, key(c), true)) {
+            return true;
+        } catch (Exception e) {
+            Log.w(WatchService.TAG, "izin tombol gagal", e);
+            return false;
+        }
+    }
+
+    private void drop() {
+        try {
+            if (link != null) link.close();
+        } catch (IOException ignored) { }
+        link = null;
+    }
+
+    private synchronized boolean inject(String line) {
+        // Sekali coba ulang: sambungan lama bisa mati setelah TV tidur.
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                if (link == null) {
+                    AdbLink l = AdbLink.connect("127.0.0.1", 5555, key(service), false);
+                    try {
+                        l.open("exec:CLASSPATH='" + service.getApplicationInfo().sourceDir
+                                + "' exec app_process / " + Injector.class.getName());
+                    } catch (IOException e) {
+                        l.close();
+                        throw e;
+                    }
+                    link = l;
+                }
+                link.write((line + "\n").getBytes(StandardCharsets.US_ASCII));
+                return true;
+            } catch (AdbLink.NotAuthorized e) {
+                return false;
+            } catch (Exception e) {
+                Log.w(WatchService.TAG, "kirim tombol gagal", e);
+                drop();
+            }
+        }
+        return false;
+    }
+
+    private static final String NEEDS = "Belum diizinkan. Di TV: Pengaturan azan, Remote HP, Izinkan tombol.";
+
+    @Override public String perform(String kind, String value) {
+        switch (kind) {
+            case "app":
+                return launch(value);
+            case "text":
+                if (value.isEmpty() || value.length() > 200) return "Teks kosong atau terlalu panjang";
+                return inject("t " + Base64.encodeToString(value.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))
+                        ? null : NEEDS;
+            default:
+                Integer code = RemoteKeys.code(value);
+                if (code == null) return "Tombol tidak dikenal";
+                return inject("k " + code) || fallback(value, code) ? null : NEEDS;
+        }
+    }
+
+    // Tanpa izin debugging, sebagian tombol tetap bisa lewat API biasa.
+    private boolean fallback(String name, int code) {
+        AudioManager audio = (AudioManager) service.getSystemService(Context.AUDIO_SERVICE);
+        switch (name) {
+            case "back":
+                return service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);
+            case "home":
+                return service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME);
+            case "volup":
+                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI);
+                return true;
+            case "voldown":
+                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI);
+                return true;
+            case "mute":
+                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, AudioManager.FLAG_SHOW_UI);
+                return true;
+            case "play":
+            case "rew":
+            case "ff":
+                audio.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, code));
+                audio.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, code));
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private String launch(String id) {
+        String pkg = id.equals("youtube") ? "com.google.android.youtube.tv"
+                : id.equals("netflix") ? "com.netflix.ninja"
+                : id.equals("vidio") ? "com.vidio.android.tv" : null;
+        Intent i = pkg == null ? null : service.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
+        if (i == null) return "Aplikasi tidak ada di TV";
+        service.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        return null;
+    }
+}

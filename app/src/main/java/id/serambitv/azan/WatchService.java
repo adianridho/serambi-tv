@@ -24,6 +24,11 @@ public class WatchService extends AccessibilityService {
     private long loaded = -1;
     private long lastUpdate;
     private android.net.ConnectivityManager.NetworkCallback network;
+    private Remote remote;
+    // Disimpan di field: SharedPreferences hanya memegang pendengar secara lemah.
+    private final SharedPreferences.OnSharedPreferenceChangeListener prefChanged = (p, key) -> {
+        if ("remote".equals(key)) remote = Remote.sync(this, remote);
+    };
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -53,6 +58,8 @@ public class WatchService extends AccessibilityService {
         } else {
             registerReceiver(test, f, android.Manifest.permission.DUMP, null);
         }
+        Updater.prefs(this).registerOnSharedPreferenceChangeListener(prefChanged);
+        remote = Remote.sync(this, remote);
         handler.removeCallbacks(tick);
         handler.post(tick);
         Log.i(TAG, "layanan aktif");
@@ -114,6 +121,9 @@ public class WatchService extends AccessibilityService {
     }
 
     @Override public void onDestroy() {
+        Updater.prefs(this).unregisterOnSharedPreferenceChangeListener(prefChanged);
+        if (remote != null) remote.stop();
+        remote = null;
         handler.removeCallbacks(tick);
         if (network != null) ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(network);
         try { unregisterReceiver(test); } catch (IllegalArgumentException ignored) { }
