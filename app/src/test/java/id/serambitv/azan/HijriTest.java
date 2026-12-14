@@ -17,6 +17,11 @@ public class HijriTest {
         assertEquals("2 Ramadan 1448 H", Hijri.label(FIRST, 1));
         assertFalse(Hijri.isRamadan(FIRST, -1));
     }
+    @Test public void labelWithIslamicDayName() {
+        assertEquals("Itsnain, 1 Ramadan 1448 H", Hijri.full(FIRST, 0));
+        assertEquals("Jumat, 5 Ramadan 1448 H", Hijri.full(FIRST.plusDays(4), 0));
+        assertEquals("Ahad, 7 Ramadan 1448 H", Hijri.full(FIRST.plusDays(6), 0));
+    }
     @Test public void ramadan() {
         assertTrue(Hijri.isRamadan(FIRST, 0));
         assertFalse(Hijri.isRamadan(FIRST.minusDays(1), 0));

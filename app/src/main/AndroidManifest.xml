@@ -51,5 +51,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+        <provider
+            android:name=".HijriProvider"
+            android:authorities="id.serambitv.azan.hijriah"
+            android:exported="true" />
     </application>
 </manifest>

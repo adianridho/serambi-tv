@@ -25,6 +25,13 @@ final class Hijri {
                 + " " + h.get(ChronoField.YEAR) + " H";
     }
 
+    private static final String[] DAYS = { "Itsnain", "Tsulasa", "Arbiaa", "Khamis", "Jumat", "Sabtu", "Ahad" };
+
+    /** Nama hari Islam dan tanggal Hijriah. Koreksi menggeser tanggalnya saja, bukan nama harinya. */
+    static String full(LocalDate day, int correction) {
+        return DAYS[day.getDayOfWeek().getValue() - 1] + ", " + label(day, correction);
+    }
+
     static boolean isRamadan(LocalDate day, int correction) {
         return HijrahDate.from(day.plusDays(correction)).get(ChronoField.MONTH_OF_YEAR) == 9;
     }

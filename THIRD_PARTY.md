@@ -20,3 +20,7 @@
 - api: https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_05.ogv
 - air: https://commons.wikimedia.org/wiki/File:Minnehaha_Falls,_Minneapolis.webm
 - akuarium: https://commons.wikimedia.org/wiki/File:Ozeaneum_Stralsund_2019-04_002.webm
+
+## beranda/ (menu utama)
+
+Diturunkan dari CleanYourTV (MIT, Copyright (c) 2026 Gathin). Lisensinya ada di beranda/LICENSE.
