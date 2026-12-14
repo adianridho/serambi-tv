@@ -46,6 +46,12 @@ public class MainActivity extends Activity {
         new File(root, "subuh").mkdirs();
         if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
         draw();
+        // Pemasangan baru: pilih mode dulu (sekali, tidak saat layar digambar ulang).
+        if (state == null && Mode.saved(this) == null) pilihMode();
+    }
+
+    private void pilihMode() {
+        startActivity(new android.content.Intent(this, PilihModeActivity.class));
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
@@ -297,6 +303,7 @@ public class MainActivity extends Activity {
     private void tekan(Baris b) {
         if (b == Baris.LOKASI) pickProvince();
         else if (b == Baris.REMOTE) pickRemote();
+        else if (b == Baris.MODE) pilihMode();
         else if (salat(b) != null) {
             // OK: dengarkan contoh, tekan lagi untuk berhenti.
             if (bunyi == b) stop();
@@ -305,7 +312,7 @@ public class MainActivity extends Activity {
                 play(Sounds.choose(root, p, Updater.prefs(this).getString("suara_" + p, "")));
                 bunyi = b;
             }
-        } else if (b != Baris.MODE) ganti(b, 1);
+        } else ganti(b, 1);
     }
 
     private boolean serviceOn() {

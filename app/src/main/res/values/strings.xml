@@ -52,6 +52,19 @@
     <string name="belum_dipilih">Belum dipilih</string>
     <string name="nyala">Aktif</string>
     <string name="padam">Mati</string>
+    <string name="pilih_judul">Pilih mode TV</string>
+    <string name="pilih_petunjuk">Geser kiri atau kanan, lalu tekan OK. Bisa diganti kapan saja.</string>
+    <string name="dipakai">Dipakai</string>
+    <string-array name="kartu_umum">
+        <item>Jam dan tanggal</item>
+        <item>Foto latar</item>
+        <item>Tanpa azan</item>
+    </string-array>
+    <string-array name="kartu_muslim">
+        <item>Jadwal salat dan azan</item>
+        <item>Imsak dan berbuka</item>
+        <item>Hitung mundur momen Islam</item>
+    </string-array>
     <string-array name="salat">
         <item>Subuh</item>
         <item>Dzuhur</item>

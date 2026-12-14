@@ -13,6 +13,11 @@ public class ModeTest {
 
     @Test public void pilihanTersimpanDipakai() { assertEquals(Mode.UMUM, Mode.dari("UMUM", true)); }
 
+    // Masjid belum ditawarkan sampai layarnya dibuat.
+    @Test public void yangDitawarkan() {
+        assertEquals(java.util.Arrays.asList(Mode.UMUM, Mode.MUSLIM), Mode.ditawarkan());
+    }
+
     @Test public void hanyaMuslimDanMasjidYangAzan() {
         assertFalse(Mode.UMUM.azan());
         assertTrue(Mode.MUSLIM.azan());

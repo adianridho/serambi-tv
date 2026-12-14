@@ -52,6 +52,19 @@
     <string name="belum_dipilih">Not selected</string>
     <string name="nyala">On</string>
     <string name="padam">Off</string>
+    <string name="pilih_judul">Choose TV mode</string>
+    <string name="pilih_petunjuk">Move left or right, then press OK. You can change it any time.</string>
+    <string name="dipakai">In use</string>
+    <string-array name="kartu_umum">
+        <item>Clock and date</item>
+        <item>Background photos</item>
+        <item>No adhan</item>
+    </string-array>
+    <string-array name="kartu_muslim">
+        <item>Prayer times and adhan</item>
+        <item>Imsak and iftar</item>
+        <item>Countdown to Islamic dates</item>
+    </string-array>
     <string-array name="salat">
         <item>Fajr</item>
         <item>Dhuhr</item>

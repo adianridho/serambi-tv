@@ -52,6 +52,19 @@
     <string name="belum_dipilih">Belum dipilih</string>
     <string name="nyala">Hidup</string>
     <string name="padam">Mati</string>
+    <string name="pilih_judul">Pilih mod TV</string>
+    <string name="pilih_petunjuk">Gerakkan kiri atau kanan, kemudian tekan OK. Boleh ditukar pada bila-bila masa.</string>
+    <string name="dipakai">Digunakan</string>
+    <string-array name="kartu_umum">
+        <item>Jam dan tarikh</item>
+        <item>Foto latar</item>
+        <item>Tanpa azan</item>
+    </string-array>
+    <string-array name="kartu_muslim">
+        <item>Jadual solat dan azan</item>
+        <item>Imsak dan berbuka</item>
+        <item>Kiraan detik hari kebesaran</item>
+    </string-array>
     <string-array name="salat">
         <item>Subuh</item>
         <item>Zohor</item>
