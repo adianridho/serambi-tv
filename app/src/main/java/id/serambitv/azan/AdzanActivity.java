@@ -38,7 +38,12 @@ public class AdzanActivity extends Activity {
                 .setAudioAttributes(attrs).build();
         am.requestAudioFocus(focus);
 
-        player = MediaPlayer.create(this, R.raw.adzan, attrs, am.generateAudioSessionId());
+        player = null;
+        java.io.File file = name == null ? null : Sounds.choose(MainActivity.soundRoot(this), Schedule.Prayer.valueOf(name),
+                getSharedPreferences("azan", MODE_PRIVATE).getString("suara_" + name, ""));
+        if (file != null) player = MediaPlayer.create(this, android.net.Uri.fromFile(file), null, attrs, am.generateAudioSessionId());
+        Log.i(WatchService.TAG, "suara: " + (player != null ? file.getName() : "bawaan"));
+        if (player == null) player = MediaPlayer.create(this, R.raw.adzan, attrs, am.generateAudioSessionId());
         if (player == null) {
             Log.w(WatchService.TAG, "suara azan tidak bisa diputar");
             return;

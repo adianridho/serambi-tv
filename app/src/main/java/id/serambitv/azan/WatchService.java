@@ -34,7 +34,8 @@ public class WatchService extends AccessibilityService {
 
     private final BroadcastReceiver test = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            call(Schedule.Prayer.DZUHUR);
+            String p = i.getStringExtra("prayer");
+            call(p == null ? Schedule.Prayer.DZUHUR : Schedule.Prayer.valueOf(p));
         }
     };
 
