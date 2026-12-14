@@ -212,10 +212,10 @@
                     android:singleLine="true"
                     android:ellipsize="end"
                     android:layout_marginStart="4dp"
-                    android:textColor="#8CFFFFFF"
-                    android:textSize="12sp"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="19sp"
                     android:fontFamily="@string/font_medium"
-                    android:letterSpacing="0.22"
+                    android:letterSpacing="0.14"
                     android:textAllCaps="true" />
 
                 <LinearLayout
@@ -231,7 +231,7 @@
                         android:format12Hour="h:mm"
                         android:format24Hour="HH:mm"
                         android:textColor="#FFFFFFFF"
-                        android:textSize="52sp"
+                        android:textSize="60sp"
                         android:fontFamily="@string/font_light"
                         android:letterSpacing="-0.04"
                         android:fontFeatureSettings="tnum"
@@ -296,10 +296,10 @@
                             android:ellipsize="end"
                             android:format12Hour="@string/date_format_home"
                             android:format24Hour="@string/date_format_home"
-                            android:textColor="#A6FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="19sp"
                             android:fontFamily="@string/font_regular"
-                            android:letterSpacing="0.14"
+                            android:letterSpacing="0.08"
                             android:textAllCaps="true" />
 
                         <!-- Tanggal Hijriah dari aplikasi Serambi TV; disembunyikan bila aplikasinya tidak ada. -->
@@ -311,10 +311,10 @@
                             android:layout_marginTop="6dp"
                             android:singleLine="true"
                             android:ellipsize="end"
-                            android:textColor="#A6FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="19sp"
                             android:fontFamily="@string/font_regular"
-                            android:letterSpacing="0.14"
+                            android:letterSpacing="0.08"
                             android:textAllCaps="true"
                             android:visibility="gone" />
 
