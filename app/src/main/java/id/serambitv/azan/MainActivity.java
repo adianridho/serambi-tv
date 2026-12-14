@@ -72,20 +72,30 @@ public class MainActivity extends Activity {
 
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(48), dp(24), dp(48), dp(20));
+        page.setPadding(dp(48), dp(16), dp(48), dp(12));
         TextView judul = teks(26, EMAS);
         judul.setText(mode == null ? getString(R.string.judul_awal) : getString(R.string.judul_pengaturan, namaMode(mode)));
         page.addView(judul);
         TextView petunjuk = teks(13, TEKS);
         petunjuk.setText(R.string.petunjuk);
-        petunjuk.setPadding(0, dp(2), 0, dp(10));
+        petunjuk.setPadding(0, dp(2), 0, dp(6));
         page.addView(petunjuk);
 
+        // Di atas daftar supaya tetap terlihat tanpa menggulir.
+        if (ibadah) {
+            TextView contoh = teks(12, Color.LTGRAY);
+            contoh.setText(R.string.petunjuk_azan);
+            page.addView(contoh);
+            hariIni = teks(12, Color.LTGRAY);
+            hariIni.setPadding(0, dp(2), 0, dp(6));
+            page.addView(hariIni);
+        }
+
         View peringatan = null;
-        if (ibadah && !serviceOn()) {
+        if (Baris.perluLayanan(mode, serviceOn(), Remote.enabled(this))) {
             Button fix = new Button(this);
             fix.setAllCaps(false);
-            fix.setText(R.string.peringatan_layanan);
+            fix.setText(ibadah ? R.string.peringatan_layanan : R.string.peringatan_remote);
             fix.setTextColor(Color.rgb(255, 196, 107));
             fix.setId(View.generateViewId());
             fix.setOnClickListener(v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)));
@@ -94,24 +104,13 @@ public class MainActivity extends Activity {
         }
 
         List<Baris> daftar = Baris.untuk(mode);
-        // Daftar panjang dibagi dua kolom; daftar pendek satu kolom di tengah.
-        boolean dua = daftar.size() > 6;
+        // Satu kolom: kiri dan kanan hanya untuk mengganti nilai, bukan pindah kolom.
         LinearLayout kolom = new LinearLayout(this);
-        kolom.setGravity(Gravity.CENTER_HORIZONTAL);
-        LinearLayout kiri = new LinearLayout(this), kanan = new LinearLayout(this);
-        kiri.setOrientation(LinearLayout.VERTICAL);
-        kanan.setOrientation(LinearLayout.VERTICAL);
-        if (dua) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
-            lp.setMargins(0, 0, dp(12), 0);
-            kolom.addView(kiri, lp);
-            kolom.addView(kanan, new LinearLayout.LayoutParams(0, -2, 1));
-        } else {
-            kolom.addView(kiri, new LinearLayout.LayoutParams(dp(520), -2));
-        }
-        page.addView(kolom);
-        int separuh = dua ? (daftar.size() + 1) / 2 : daftar.size();
-        for (int i = 0; i < daftar.size(); i++) (i < separuh ? kiri : kanan).addView(baris(daftar.get(i)));
+        kolom.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams tengah = new LinearLayout.LayoutParams(dp(640), -2);
+        tengah.gravity = Gravity.CENTER_HORIZONTAL;
+        page.addView(kolom, tengah);
+        for (Baris b : daftar) kolom.addView(baris(b));
 
         // Kiri dan kanan dipakai untuk nilai, jadi atas dan bawah melewati semua baris berurutan.
         for (int i = 0; i < daftar.size(); i++) {
@@ -121,18 +120,6 @@ public class MainActivity extends Activity {
             v.setNextFocusDownId(i + 1 < daftar.size() ? kotak.get(daftar.get(i + 1)).getId() : v.getId());
         }
         if (peringatan != null) peringatan.setNextFocusDownId(kotak.get(daftar.get(0)).getId());
-
-        if (ibadah) {
-            TextView contoh = teks(12, Color.LTGRAY);
-            contoh.setText(R.string.petunjuk_azan);
-            contoh.setGravity(Gravity.CENTER);
-            contoh.setPadding(0, dp(10), 0, 0);
-            page.addView(contoh);
-            hariIni = teks(12, Color.LTGRAY);
-            hariIni.setGravity(Gravity.CENTER);
-            hariIni.setPadding(0, dp(6), 0, 0);
-            page.addView(hariIni);
-        }
 
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.setFillViewport(true);
@@ -151,15 +138,15 @@ public class MainActivity extends Activity {
         v.setFocusable(true);
         v.setClickable(true);
         v.setGravity(Gravity.CENTER_VERTICAL);
-        v.setPadding(dp(14), dp(6), dp(14), dp(6));
-        v.setMinimumHeight(dp(40));
+        v.setPadding(dp(14), dp(3), dp(14), dp(3));
+        v.setMinimumHeight(dp(32));
         TextView label = teks(15, TEKS), isi = teks(15, TEKS);
         label.setText(label(b));
         isi.setGravity(Gravity.END);
         isi.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         v.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
         v.addView(isi);
-        isi.setMaxWidth(dp(230));
+        isi.setMaxWidth(dp(360));
         sorot(v, false);
         v.setOnFocusChangeListener((view, ada) -> {
             sorot(v, ada);
@@ -174,7 +161,7 @@ public class MainActivity extends Activity {
         });
         v.setOnClickListener(view -> tekan(b));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(0, dp(3), 0, dp(3));
+        lp.setMargins(0, dp(2), 0, dp(2));
         v.setLayoutParams(lp);
         nilai.put(b, isi);
         kotak.put(b, v);
@@ -353,7 +340,7 @@ public class MainActivity extends Activity {
                 String[] names = new String[items.size()];
                 for (int i = 0; i < names.length; i++) names[i] = items.get(i).name;
                 runOnUiThread(() -> {
-                    if (isFinishing()) return;
+                    if (!Baris.bolehDialog(isFinishing(), isDestroyed())) return;
                     new AlertDialog.Builder(this).setTitle(title)
                             .setItems(names, (d, i) -> then.accept(items.get(i))).show();
                 });
@@ -396,7 +383,9 @@ public class MainActivity extends Activity {
                 .setMessage(message)
                 .setPositiveButton(on ? R.string.matikan : R.string.aktifkan, (d, i) -> {
                     Updater.prefs(this).edit().putBoolean("remote", !on).commit();
-                    segar();
+                    // Digambar ulang: peringatan layanan bergantung pada remote.
+                    fokus = Baris.REMOTE;
+                    draw();
                     if (!on) pickRemote();
                 })
                 .setNegativeButton(R.string.tutup, null);

@@ -12,6 +12,7 @@
     <string name="lokasi_belum">No location selected</string>
     <string name="momen_hari_ini">Today is %1$s</string>
     <string name="peringatan_layanan">WARNING: automatic adhan is off. Press to turn it on in Accessibility</string>
+    <string name="peringatan_remote">WARNING: phone remote is not running. Press to turn it on in Accessibility</string>
     <string name="bawaan">Built-in (KLCC)</string>
     <string name="azan_nama">%1$s adhan</string>
     <string name="volume_azan">Adhan volume</string>

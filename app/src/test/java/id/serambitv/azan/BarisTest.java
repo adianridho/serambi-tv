@@ -19,4 +19,20 @@ public class BarisTest {
         assertEquals(3, Baris.geser(0, -1, 4));
         assertEquals(0, Baris.geser(3, 1, 4));
     }
+
+    // Server remote HP berjalan di layanan aksesibilitas, jadi mode Umum pun butuh peringatan.
+    @Test public void peringatanLayanan() {
+        assertEquals(true, Baris.perluLayanan(Mode.UMUM, false, true));
+        assertEquals(false, Baris.perluLayanan(Mode.UMUM, false, false));
+        assertEquals(true, Baris.perluLayanan(Mode.MUSLIM, false, false));
+        assertEquals(true, Baris.perluLayanan(null, false, false));
+        assertEquals(false, Baris.perluLayanan(Mode.MUSLIM, true, true));
+    }
+
+    // Activity yang digambar ulang sudah hancur tetapi tidak "finishing".
+    @Test public void dialogHanyaUntukLayarYangMasihAda() {
+        assertEquals(true, Baris.bolehDialog(false, false));
+        assertEquals(false, Baris.bolehDialog(true, false));
+        assertEquals(false, Baris.bolehDialog(false, true));
+    }
 }

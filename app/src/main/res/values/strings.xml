@@ -12,6 +12,7 @@
     <string name="lokasi_belum">Lokasi belum dipilih</string>
     <string name="momen_hari_ini">Hari ini %1$s</string>
     <string name="peringatan_layanan">PERINGATAN: azan otomatis mati. Tekan untuk menyalakan di Aksesibilitas</string>
+    <string name="peringatan_remote">PERINGATAN: remote HP belum aktif. Tekan untuk menyalakan di Aksesibilitas</string>
     <string name="bawaan">Bawaan (KLCC)</string>
     <string name="azan_nama">Azan %1$s</string>
     <string name="volume_azan">Volume azan</string>

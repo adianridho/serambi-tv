@@ -12,6 +12,7 @@
     <string name="lokasi_belum">Lokasi belum dipilih</string>
     <string name="momen_hari_ini">Hari ini %1$s</string>
     <string name="peringatan_layanan">AMARAN: azan automatik dimatikan. Tekan untuk menghidupkannya di Kebolehaksesan</string>
+    <string name="peringatan_remote">AMARAN: alat kawalan telefon belum aktif. Tekan untuk menghidupkannya di Kebolehaksesan</string>
     <string name="bawaan">Lalai (KLCC)</string>
     <string name="azan_nama">Azan %1$s</string>
     <string name="volume_azan">Kelantangan azan</string>

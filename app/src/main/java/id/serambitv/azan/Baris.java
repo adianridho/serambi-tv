@@ -12,6 +12,15 @@ enum Baris {
         return m == Mode.UMUM ? Arrays.asList(MODE, BAHASA, LATAR, REMOTE) : Arrays.asList(values());
     }
 
+    /** Azan dan server remote HP sama-sama berjalan di layanan aksesibilitas. */
+    static boolean perluLayanan(Mode m, boolean layananHidup, boolean remoteNyala) {
+        return !layananHidup && (m != Mode.UMUM || remoteNyala);
+    }
+
+    static boolean bolehDialog(boolean selesai, boolean hancur) {
+        return !selesai && !hancur;
+    }
+
     static int geser(int posisi, int arah, int jumlah) {
         return Math.floorMod(posisi + arah, jumlah);
     }
