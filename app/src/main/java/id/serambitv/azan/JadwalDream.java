@@ -45,7 +45,7 @@ public class JadwalDream extends DreamService {
     private final List<String> photos = new ArrayList<>();
     private File ownPhotos;
     private LinearLayout page, row;
-    private TextView clock, date, countdown, events;
+    private TextView clock, date, countdown, events, ramadan;
     private Typeface font;
     private Schedule schedule;
     private int minute = -1;
@@ -123,6 +123,20 @@ public class JadwalDream extends DreamService {
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
         events = text(page, 18, Color.LTGRAY, 300);
         events.setPadding(0, dp(12), 0, 0);
+        // Hitung mundur Ramadan di pojok kanan atas; hilang selama Ramadan.
+        ramadan = new TextView(this);
+        ramadan.setTypeface(font);
+        ramadan.setFontVariationSettings("'wght' 600");
+        ramadan.setTextSize(16);
+        ramadan.setTextColor(Color.rgb(16, 42, 34));
+        ramadan.setPadding(dp(16), dp(8), dp(16), dp(8));
+        GradientDrawable pil = new GradientDrawable();
+        pil.setColor(Color.rgb(218, 180, 106));
+        pil.setCornerRadius(dp(24));
+        ramadan.setBackground(pil);
+        FrameLayout.LayoutParams pojok = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+        pojok.setMargins(0, dp(28), dp(32), 0);
+        root.addView(ramadan, pojok);
         setContentView(root);
         findPhotos();
     }
@@ -214,6 +228,9 @@ public class JadwalDream extends DreamService {
         row.setVisibility(ibadah ? View.VISIBLE : View.GONE);
         countdown.setVisibility(ibadah ? View.VISIBLE : View.GONE);
         events.setVisibility(ibadah ? View.VISIBLE : View.GONE);
+        int hari = ibadah ? Hijri.hariKeRamadan(now.toLocalDate(), Hijri.saved(this)) : -1;
+        ramadan.setVisibility(hari > 0 ? View.VISIBLE : View.GONE);
+        ramadan.setText("Ramadan " + hari + " hari lagi");
         if (!ibadah) {
             date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", new Locale("id", "ID"))));
             geser();
@@ -224,7 +241,7 @@ public class JadwalDream extends DreamService {
                 + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this))
                 + "  \u00b7  " + (city.isEmpty() ? "Lokasi belum dipilih" : city));
 
-        events.setText(Hijri.events(now.toLocalDate(), Hijri.saved(this)));
+        events.setText(momen(now.toLocalDate()));
         LocalTime[] today = schedule.times(now.toLocalDate());
         LocalTime[] extra = schedule.extras(now.toLocalDate());
         Schedule.Next next = schedule.next(now);
@@ -251,6 +268,16 @@ public class JadwalDream extends DreamService {
     private void geser() {
         page.setTranslationX(dp(minute % 5 * 4 - 8));
         page.setTranslationY(dp(minute % 3 * 6 - 6));
+    }
+
+    private static final String[] MOMEN = { "Tahun Baru Hijriah", "Maulid Nabi", "Isra Mikraj", "Nuzulul Quran",
+            "Idulfitri", "Iduladha" };
+
+    private String momen(java.time.LocalDate hariIni) {
+        Hijri.Hitung h = Hijri.terdekat(hariIni, Hijri.saved(this));
+        if (h == null) return "";
+        String nama = MOMEN[h.momen.ordinal()];
+        return h.hari == 0 ? "Hari ini " + nama : nama + " " + h.hari + " hari lagi";
     }
 
     private boolean ibadah() {

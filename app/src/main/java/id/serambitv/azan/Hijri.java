@@ -39,28 +39,45 @@ final class Hijri {
         return new int[] { h.get(ChronoField.YEAR), h.get(ChronoField.MONTH_OF_YEAR), h.get(ChronoField.DAY_OF_MONTH) };
     }
 
-    /** { bulan, tanggal } Hijriah dari tiap momen. */
-    private static final int[][] EVENT_DATES = { { 1, 1 }, { 1, 10 }, { 3, 12 }, { 7, 27 }, { 8, 15 }, { 9, 1 },
-            { 9, 17 }, { 10, 1 }, { 12, 10 } };
-    private static final String[] EVENT_NAMES = { "Tahun Baru Islam", "Asyura", "Maulid Nabi", "Isra Mikraj",
-            "Nisfu Syakban", "Ramadan", "Nuzulul Quran", "Idulfitri", "Iduladha" };
+    /** Enam hari besar, dengan bulan dan tanggal Hijriahnya. */
+    enum Momen {
+        TAHUN_BARU(1, 1), MAULID(3, 12), ISRA_MIKRAJ(7, 27), NUZULUL_QURAN(9, 17), IDULFITRI(10, 1), IDULADHA(12, 10);
 
-    /** Momen Islam terdekat, ditambah Ramadan bila bukan itu yang terdekat. */
-    static String events(LocalDate today, int correction) {
-        boolean ramadanNow = isRamadan(today, correction);
-        String nearest = null, ramadan = null;
-        for (int n = 0; n < 400 && (nearest == null || ramadan == null); n++) {
-            int[] h = of(today.plusDays(n + correction));
-            for (int i = 0; i < EVENT_DATES.length; i++) {
-                if (h[1] != EVENT_DATES[i][0] || h[2] != EVENT_DATES[i][1]) continue;
-                String text = n == 0 ? "Hari ini " + EVENT_NAMES[i] : EVENT_NAMES[i] + " " + n + " hari lagi";
-                if (nearest == null) nearest = text;
-                if (ramadan == null && EVENT_NAMES[i].equals("Ramadan")) ramadan = text;
-            }
+        private final int bulan, tanggal;
+
+        Momen(int bulan, int tanggal) {
+            this.bulan = bulan;
+            this.tanggal = tanggal;
         }
-        if (nearest == null) return "";
-        if (ramadanNow || ramadan == null || ramadan.equals(nearest)) return nearest;
-        return nearest + "  \u00b7  " + ramadan;
+    }
+
+    static final class Hitung {
+        final Momen momen;
+        final int hari;
+
+        Hitung(Momen momen, int hari) {
+            this.momen = momen;
+            this.hari = hari;
+        }
+    }
+
+    /** Hari besar terdekat, hari ini termasuk (hari = 0). */
+    static Hitung terdekat(LocalDate today, int correction) {
+        for (int n = 0; n < 400; n++) {
+            int[] h = of(today.plusDays(n + correction));
+            for (Momen m : Momen.values()) if (h[1] == m.bulan && h[2] == m.tanggal) return new Hitung(m, n);
+        }
+        return null;
+    }
+
+    /** Hari menuju 1 Ramadan, atau -1 selama Ramadan. */
+    static int hariKeRamadan(LocalDate today, int correction) {
+        if (isRamadan(today, correction)) return -1;
+        for (int n = 1; n < 400; n++) {
+            int[] h = of(today.plusDays(n + correction));
+            if (h[1] == 9) return n;
+        }
+        return -1;
     }
 
     static int saved(Context c) {

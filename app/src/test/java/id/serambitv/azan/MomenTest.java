@@ -1,6 +1,6 @@
 package id.serambitv.azan;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 
 import java.time.LocalDate;
 import org.junit.Test;
@@ -16,13 +16,28 @@ public class MomenTest {
         assertEquals("1 Muharam 1449 H", Hijri.label(d("2027-06-06"), 0));
         assertEquals("21 Jumadilakhir 1448 H", Hijri.label(d("2026-12-01"), 0));
     }
-    @Test public void nearestEventAndRamadan() {
-        assertEquals("Isra Mikraj 22 hari lagi  \u00b7  Ramadan 56 hari lagi", Hijri.events(d("2026-12-14"), 0));
+
+    @Test public void hariIni14Desember() {
+        Hijri.Hitung h = Hijri.terdekat(d("2026-12-14"), 0);
+        assertEquals(Hijri.Momen.ISRA_MIKRAJ, h.momen);
+        assertEquals(22, h.hari);
+        assertEquals(56, Hijri.hariKeRamadan(d("2026-12-14"), 0));
     }
-    @Test public void eventDay() {
-        assertEquals("Hari ini Isra Mikraj  \u00b7  Ramadan 34 hari lagi", Hijri.events(d("2027-01-05"), 0));
+
+    @Test public void selamaRamadanHitungMundurnyaHilang() {
+        assertEquals(-1, Hijri.hariKeRamadan(d("2027-02-08"), 0));
+        assertEquals(Hijri.Momen.NUZULUL_QURAN, Hijri.terdekat(d("2027-02-08"), 0).momen);
     }
-    @Test public void duringRamadanNextIsNuzulul() {
-        assertEquals("Nuzulul Quran 8 hari lagi", Hijri.events(d("2027-02-16"), 0));
+
+    @Test public void satuSyawalMunculLagi() {
+        assertTrue(Hijri.hariKeRamadan(d("2027-03-10"), 0) > 300);
+        assertEquals(Hijri.Momen.IDULFITRI, Hijri.terdekat(d("2027-03-10"), 0).momen);
+        assertEquals(0, Hijri.terdekat(d("2027-03-10"), 0).hari);
+    }
+
+    // Asyura (10 Muharam) dan Nisfu Syakban tidak dihitung.
+    @Test public void hanyaEnamHariBesar() {
+        assertEquals(6, Hijri.Momen.values().length);
+        assertEquals(Hijri.Momen.MAULID, Hijri.terdekat(d("2027-06-07"), 0).momen);
     }
 }
