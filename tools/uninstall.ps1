@@ -9,4 +9,6 @@ if (Test-Path $simpan) {
     if ($on -eq '0' -or $on -eq '1') { adb -s $s shell settings put secure accessibility_enabled $on }
     Remove-Item $simpan
 }
+# Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
+adb -s $s shell pm enable com.google.android.tvlauncher
 adb -s $s uninstall id.serambitv.azan
