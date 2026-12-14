@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serambi TV - Masjid</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f2a22;color:#f6f1e4;font:16px system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:19px;color:#d9b46a}
+h2{font-size:15px;color:#d9b46a;margin:24px 0 8px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#cfc8b4}
+input,textarea,select,button{font:inherit;width:100%;border:1px solid #3d5b50;border-radius:10px;background:#173b30;color:#f6f1e4;padding:11px}
+button{background:#d9b46a;color:#0f2a22;border:0;font-weight:600;margin-top:10px}
+button.q{background:#173b30;color:#f6f1e4;border:1px solid #3d5b50;font-weight:400}
+.t{display:grid;grid-template-columns:100px 1fr 44px;gap:6px;margin-bottom:12px}
+.t>input:first-child{grid-column:1/-1}
+.t>*{margin:0;padding:9px 6px}
+.c{display:flex;gap:10px;align-items:center;margin-top:12px}
+.c input{width:22px;height:22px}
+.c label{margin:0}
+#msg{position:sticky;bottom:0;min-height:24px;padding:4px;background:#0f2a22;color:#ffc46b}
+#msg:empty{display:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 data-t="judul"></h1>
+<form id="login">
+  <input id="pin" inputmode="numeric" maxlength="6" data-p="pin" autocomplete="off">
+  <button data-t="sambung"></button>
+</form>
+<form id="isi" hidden>
+  <h2 data-t="identitas"></h2>
+  <label data-t="nama"></label><input id="nama" maxlength="60">
+  <label data-t="alamat"></label><input id="alamat" maxlength="90">
+  <label data-t="teks"></label><textarea id="teks" maxlength="400" rows="3"></textarea>
+  <h2 data-t="jumat"></h2>
+  <label data-t="khatib"></label><input id="khatib" maxlength="40">
+  <label data-t="imam"></label><input id="imam" maxlength="40">
+  <label data-t="muazin"></label><input id="muazin" maxlength="40">
+  <h2 data-t="kas"></h2>
+  <div class="c"><input type="checkbox" id="tampilKas"><label for="tampilKas" data-t="tayangKas"></label></div>
+  <label data-t="periode"></label><input id="periode" maxlength="40">
+  <label data-t="uang"></label><select id="mataUang"><option>Rp</option><option>RM</option><option>S$</option><option>B$</option></select>
+  <label data-t="awal"></label><input id="saldoAwal" inputmode="numeric">
+  <label data-t="transaksi"></label>
+  <div id="daftar"></div>
+  <button type="button" class="q" id="tambah" data-t="tambah"></button>
+  <h2 data-t="infak"></h2>
+  <div class="c"><input type="checkbox" id="tampilInfak"><label for="tampilInfak" data-t="tayangInfak"></label></div>
+  <label data-t="bank"></label><input id="bank" maxlength="40">
+  <label data-t="rekening"></label><input id="rekening" maxlength="30" inputmode="numeric">
+  <label data-t="atasNama"></label><input id="atasNama" maxlength="60">
+  <button data-t="simpan"></button>
+  <h2 data-t="foto"></h2>
+  <label data-t="qris"></label><input type="file" id="qris" accept="image/*">
+  <label data-t="album"></label><input type="file" id="album" accept="image/*" multiple>
+  <button type="button" class="q" id="hapus" data-t="hapusFoto"></button>
+</form>
+<div id="msg" role="status"></div>
+</main>
+<script>
+var L='__BAHASA__';
+var T={
+id:{judul:'Data masjid',pin:'PIN di layar TV',sambung:'Sambungkan',identitas:'Identitas',nama:'Nama masjid',alamat:'Alamat',teks:'Teks berjalan',jumat:'Salat Jumat',khatib:'Khatib',imam:'Imam',muazin:'Muazin',kas:'Laporan kas',tayangKas:'Tayangkan laporan kas di TV',periode:'Periode, mis. 1-7 Januari',uang:'Mata uang',awal:'Saldo awal',transaksi:'Transaksi (TV menampilkan 4 terakhir)',tambah:'+ Tambah transaksi',masuk:'Masuk',keluar:'Keluar',ket:'Keterangan',jumlah:'Jumlah',infak:'Infak dan sedekah',tayangInfak:'Tayangkan QRIS dan rekening di TV',bank:'Bank',rekening:'Nomor rekening',atasNama:'Atas nama',simpan:'Simpan ke TV',foto:'Foto',qris:'Foto QRIS',album:'Foto pengurus atau kegiatan (latar "Album pemilik")',hapusFoto:'Hapus foto unggahan',tanyaHapus:'Hapus semua foto yang diunggah dari HP?',ok:'Tersimpan di TV',kirim:'Mengirim...',p401:'Masukkan PIN',p403:'PIN salah',p429:'Terlalu banyak salah. Coba lagi 1 menit.',p413:'Terlalu besar',putus:'TV tidak terjangkau. Pastikan Wi-Fi sama dan TV menyala.'},
+ms:{judul:'Data masjid',pin:'PIN pada skrin TV',sambung:'Sambung',identitas:'Identiti',nama:'Nama masjid',alamat:'Alamat',teks:'Teks berjalan',jumat:'Solat Jumaat',khatib:'Khatib',imam:'Imam',muazin:'Muazin',kas:'Laporan kewangan',tayangKas:'Papar laporan kewangan pada TV',periode:'Tempoh, cth. 1-7 Januari',uang:'Mata wang',awal:'Baki awal',transaksi:'Transaksi (TV memaparkan 4 terakhir)',tambah:'+ Tambah transaksi',masuk:'Masuk',keluar:'Keluar',ket:'Keterangan',jumlah:'Jumlah',infak:'Infak dan sedekah',tayangInfak:'Papar kod QR dan akaun pada TV',bank:'Bank',rekening:'Nombor akaun',atasNama:'Nama akaun',simpan:'Simpan ke TV',foto:'Foto',qris:'Foto kod QR',album:'Foto AJK atau aktiviti (latar "Album pemilik")',hapusFoto:'Padam foto dimuat naik',tanyaHapus:'Padam semua foto yang dimuat naik dari telefon?',ok:'Disimpan pada TV',kirim:'Menghantar...',p401:'Masukkan PIN',p403:'PIN salah',p429:'Terlalu banyak cubaan. Cuba lagi 1 minit.',p413:'Terlalu besar',putus:'TV tidak dapat dihubungi. Pastikan Wi-Fi sama dan TV hidup.'},
+en:{judul:'Mosque details',pin:'PIN on the TV screen',sambung:'Connect',identitas:'Identity',nama:'Mosque name',alamat:'Address',teks:'Scrolling text',jumat:'Friday prayer',khatib:'Khatib',imam:'Imam',muazin:'Muezzin',kas:'Cash report',tayangKas:'Show the cash report on TV',periode:'Period, e.g. 1-7 January',uang:'Currency',awal:'Opening balance',transaksi:'Transactions (the TV shows the last 4)',tambah:'+ Add transaction',masuk:'In',keluar:'Out',ket:'Description',jumlah:'Amount',infak:'Donations',tayangInfak:'Show QR and account on TV',bank:'Bank',rekening:'Account number',atasNama:'Account name',simpan:'Save to TV',foto:'Photos',qris:'QR code photo',album:'Committee or activity photos ("My album" background)',hapusFoto:'Delete uploaded photos',tanyaHapus:'Delete all photos uploaded from a phone?',ok:'Saved on the TV',kirim:'Sending...',p401:'Enter the PIN',p403:'Wrong PIN',p429:'Too many wrong tries. Wait 1 minute.',p413:'Too large',putus:'Cannot reach the TV. Check it is on and on the same Wi-Fi.'}
+}[L]||null;
+var $=function(id){return document.getElementById(id)};
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[e.dataset.t]});
+document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=T[e.dataset.p]});
+document.documentElement.lang=L;
+var token='';
+try{token=localStorage.getItem('token')||''}catch(e){}
+function show(on){$('isi').hidden=!on;$('login').hidden=on}
+function say(t){$('msg').textContent=t}
+function kirim(method,path,body){
+  return fetch(path,{method:method,headers:{'X-Token':token},body:body}).then(function(r){
+    return r.text().then(function(t){
+      if(r.status==401)show(false);
+      say(r.ok?'':(T['p'+r.status]||t));
+      return r.ok?t:null;
+    });
+  }).catch(function(){say(T.putus);return null});
+}
+var TEKS=['nama','alamat','teks','khatib','imam','muazin','periode','bank','rekening','atasNama'];
+function baris(ket,jumlah){
+  var d=document.createElement('div');d.className='t';
+  d.innerHTML='<input maxlength="60"><select><option value="1"></option><option value="-1"></option></select><input inputmode="numeric"><button type="button" class="q">&times;</button>';
+  var k=d.children;
+  k[0].placeholder=T.ket;k[0].value=ket;
+  k[1].options[0].text=T.masuk;k[1].options[1].text=T.keluar;k[1].value=jumlah<0?'-1':'1';
+  k[2].placeholder=T.jumlah;k[2].value=jumlah?Math.abs(jumlah):'';
+  k[3].onclick=function(){d.remove()};
+  $('daftar').appendChild(d);
+}
+// Titik dan koma ribuan boleh diketik.
+function angka(s){return Number(String(s).replace(/\D/g,''))||0}
+function muat(){
+  return kirim('GET','/masjid/data').then(function(t){
+    if(t===null)return;
+    var d=JSON.parse(t);
+    TEKS.forEach(function(k){$(k).value=d[k]||''});
+    $('mataUang').value=d.mataUang||'Rp';
+    $('saldoAwal').value=d.saldoAwal||'';
+    $('tampilKas').checked=!!d.tampilKas;$('tampilInfak').checked=!!d.tampilInfak;
+    $('daftar').innerHTML='';
+    (d.transaksi||[]).forEach(function(x){baris(x.ket,x.jumlah)});
+    show(true);
+  });
+}
+$('login').onsubmit=function(e){
+  e.preventDefault();
+  kirim('POST','/login',$('pin').value).then(function(t){
+    if(t){token=t;try{localStorage.setItem('token',t)}catch(x){}muat()}
+  });
+};
+$('tambah').onclick=function(){if($('daftar').children.length<20)baris('',0)};
+$('isi').onsubmit=function(e){
+  e.preventDefault();
+  var d={mataUang:$('mataUang').value,saldoAwal:angka($('saldoAwal').value),tampilKas:$('tampilKas').checked,tampilInfak:$('tampilInfak').checked,transaksi:[]};
+  TEKS.forEach(function(k){d[k]=$(k).value});
+  [].forEach.call($('daftar').children,function(r){
+    var n=angka(r.children[2].value);
+    if(n)d.transaksi.push({ket:r.children[0].value,jumlah:n*Number(r.children[1].value)});
+  });
+  kirim('POST','/masjid/data',JSON.stringify(d)).then(function(t){if(t!==null)say(T.ok)});
+};
+// Foto dikecilkan di HP agar muat dikirim ke TV.
+function kecilkan(file,sisi){
+  return new Promise(function(ok,gagal){
+    var img=new Image();
+    img.onload=function(){
+      var s=Math.min(1,sisi/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(img.src);
+      c.toBlob(ok,'image/jpeg',0.85);
+    };
+    img.onerror=gagal;
+    img.src=URL.createObjectURL(file);
+  });
+}
+function unggah(input,path,sisi){
+  var files=[].slice.call(input.files);input.value='';
+  files.reduce(function(antre,f){
+    return antre.then(function(lanjut){
+      if(!lanjut)return false;
+      say(T.kirim);
+      return kecilkan(f,sisi).then(function(b){return kirim('POST',path,b)}).then(function(t){if(t!==null)say(T.ok);return t!==null},function(){say(T.putus);return false});
+    });
+  },Promise.resolve(true));
+}
+$('qris').onchange=function(){unggah(this,'/masjid/qris',1200)};
+$('album').onchange=function(){unggah(this,'/masjid/foto',1920)};
+$('hapus').onclick=function(){if(confirm(T.tanyaHapus))kirim('POST','/masjid/foto-hapus').then(function(t){if(t!==null)say(T.ok)})};
+if(token)muat();
+</script>
+</body>
+</html>

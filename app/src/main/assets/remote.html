@@ -26,25 +26,34 @@ input{height:52px;width:100%;padding:0 14px;text-align:center}
 <main>
 <h1>Remote Serambi TV</h1>
 <form id="login">
-  <input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN di layar TV" autocomplete="off">
-  <p><button style="width:100%">Sambungkan</button></p>
+  <input id="pin" inputmode="numeric" maxlength="6" data-p="pin" autocomplete="off">
+  <p><button style="width:100%" data-t="sambung"></button></p>
 </form>
 <div id="remote" hidden>
-  <div class="r four"><button data-k="power">&#9211; Daya</button><button data-a="input">Input</button><button data-k="mute">Senyap</button><button data-k="settings">Setelan</button></div>
+  <div class="r four"><button data-k="power">&#9211; <span data-t="daya"></span></button><button data-a="input">Input</button><button data-k="mute" data-t="senyap"></button><button data-k="settings" data-t="setelan"></button></div>
   <div class="r pad">
     <span></span><button data-k="up">&#9650;</button><span></span>
     <button data-k="left">&#9664;</button><button data-k="ok" class="ok">OK</button><button data-k="right">&#9654;</button>
     <span></span><button data-k="down">&#9660;</button><span></span>
   </div>
-  <div class="r"><button data-k="back">Kembali</button><button data-k="home">Beranda</button><button data-k="menu">Menu</button></div>
+  <div class="r"><button data-k="back" data-t="kembali"></button><button data-k="home" data-t="beranda"></button><button data-k="menu">Menu</button></div>
   <div class="r"><button data-k="voldown">Vol &#8722;</button><button data-k="play">&#9199;</button><button data-k="volup">Vol +</button></div>
   <div class="r"><button data-a="youtube">YouTube</button><button data-a="netflix">Netflix</button><button data-a="vidio">Vidio</button></div>
-  <form id="type"><input id="text" placeholder="Ketik untuk TV, lalu kirim" autocomplete="off"></form>
-  <div class="r" style="margin-top:10px"><button data-k="del">Hapus</button><span></span><button data-k="enter">Enter</button></div>
+  <form id="type"><input id="text" data-p="ketik" autocomplete="off"></form>
+  <div class="r" style="margin-top:10px"><button data-k="del" data-t="hapus"></button><span></span><button data-k="enter">Enter</button></div>
 </div>
 <div id="msg"></div>
 </main>
 <script>
+var L='__BAHASA__';
+var T={
+id:{pin:'PIN di layar TV',sambung:'Sambungkan',daya:'Daya',senyap:'Senyap',setelan:'Setelan',kembali:'Kembali',beranda:'Beranda',hapus:'Hapus',ketik:'Ketik untuk TV, lalu kirim',tanyaDaya:'Matikan TV? Menyalakannya lagi harus lewat tombol di TV.',p401:'Masukkan PIN',p403:'PIN salah',p429:'Terlalu banyak salah. Coba lagi 1 menit.',putus:'TV tidak terjangkau. Pastikan Wi-Fi sama dan TV menyala.'},
+ms:{pin:'PIN pada skrin TV',sambung:'Sambung',daya:'Kuasa',senyap:'Senyap',setelan:'Tetapan',kembali:'Kembali',beranda:'Utama',hapus:'Padam',ketik:'Taip untuk TV, kemudian hantar',tanyaDaya:'Matikan TV? Untuk menghidupkannya semula, guna butang pada TV.',p401:'Masukkan PIN',p403:'PIN salah',p429:'Terlalu banyak cubaan. Cuba lagi 1 minit.',putus:'TV tidak dapat dihubungi. Pastikan Wi-Fi sama dan TV hidup.'},
+en:{pin:'PIN on the TV screen',sambung:'Connect',daya:'Power',senyap:'Mute',setelan:'Settings',kembali:'Back',beranda:'Home',hapus:'Delete',ketik:'Type for the TV, then send',tanyaDaya:'Turn the TV off? You can only turn it on with the button on the TV.',p401:'Enter the PIN',p403:'Wrong PIN',p429:'Too many wrong tries. Wait 1 minute.',putus:'Cannot reach the TV. Check it is on and on the same Wi-Fi.'}
+}[L]||null;
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[e.dataset.t]});
+document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=T[e.dataset.p]});
+document.documentElement.lang=L;
 var token='';
 try{token=localStorage.getItem('token')||''}catch(e){}
 var $=function(id){return document.getElementById(id)};
@@ -54,10 +63,10 @@ function post(path,body){
   return fetch(path,{method:'POST',headers:{'X-Token':token},body:body}).then(function(r){
     return r.text().then(function(t){
       if(r.status==401){show(false)}
-      say(r.ok?'':t);
+      say(r.ok?'':(T['p'+r.status]||t));
       return r.ok?t:null;
     });
-  }).catch(function(){say('TV tidak terjangkau. Pastikan Wi-Fi sama dan TV menyala.');return null});
+  }).catch(function(){say(T.putus);return null});
 }
 $('login').onsubmit=function(e){
   e.preventDefault();
@@ -77,7 +86,7 @@ document.querySelectorAll('[data-k],[data-a]').forEach(function(b){
   var repeat=/^(up|down|left|right|volup|voldown|del)$/.test(b.dataset.k);
   b.onpointerdown=function(){
     // TV tidak bisa dinyalakan lagi dari HP, jadi daya ditanya dulu.
-    if(b.dataset.k=='power'){if(confirm('Matikan TV? Menyalakannya lagi harus lewat tombol di TV.'))post('/key','power');return}
+    if(b.dataset.k=='power'){if(confirm(T.tanyaDaya))post('/key','power');return}
     var mine=++press;
     var send=function(wait){post('/key',b.dataset.k).then(function(t){
       if(repeat&&t&&mine==press)setTimeout(function(){if(mine==press)send(120)},wait)})};

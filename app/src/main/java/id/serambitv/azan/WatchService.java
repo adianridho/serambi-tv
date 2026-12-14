@@ -27,7 +27,12 @@ public class WatchService extends AccessibilityService {
     private Remote remote;
     // Disimpan di field: SharedPreferences hanya memegang pendengar secara lemah.
     private final SharedPreferences.OnSharedPreferenceChangeListener prefChanged = (p, key) -> {
-        if ("remote".equals(key)) remote = Remote.sync(this, remote);
+        // Halaman remote memakai bahasa TV, jadi server dimulai ulang saat bahasa diganti.
+        if ("bahasa".equals(key) && remote != null) {
+            remote.stop();
+            remote = null;
+        }
+        if ("remote".equals(key) || "mode".equals(key) || "bahasa".equals(key)) remote = Remote.sync(this, remote);
     };
 
     private final Runnable tick = new Runnable() {
@@ -88,6 +93,7 @@ public class WatchService extends AccessibilityService {
         }
         SharedPreferences prefs = Updater.prefs(this);
         LocalDateTime now = LocalDateTime.now(Kemenag.zone(prefs.getString("prov", "")));
+        if (mode == Mode.MASJID) bukaLayarMasjid(now);
         // Saat Ramadan, imsak ikut diingatkan (tanpa azan).
         String imsak = schedule.imsakDue(now, prefs.getString("lastImsak", ""));
         if (imsak != null && Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this))) {
@@ -100,13 +106,27 @@ public class WatchService extends AccessibilityService {
                 Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)), prefs.getString("lastIngat", ""));
         if (ingat != null) {
             prefs.edit().putString("lastIngat", ingat.kunci).commit();
-            spanduk(ingat.nama, menit);
+            // Layar masjid sudah menghitung mundur sendiri.
+            if (!MasjidActivity.tampak) spanduk(ingat.nama, menit);
         }
         Schedule.Due due = schedule.due(now, prefs.getString("lastKey", ""));
         if (due == null) return;
         // Disimpan lebih dulu agar tidak dobel kalau layanan dimulai ulang.
         prefs.edit().putString("lastKey", due.key).commit();
         show(due.prayer.name(), Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)));
+    }
+
+    private String faseMasjid = "";
+
+    // TV masjid kembali ke layar masjid sekali saat hitung mundur azan (atau azan) dimulai.
+    private void bukaLayarMasjid(LocalDateTime now) {
+        MasjidJadwal.Keadaan s = MasjidJadwal.keadaan(schedule, now, MasjidSimpan.atur(this));
+        String kunci = s.salat == null ? "" : s.salat + " " + s.pada;
+        if (kunci.equals(faseMasjid)) return;
+        faseMasjid = kunci;
+        if (kunci.isEmpty() || MasjidActivity.tampak) return;
+        wakeFromScreensaver();
+        startActivity(new Intent(this, MasjidActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     /** Pil kecil di pojok kanan atas, di atas tayangan, hilang sendiri. */

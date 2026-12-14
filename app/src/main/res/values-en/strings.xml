@@ -69,6 +69,58 @@
     <string name="pilih_judul">Choose TV mode</string>
     <string name="pilih_petunjuk">Move left or right, then press OK. You can change it any time.</string>
     <string name="dipakai">In use</string>
+    <string name="data_ditolak">The data could not be read. Check the fields.</string>
+    <string name="gagal_simpan">The TV could not save it</string>
+    <string name="bukan_gambar">The file must be a JPG or PNG photo</string>
+    <string name="album_penuh">The album is full. Delete uploaded photos first.</string>
+    <string name="remote_mati">The phone remote is off. Turn it on in the TV settings.</string>
+    <string name="tanpa_input">This TV has no input list</string>
+    <string name="teks_ditolak">Letters, numbers and common punctuation only (200 max)</string>
+    <string name="belum_izin_tombol">Not allowed yet. On the TV: Serambi TV settings, Phone remote, Allow buttons.</string>
+    <string name="tombol_tak_dikenal">Unknown button</string>
+    <string name="jumat">Friday</string>
+    <string name="menuju_azan">%1$s adhan soon</string>
+    <string name="pesan_azan">Get ready and perform wudu</string>
+    <string name="menuju_iqomah">Until %1$s iqamah</string>
+    <string name="pesan_iqomah">Supplication between adhan and iqamah is answered</string>
+    <string name="azan_dalam">%1$s adhan in %2$s</string>
+    <string name="ramadan">Ramadan</string>
+    <string name="hari_lagi">days to go</string>
+    <string name="iqomah_menit">Iqamah %1$d min</string>
+    <string name="nama_masjid">Mosque name</string>
+    <string name="isi_dari_hp">Add mosque details from a phone via TV settings</string>
+    <string name="teks_jalan_bawaan">Please silence your phone. Straighten the rows.</string>
+    <string name="luruskan_saf">Straighten and close the rows</string>
+    <string name="senyapkan_hp">Please silence your phone</string>
+    <string name="salat_jumat">Friday prayer • %1$s</string>
+    <string name="terbit">Sunrise</string>
+    <string name="dhuha">Duha</string>
+    <string name="khatib">Khatib</string>
+    <string name="imam">Imam</string>
+    <string name="muazin">Muezzin</string>
+    <string name="harap_tenang">Please be quiet during the sermon</string>
+    <string name="pesan_khutbah">Talking during the sermon lessens the Friday reward</string>
+    <string name="laporan_kas">Mosque cash report</string>
+    <string name="saldo_awal">Opening balance</string>
+    <string name="pemasukan">Income</string>
+    <string name="pengeluaran">Expenses</string>
+    <string name="saldo_akhir">Closing balance</string>
+    <string name="infak_sedekah">Donations</string>
+    <string name="foto_qris">No QR photo yet</string>
+    <string name="pindai_infak">Scan to donate</string>
+    <string name="transfer_rekening">Bank transfer</string>
+    <string name="atas_nama">Account name: %1$s</string>
+    <string name="amal_jariyah">May it be an ongoing charity</string>
+    <string name="baris_hitung_azan">Adhan countdown</string>
+    <string name="baris_iqomah">Iqamah countdown</string>
+    <string name="baris_iqomah_maghrib">Maghrib iqamah</string>
+    <string name="baris_salat_menit">Prayer mode length</string>
+    <string name="baris_jumat_menit">Friday mode length</string>
+    <string name="baris_tampil_kas">Show cash report</string>
+    <string name="baris_tampil_infak">Show donation details</string>
+    <string name="baris_data_hp">Edit mosque details on a phone</string>
+    <string name="buka_petunjuk">Press OK</string>
+    <string name="data_hp_buka">Open in your phone browser (same Wi-Fi):\n%1$s\n\nPIN: %2$s</string>
     <string-array name="kartu_umum">
         <item>Clock and date</item>
         <item>Background photos</item>
@@ -78,6 +130,11 @@
         <item>Prayer times and adhan</item>
         <item>Imsak and iftar</item>
         <item>Countdown to Islamic dates</item>
+    </string-array>
+    <string-array name="kartu_masjid">
+        <item>Adhan, iqamah and prayer mode</item>
+        <item>Cash report and donations</item>
+        <item>Edited from a phone</item>
     </string-array>
     <string-array name="salat">
         <item>Fajr</item>

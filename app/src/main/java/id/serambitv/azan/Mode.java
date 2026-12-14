@@ -13,9 +13,9 @@ enum Mode {
         return adaKota ? MUSLIM : null;
     }
 
-    /** Mode yang bisa dipilih di layar. Masjid menyusul bersama layarnya. */
+    /** Mode yang bisa dipilih di layar. */
     static java.util.List<Mode> ditawarkan() {
-        return java.util.Arrays.asList(UMUM, MUSLIM);
+        return java.util.Arrays.asList(UMUM, MUSLIM, MASJID);
     }
 
     boolean azan() {

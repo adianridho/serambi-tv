@@ -69,6 +69,58 @@
     <string name="pilih_judul">Pilih mod TV</string>
     <string name="pilih_petunjuk">Gerakkan kiri atau kanan, kemudian tekan OK. Boleh ditukar pada bila-bila masa.</string>
     <string name="dipakai">Digunakan</string>
+    <string name="data_ditolak">Data tidak dapat dibaca. Semak isian.</string>
+    <string name="gagal_simpan">Gagal disimpan pada TV</string>
+    <string name="bukan_gambar">Fail mestilah foto JPG atau PNG</string>
+    <string name="album_penuh">Album penuh. Padam foto yang dimuat naik dahulu.</string>
+    <string name="remote_mati">Alat kawalan telefon dimatikan. Hidupkan di tetapan TV.</string>
+    <string name="tanpa_input">TV ini tiada senarai input</string>
+    <string name="teks_ditolak">Hanya huruf, nombor dan tanda baca biasa (maksimum 200)</string>
+    <string name="belum_izin_tombol">Belum dibenarkan. Pada TV: tetapan Serambi TV, Alat kawalan telefon, Benarkan butang.</string>
+    <string name="tombol_tak_dikenal">Butang tidak dikenali</string>
+    <string name="jumat">Jumaat</string>
+    <string name="menuju_azan">Menuju azan %1$s</string>
+    <string name="pesan_azan">Bersiap ke masjid dan ambil wuduk</string>
+    <string name="menuju_iqomah">Menuju iqamah %1$s</string>
+    <string name="pesan_iqomah">Waktu mustajab berdoa antara azan dan iqamah</string>
+    <string name="azan_dalam">Azan %1$s dalam %2$s</string>
+    <string name="ramadan">Ramadan</string>
+    <string name="hari_lagi">hari lagi</string>
+    <string name="iqomah_menit">Iqamah %1$d min</string>
+    <string name="nama_masjid">Nama masjid</string>
+    <string name="isi_dari_hp">Isi data masjid dari telefon melalui tetapan TV</string>
+    <string name="teks_jalan_bawaan">Sila senyapkan telefon bimbit. Luruskan dan rapatkan saf.</string>
+    <string name="luruskan_saf">Luruskan dan rapatkan saf</string>
+    <string name="senyapkan_hp">Sila senyapkan telefon bimbit</string>
+    <string name="salat_jumat">Solat Jumaat • %1$s</string>
+    <string name="terbit">Syuruk</string>
+    <string name="dhuha">Dhuha</string>
+    <string name="khatib">Khatib</string>
+    <string name="imam">Imam</string>
+    <string name="muazin">Muazin</string>
+    <string name="harap_tenang">Sila diam semasa khutbah</string>
+    <string name="pesan_khutbah">Bercakap semasa khutbah mengurangkan pahala Jumaat</string>
+    <string name="laporan_kas">Laporan kewangan masjid</string>
+    <string name="saldo_awal">Baki awal</string>
+    <string name="pemasukan">Terimaan</string>
+    <string name="pengeluaran">Perbelanjaan</string>
+    <string name="saldo_akhir">Baki akhir</string>
+    <string name="infak_sedekah">Infak dan sedekah</string>
+    <string name="foto_qris">Kod QR belum dimuat naik</string>
+    <string name="pindai_infak">Imbas untuk berinfak</string>
+    <string name="transfer_rekening">Pindahan ke akaun</string>
+    <string name="atas_nama">a.n. %1$s</string>
+    <string name="amal_jariyah">Semoga menjadi amal jariah</string>
+    <string name="baris_hitung_azan">Kiraan detik azan</string>
+    <string name="baris_iqomah">Kiraan detik iqamah</string>
+    <string name="baris_iqomah_maghrib">Iqamah Maghrib</string>
+    <string name="baris_salat_menit">Tempoh mod solat</string>
+    <string name="baris_jumat_menit">Tempoh mod Jumaat</string>
+    <string name="baris_tampil_kas">Papar laporan kewangan</string>
+    <string name="baris_tampil_infak">Papar kod QR dan akaun</string>
+    <string name="baris_data_hp">Isi data masjid dari telefon</string>
+    <string name="buka_petunjuk">Tekan OK</string>
+    <string name="data_hp_buka">Buka dalam pelayar telefon (Wi-Fi yang sama):\n%1$s\n\nPIN: %2$s</string>
     <string-array name="kartu_umum">
         <item>Jam dan tarikh</item>
         <item>Foto latar</item>
@@ -78,6 +130,11 @@
         <item>Jadual solat dan azan</item>
         <item>Imsak dan berbuka</item>
         <item>Kiraan detik hari kebesaran</item>
+    </string-array>
+    <string-array name="kartu_masjid">
+        <item>Azan, iqamah dan mod solat</item>
+        <item>Laporan kewangan dan infak</item>
+        <item>Diisi pengurus dari telefon</item>
     </string-array>
     <string-array name="salat">
         <item>Subuh</item>

@@ -211,6 +211,14 @@ public class MainActivity extends Activity {
             case TANDA: return getString(R.string.baris_tanda);
             case UCAPAN: return getString(R.string.baris_ucapan);
             case GANTI_FOTO: return getString(R.string.baris_ganti_foto);
+            case HITUNG_AZAN: return getString(R.string.baris_hitung_azan);
+            case IQOMAH: return getString(R.string.baris_iqomah);
+            case IQOMAH_MAGHRIB: return getString(R.string.baris_iqomah_maghrib);
+            case SALAT_MENIT: return getString(R.string.baris_salat_menit);
+            case JUMAT_MENIT: return getString(R.string.baris_jumat_menit);
+            case TAMPIL_KAS: return getString(R.string.baris_tampil_kas);
+            case TAMPIL_INFAK: return getString(R.string.baris_tampil_infak);
+            case DATA_HP: return getString(R.string.baris_data_hp);
             case LATAR: return getString(R.string.baris_latar);
             default: return getString(R.string.remote_judul);
         }
@@ -241,6 +249,14 @@ public class MainActivity extends Activity {
             }
             case TANDA: return panah(getString(Updater.prefs(this).getBoolean("tanda", true) ? R.string.bel : R.string.senyap));
             case UCAPAN: return panah(getString(Updater.prefs(this).getBoolean("ucapan", true) ? R.string.nyala : R.string.padam));
+            case HITUNG_AZAN: return menit(MasjidSimpan.atur(this).azan);
+            case IQOMAH: return menit(MasjidSimpan.atur(this).iqomah);
+            case IQOMAH_MAGHRIB: return menit(MasjidSimpan.atur(this).iqomahMaghrib);
+            case SALAT_MENIT: return menit(MasjidSimpan.atur(this).salat);
+            case JUMAT_MENIT: return menit(MasjidSimpan.atur(this).jumat);
+            case TAMPIL_KAS: return saklar("tampil_kas");
+            case TAMPIL_INFAK: return saklar("tampil_infak");
+            case DATA_HP: return getString(R.string.buka_petunjuk);
             case GANTI_FOTO: {
                 int d = Latar.detik(this);
                 return panah(d < 60 ? getString(R.string.detik, d) : getString(R.string.menit, d / 60));
@@ -302,6 +318,19 @@ public class MainActivity extends Activity {
             if ("album".equals(baru)) toast(getString(R.string.album_petunjuk));
         } else if (b == Baris.PENGINGAT) {
             prefs.edit().putInt("pengingat", berikut(Pengingat.MENIT, prefs.getInt("pengingat", 5), arah)).apply();
+        } else if (b == Baris.HITUNG_AZAN) {
+            putar("hitung_azan", MasjidSimpan.MENIT_AZAN, MasjidSimpan.atur(this).azan, arah);
+        } else if (b == Baris.IQOMAH) {
+            putar("iqomah", MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomah, arah);
+        } else if (b == Baris.IQOMAH_MAGHRIB) {
+            putar("iqomah_maghrib", MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomahMaghrib, arah);
+        } else if (b == Baris.SALAT_MENIT) {
+            putar("salat_menit", MasjidSimpan.MENIT_SALAT, MasjidSimpan.atur(this).salat, arah);
+        } else if (b == Baris.JUMAT_MENIT) {
+            putar("jumat_menit", MasjidSimpan.MENIT_JUMAT, MasjidSimpan.atur(this).jumat, arah);
+        } else if (b == Baris.TAMPIL_KAS || b == Baris.TAMPIL_INFAK) {
+            String kunci = b == Baris.TAMPIL_KAS ? "tampil_kas" : "tampil_infak";
+            prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, false)).apply();
         } else if (b == Baris.GANTI_FOTO) {
             prefs.edit().putInt("ganti_foto", berikut(Latar.DETIK, Latar.detik(this), arah)).apply();
         } else if (b == Baris.TANDA || b == Baris.UCAPAN) {
@@ -309,6 +338,27 @@ public class MainActivity extends Activity {
             prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, true)).apply();
         }
         segar();
+    }
+
+    private String menit(int n) {
+        return panah(n == 0 ? getString(R.string.padam) : getString(R.string.menit, n));
+    }
+
+    private String saklar(String kunci) {
+        return panah(getString(Updater.prefs(this).getBoolean(kunci, false) ? R.string.nyala : R.string.padam));
+    }
+
+    private void putar(String kunci, int[] pilihan, int kini, int arah) {
+        Updater.prefs(this).edit().putInt(kunci, berikut(pilihan, kini, arah)).apply();
+    }
+
+    private void dataHp() {
+        if (!Baris.bolehDialog(isFinishing(), isDestroyed())) return;
+        String ip = Remote.address();
+        new android.app.AlertDialog.Builder(this).setTitle(R.string.baris_data_hp)
+                .setMessage(ip == null ? getString(R.string.tanpa_jaringan) : getString(R.string.data_hp_buka,
+                        "http://" + ip + ":" + Remote.PORT + "/masjid", Remote.pin(this)))
+                .setPositiveButton(R.string.tutup, null).show();
     }
 
     private static int berikut(int[] pilihan, int kini, int arah) {
@@ -321,6 +371,7 @@ public class MainActivity extends Activity {
         if (b == Baris.LOKASI) pickProvince();
         else if (b == Baris.REMOTE) pickRemote();
         else if (b == Baris.MODE) pilihMode();
+        else if (b == Baris.DATA_HP) dataHp();
         else if (salat(b) != null) {
             // OK: dengarkan contoh, tekan lagi untuk berhenti.
             if (bunyi == b) stop();

@@ -69,6 +69,58 @@
     <string name="pilih_judul">Pilih mode TV</string>
     <string name="pilih_petunjuk">Geser kiri atau kanan, lalu tekan OK. Bisa diganti kapan saja.</string>
     <string name="dipakai">Dipakai</string>
+    <string name="data_ditolak">Data tidak bisa dibaca. Periksa isian.</string>
+    <string name="gagal_simpan">Gagal menyimpan di TV</string>
+    <string name="bukan_gambar">Berkas harus foto JPG atau PNG</string>
+    <string name="album_penuh">Album penuh. Hapus foto unggahan dulu.</string>
+    <string name="remote_mati">Remote HP dimatikan. Nyalakan di pengaturan TV.</string>
+    <string name="tanpa_input">TV ini tidak punya daftar input</string>
+    <string name="teks_ditolak">Hanya huruf, angka, dan tanda baca biasa (maksimal 200)</string>
+    <string name="belum_izin_tombol">Belum diizinkan. Di TV: pengaturan Serambi TV, Remote HP, Izinkan tombol.</string>
+    <string name="tombol_tak_dikenal">Tombol tidak dikenal</string>
+    <string name="jumat">Jumat</string>
+    <string name="menuju_azan">Menuju azan %1$s</string>
+    <string name="pesan_azan">Bersiap ke masjid dan ambil air wudu</string>
+    <string name="menuju_iqomah">Menuju iqomah %1$s</string>
+    <string name="pesan_iqomah">Waktu mustajab untuk berdoa di antara azan dan iqomah</string>
+    <string name="azan_dalam">Azan %1$s dalam %2$s</string>
+    <string name="ramadan">Ramadan</string>
+    <string name="hari_lagi">hari lagi</string>
+    <string name="iqomah_menit">Iqomah %1$d mnt</string>
+    <string name="nama_masjid">Nama masjid</string>
+    <string name="isi_dari_hp">Isi data masjid dari HP lewat pengaturan TV</string>
+    <string name="teks_jalan_bawaan">Mohon nonaktifkan telepon genggam. Luruskan dan rapatkan saf.</string>
+    <string name="luruskan_saf">Luruskan dan rapatkan saf</string>
+    <string name="senyapkan_hp">Telepon genggam mohon disenyapkan</string>
+    <string name="salat_jumat">Salat Jumat • %1$s</string>
+    <string name="terbit">Terbit</string>
+    <string name="dhuha">Dhuha</string>
+    <string name="khatib">Khatib</string>
+    <string name="imam">Imam</string>
+    <string name="muazin">Muazin</string>
+    <string name="harap_tenang">Harap tenang saat khutbah berlangsung</string>
+    <string name="pesan_khutbah">Berbicara saat khutbah mengurangi pahala Jumat</string>
+    <string name="laporan_kas">Laporan kas masjid</string>
+    <string name="saldo_awal">Saldo awal</string>
+    <string name="pemasukan">Pemasukan</string>
+    <string name="pengeluaran">Pengeluaran</string>
+    <string name="saldo_akhir">Saldo akhir</string>
+    <string name="infak_sedekah">Infak dan sedekah</string>
+    <string name="foto_qris">Foto QRIS belum diunggah</string>
+    <string name="pindai_infak">Pindai untuk berinfak</string>
+    <string name="transfer_rekening">Transfer ke rekening</string>
+    <string name="atas_nama">a.n. %1$s</string>
+    <string name="amal_jariyah">Semoga menjadi amal jariyah</string>
+    <string name="baris_hitung_azan">Hitung mundur azan</string>
+    <string name="baris_iqomah">Hitung mundur iqomah</string>
+    <string name="baris_iqomah_maghrib">Iqomah Maghrib</string>
+    <string name="baris_salat_menit">Lama mode salat</string>
+    <string name="baris_jumat_menit">Lama mode Jumat</string>
+    <string name="baris_tampil_kas">Tayangkan laporan kas</string>
+    <string name="baris_tampil_infak">Tayangkan QRIS dan rekening</string>
+    <string name="baris_data_hp">Isi data masjid dari HP</string>
+    <string name="buka_petunjuk">Tekan OK</string>
+    <string name="data_hp_buka">Buka di browser HP (Wi-Fi yang sama):\n%1$s\n\nPIN: %2$s</string>
     <string-array name="kartu_umum">
         <item>Jam dan tanggal</item>
         <item>Foto latar</item>
@@ -78,6 +130,11 @@
         <item>Jadwal salat dan azan</item>
         <item>Imsak dan berbuka</item>
         <item>Hitung mundur momen Islam</item>
+    </string-array>
+    <string-array name="kartu_masjid">
+        <item>Azan, iqomah, dan mode salat</item>
+        <item>Laporan kas dan infak</item>
+        <item>Diisi pengurus dari HP</item>
     </string-array>
     <string-array name="salat">
         <item>Subuh</item>

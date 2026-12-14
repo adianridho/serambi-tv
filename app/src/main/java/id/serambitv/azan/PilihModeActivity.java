@@ -41,18 +41,19 @@ public class PilihModeActivity extends Activity {
         View fokus = null;
         for (Mode m : Mode.ditawarkan()) {
             View k = kartu(m, m == kini);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(260), -1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(250), -1);
             lp.setMargins(dp(10), 0, dp(10), 0);
             deret.addView(k, lp);
             if (fokus == null || m == kini) fokus = k;
         }
         page.addView(deret, new LinearLayout.LayoutParams(-2, -2));
         setContentView(page);
-        fokus.requestFocus();
+        // Setelah tersusun: permintaan fokus di onCreate bisa kalah oleh fokus bawaan ke kartu pertama.
+        fokus.post(fokus::requestFocus);
     }
 
     private View kartu(Mode m, boolean dipakai) {
-        boolean umum = m == Mode.UMUM;
+        boolean umum = m == Mode.UMUM, masjid = m == Mode.MASJID;
         LinearLayout k = new LinearLayout(this);
         k.setOrientation(LinearLayout.VERTICAL);
         k.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -74,11 +75,11 @@ public class PilihModeActivity extends Activity {
             }
         }
         k.addView(gambar, new LinearLayout.LayoutParams(-1, dp(40)));
-        TextView nama = teks(getString(umum ? R.string.mode_umum : R.string.mode_muslim), 22, TEKS);
+        TextView nama = teks(getString(umum ? R.string.mode_umum : masjid ? R.string.mode_masjid : R.string.mode_muslim), 22, TEKS);
         nama.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         nama.setPadding(0, dp(12), 0, dp(8));
         k.addView(nama);
-        for (String baris : getResources().getStringArray(umum ? R.array.kartu_umum : R.array.kartu_muslim)) {
+        for (String baris : getResources().getStringArray(umum ? R.array.kartu_umum : masjid ? R.array.kartu_masjid : R.array.kartu_muslim)) {
             TextView t = teks(baris, 13, Color.LTGRAY);
             t.setPadding(0, dp(3), 0, 0);
             k.addView(t);
@@ -99,6 +100,7 @@ public class PilihModeActivity extends Activity {
         k.setOnClickListener(v -> {
             Updater.prefs(this).edit().putString("mode", m.name()).commit();
             finish();
+            if (m == Mode.MASJID) startActivity(new android.content.Intent(this, MasjidActivity.class));
         });
         return k;
     }

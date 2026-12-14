@@ -35,4 +35,12 @@ public class BarisTest {
         assertEquals(false, Baris.bolehDialog(true, false));
         assertEquals(false, Baris.bolehDialog(false, true));
     }
+
+    @Test public void masjidPunyaWaktuDanData() {
+        java.util.List<Baris> m = Baris.untuk(Mode.MASJID);
+        for (Baris b : new Baris[] { Baris.HITUNG_AZAN, Baris.IQOMAH, Baris.IQOMAH_MAGHRIB, Baris.SALAT_MENIT,
+                Baris.JUMAT_MENIT, Baris.TAMPIL_KAS, Baris.TAMPIL_INFAK, Baris.DATA_HP })
+            assertEquals(b.name(), true, m.contains(b));
+        assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.IQOMAH));
+    }
 }

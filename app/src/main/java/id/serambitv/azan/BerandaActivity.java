@@ -52,6 +52,10 @@ public class BerandaActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (Mode.saved(this) == Mode.MASJID) {
+            startActivity(new Intent(this, MasjidActivity.class));
+            return;
+        }
         // Digambar ulang tiap kembali: mode, bahasa, atau latar bisa saja berubah.
         gambar();
         handler.post(tick);

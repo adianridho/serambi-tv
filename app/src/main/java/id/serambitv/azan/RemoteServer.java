@@ -19,6 +19,19 @@ final class RemoteServer {
         String perform(String kind, String value);
     }
 
+    /** Halaman data masjid; semua selain halamannya butuh token. */
+    interface Masjid {
+        byte[] halaman();
+        String data();
+        /** Null bila berhasil, selain itu pesan untuk ditampilkan. */
+        String simpan(String json);
+        /** jenis: "qris", "foto", atau "foto-hapus". */
+        String unggah(String jenis, byte[] isi);
+    }
+
+    static final int MAKS_DATA = 16_384, MAKS_GAMBAR = 3 * 1024 * 1024;
+
+    private final Masjid masjid;
     private final RemoteAuth auth;
     private final byte[] page;
     private final Actions actions;
@@ -26,6 +39,11 @@ final class RemoteServer {
     private ExecutorService pool;
 
     RemoteServer(RemoteAuth auth, byte[] page, Actions actions) {
+        this(auth, page, actions, null);
+    }
+
+    RemoteServer(RemoteAuth auth, byte[] page, Actions actions, Masjid masjid) {
+        this.masjid = masjid;
         this.auth = auth;
         this.page = page;
         this.actions = actions;
@@ -60,7 +78,7 @@ final class RemoteServer {
         try (Socket socket = c) {
             InetAddress from = socket.getInetAddress();
             if (!from.isLoopbackAddress() && !from.isSiteLocalAddress() && !from.isLinkLocalAddress()) return;
-            socket.setSoTimeout(5000);
+            socket.setSoTimeout(10_000);
             InputStream in = new BufferedInputStream(socket.getInputStream());
             String[] first = line(in).split(" ");
             if (first.length < 2) return;
@@ -76,19 +94,33 @@ final class RemoteServer {
                 if (name.equalsIgnoreCase("X-Token")) token = value;
                 if (name.equalsIgnoreCase("Content-Length")) length = Integer.parseInt(value);
             }
-            if (length < 0 || length > 2048) return;
+            // Badan besar hanya diterima dari yang sudah memasukkan PIN.
+            int maks = 2048;
+            if (masjid != null && first[1].startsWith("/masjid/") && auth.valid(token))
+                maks = first[1].equals("/masjid/data") ? MAKS_DATA : MAKS_GAMBAR;
+            if (length < 0 || length > maks) {
+                // Dibaca sampai habis agar balasan penolakan sempat diterima.
+                if (length > 0 && length <= 64 * 1024) for (int sisa = length; sisa > 0 && in.read() >= 0; sisa--) { }
+                text(socket.getOutputStream(), auth.valid(token) ? 413 : 401, auth.valid(token) ? "terlalu besar" : "Masukkan PIN");
+                return;
+            }
             byte[] body = new byte[length];
             for (int off = 0, n; off < length; off += n) {
                 n = in.read(body, off, length - off);
                 if (n < 0) return;
             }
-            respond(socket.getOutputStream(), first[0], first[1], token, new String(body, StandardCharsets.UTF_8));
+            respond(socket.getOutputStream(), first[0], first[1], token, body);
         } catch (Exception ignored) {
             // Permintaan rusak atau putus: diabaikan.
         }
     }
 
-    private void respond(OutputStream out, String method, String path, String token, String body) throws IOException {
+    private void respond(OutputStream out, String method, String path, String token, byte[] isi) throws IOException {
+        if (masjid != null && path.startsWith("/masjid")) {
+            masjid(out, method, path, token, isi);
+            return;
+        }
+        String body = new String(isi, StandardCharsets.UTF_8);
         if (method.equals("GET") && path.equals("/")) {
             write(out, 200, "text/html", page);
         } else if (method.equals("POST") && path.equals("/login")) {
@@ -108,6 +140,27 @@ final class RemoteServer {
         } else {
             text(out, 404, "tidak ada");
         }
+    }
+
+    private void masjid(OutputStream out, String method, String path, String token, byte[] isi) throws IOException {
+        if (method.equals("GET") && path.equals("/masjid")) {
+            write(out, 200, "text/html", masjid.halaman());
+        } else if (!auth.valid(token)) {
+            text(out, 401, "Masukkan PIN");
+        } else if (method.equals("GET") && path.equals("/masjid/data")) {
+            write(out, 200, "application/json", masjid.data().getBytes(StandardCharsets.UTF_8));
+        } else if (method.equals("POST") && path.equals("/masjid/data")) {
+            balas(out, masjid.simpan(new String(isi, StandardCharsets.UTF_8)));
+        } else if (method.equals("POST") && (path.equals("/masjid/qris") || path.equals("/masjid/foto")
+                || path.equals("/masjid/foto-hapus"))) {
+            balas(out, masjid.unggah(path.substring("/masjid/".length()), isi));
+        } else {
+            text(out, 404, "tidak ada");
+        }
+    }
+
+    private static void balas(OutputStream out, String error) throws IOException {
+        text(out, error == null ? 200 : 409, error == null ? "ok" : error);
     }
 
     private static String line(InputStream in) throws IOException {

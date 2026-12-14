@@ -37,7 +37,8 @@ final class Remote implements RemoteServer.Actions {
 
     private Remote(AccessibilityService service) throws IOException {
         this.service = service;
-        server = new RemoteServer(new RemoteAuth(pin(service), System::currentTimeMillis), page(service), this);
+        server = new RemoteServer(new RemoteAuth(pin(service), System::currentTimeMillis), page(service), this,
+                new MasjidSimpan(service));
         server.start(PORT);
     }
 
@@ -47,7 +48,9 @@ final class Remote implements RemoteServer.Actions {
 
     /** Menyalakan atau mematikan sesuai setelan. */
     static Remote sync(AccessibilityService s, Remote current) {
-        if (enabled(s) && current == null) {
+        // Mode Masjid butuh server untuk halaman data, walau Remote HP dimatikan.
+        boolean perlu = enabled(s) || Mode.saved(s) == Mode.MASJID;
+        if (perlu && current == null) {
             try {
                 Log.i(WatchService.TAG, "remote aktif di port " + PORT);
                 return new Remote(s);
@@ -56,7 +59,7 @@ final class Remote implements RemoteServer.Actions {
                 return null;
             }
         }
-        if (!enabled(s) && current != null) {
+        if (!perlu && current != null) {
             current.stop();
             return null;
         }
@@ -95,7 +98,8 @@ final class Remote implements RemoteServer.Actions {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[4096];
             for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            return out.toByteArray();
+            String html = new String(out.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+            return html.replace("__BAHASA__", Bahasa.kode(c)).getBytes(java.nio.charset.StandardCharsets.UTF_8);
         }
     }
 
@@ -159,21 +163,21 @@ final class Remote implements RemoteServer.Actions {
         return false;
     }
 
-    private static final String NEEDS = "Belum diizinkan. Di TV: Pengaturan azan, Remote HP, Izinkan tombol.";
-
+    
     @Override public String perform(String kind, String value) {
+        if (!enabled(service)) return Bahasa.wrap(service).getString(R.string.remote_mati);
         switch (kind) {
             case "app":
                 return launch(value);
             case "text":
                 String typed = RemoteKeys.cleanText(value);
-                if (typed == null) return "Hanya huruf, angka, dan tanda baca biasa (maksimal 200)";
+                if (typed == null) return Bahasa.wrap(service).getString(R.string.teks_ditolak);
                 return inject("t " + Base64.encodeToString(typed.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))
-                        ? null : NEEDS;
+                        ? null : Bahasa.wrap(service).getString(R.string.belum_izin_tombol);
             default:
                 Integer code = RemoteKeys.code(value);
-                if (code == null) return "Tombol tidak dikenal";
-                return inject("k " + code) || fallback(value, code) ? null : NEEDS;
+                if (code == null) return Bahasa.wrap(service).getString(R.string.tombol_tak_dikenal);
+                return inject("k " + code) || fallback(value, code) ? null : Bahasa.wrap(service).getString(R.string.belum_izin_tombol);
         }
     }
 
@@ -218,13 +222,13 @@ final class Remote implements RemoteServer.Actions {
                     // coba yang berikutnya
                 }
             }
-            return "TV ini tidak punya daftar input";
+            return Bahasa.wrap(service).getString(R.string.tanpa_input);
         }
         String pkg = id.equals("youtube") ? "com.google.android.youtube.tv"
                 : id.equals("netflix") ? "com.netflix.ninja"
                 : id.equals("vidio") ? "com.vidio.android.tv" : null;
         Intent i = pkg == null ? null : service.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
-        if (i == null) return "Aplikasi tidak ada di TV";
+        if (i == null) return Bahasa.wrap(service).getString(R.string.belum_ada_aplikasi);
         service.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         return null;
     }

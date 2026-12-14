@@ -190,4 +190,46 @@ public class RemoteTest {
         assertArrayEquals(BigInteger.ONE.shiftLeft(4096).mod(modulus).toByteArray(), new BigInteger(1, be).toByteArray());
         assertEquals(65537, b.getInt());
     }
+
+    @Test public void dataMasjidButuhTokenDanBatasUkuran() throws Exception {
+        final String[] disimpan = { null };
+        RemoteServer.Masjid masjid = new RemoteServer.Masjid() {
+            @Override public byte[] halaman() { return "<p>masjid</p>".getBytes(); }
+            @Override public String data() { return "{}"; }
+            @Override public String simpan(String json) { disimpan[0] = json; return null; }
+            @Override public String unggah(String jenis, byte[] isi) { return null; }
+        };
+        RemoteServer s = new RemoteServer(new RemoteAuth("123456", System::currentTimeMillis),
+                "<p>remote</p>".getBytes(), (k, v) -> null, masjid);
+        int port = s.start(0);
+        try {
+            assertEquals("200 <p>masjid</p>", minta(port, "GET", "/masjid", null, ""));
+            assertEquals("401", minta(port, "GET", "/masjid/data", null, "").substring(0, 3));
+            assertEquals("401", minta(port, "POST", "/masjid/data", "salah", "{}").substring(0, 3));
+            assertNull(disimpan[0]);
+            String token = minta(port, "POST", "/login", null, "123456").substring(4);
+            assertEquals("200 {}", minta(port, "GET", "/masjid/data", token, ""));
+            // Lebih besar dari batas remote (2 KB) tetapi sah untuk data masjid.
+            String besar = "{\"teks\":\"" + new String(new char[3000]).replace('\0', 'a') + "\"}";
+            assertEquals("200 ok", minta(port, "POST", "/masjid/data", token, besar));
+            assertEquals(besar, disimpan[0]);
+        } finally {
+            s.stop();
+        }
+    }
+
+    private static String minta(int port, String cara, String jalur, String token, String isi) throws Exception {
+        try (java.net.Socket c = new java.net.Socket("127.0.0.1", port)) {
+            byte[] b = isi.getBytes("UTF-8");
+            c.getOutputStream().write((cara + " " + jalur + " HTTP/1.1\r\n"
+                    + (token == null ? "" : "X-Token: " + token + "\r\n")
+                    + "Content-Length: " + b.length + "\r\n\r\n").getBytes("US-ASCII"));
+            c.getOutputStream().write(b);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] t = new byte[1024];
+            for (int n; (n = c.getInputStream().read(t)) > 0; ) o.write(t, 0, n);
+            String r = o.toString("UTF-8");
+            return r.substring(9, 12) + " " + r.substring(r.indexOf("\r\n\r\n") + 4);
+        }
+    }
 }
