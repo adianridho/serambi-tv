@@ -1,0 +1,30 @@
+# Xiaomi MiTV-AXSO2 (Android 11). Disarikan dari CleanYourTV (MIT, Copyright (c) 2026 Gathin).
+# Semua hanya DINONAKTIFKAN, bisa dikembalikan dengan tools\restore.ps1.
+
+# iklan dan pelacak
+com.miui.tv.analytics
+com.xiaomi.statistic
+com.google.android.feedback
+com.mitv.tvhome.atv
+com.mitv.tvhome.mitvplus
+com.xm.webcontent
+com.xiaomi.floatingframe
+android.autoinstalls.config.xioami.dangal
+
+# bawaan jarang dipakai
+com.xiaomi.mimusic2
+com.mitv.gallery
+com.google.android.videos
+com.google.android.play.games
+com.google.android.youtube.tvmusic
+com.xiaomi.mitv.handbook
+com.xiaomo.tv.milegal
+com.xiaomi.mitv.tvmanager
+
+# fitur Android tak terpakai
+com.android.printspooler
+com.google.android.marvin.talkback
+com.android.dreams.basic
+
+# pilihan pemilik TV
+com.amazon.amazonvideo.livingroom
