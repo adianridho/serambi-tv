@@ -30,7 +30,12 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setBackgroundColor(Color.rgb(8, 40, 32));
-        setContentView(box);
+        // Tombolnya lebih banyak daripada tinggi layar, jadi bisa digulir.
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(Color.rgb(8, 40, 32));
+        scroll.addView(box);
+        setContentView(scroll);
         draw(-1);
     }
 
@@ -70,6 +75,9 @@ public class MainActivity extends Activity {
                 Kemenag.zone(Updater.prefs(this).getString("prov", ""))), Hijri.saved(this)));
         hijri.setOnClickListener(v -> pickHijri());
         if (focused == Schedule.Prayer.values().length + 1) hijri.requestFocus();
+        Button latar = button("Latar screensaver: " + Latar.label(Latar.saved(this)));
+        latar.setOnClickListener(v -> pickLatar());
+        if (focused == Schedule.Prayer.values().length + 2) latar.requestFocus();
     }
 
     private Button button(String text) {
@@ -194,6 +202,20 @@ public class MainActivity extends Activity {
                     d.dismiss();
                 })
                 .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 1))
+                .show();
+    }
+
+    private void pickLatar() {
+        int current = java.util.Arrays.asList(Latar.IDS).indexOf(Latar.saved(this));
+        new AlertDialog.Builder(this)
+                .setTitle("Latar screensaver")
+                .setSingleChoiceItems(Latar.LABELS, Math.max(0, current), (d, i) -> {
+                    String id = Latar.IDS[i];
+                    if (i > 0 && Latar.video(this, id) == null) toast("Videonya belum ada di TV");
+                    else Updater.prefs(this).edit().putString("latar", id).apply();
+                    d.dismiss();
+                })
+                .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 2))
                 .show();
     }
 

@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.service.dreams.DreamService;
@@ -14,6 +15,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.VideoView;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -47,6 +49,7 @@ public class JadwalDream extends DreamService {
     private Typeface font;
     private Schedule schedule;
     private int minute = -1;
+    private VideoView video;
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -94,6 +97,26 @@ public class JadwalDream extends DreamService {
         background = new ImageView(this);
         background.setScaleType(ImageView.ScaleType.CENTER_CROP);
         root.addView(background, new FrameLayout.LayoutParams(-1, -1));
+        File clip = Latar.video(this, Latar.saved(this));
+        if (clip != null) {
+            video = new VideoView(this);
+            // Tanpa suara dan tanpa merebut audio dari aplikasi lain.
+            video.setAudioFocusRequest(AudioManager.AUDIOFOCUS_NONE);
+            video.setOnPreparedListener(p -> {
+                p.setVolume(0, 0);
+                p.setLooping(true);
+                video.start();
+            });
+            // Video rusak: kembali ke foto.
+            video.setOnErrorListener((p, what, extra) -> {
+                video.setVisibility(View.GONE);
+                video = null;
+                showPhoto(System.currentTimeMillis() / 60000);
+                return true;
+            });
+            video.setVideoPath(clip.getPath());
+            root.addView(video, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        }
         View shade = new View(this);
         shade.setBackgroundColor(Color.argb(140, 0, 0, 0));
         root.addView(shade, new FrameLayout.LayoutParams(-1, -1));
@@ -160,7 +183,7 @@ public class JadwalDream extends DreamService {
             minute = now.getMinute();
             schedule = Schedule.parse(Updater.read(this));
             updateMinute(now);
-            showPhoto(System.currentTimeMillis() / 60000);
+            if (video == null) showPhoto(System.currentTimeMillis() / 60000);
         }
         Schedule.Next next = schedule.next(now);
         if (next == null) {
