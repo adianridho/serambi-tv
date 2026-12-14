@@ -1,0 +1,543 @@
+# 537 daftar dari CleanYourTV (commit 1c3254d)
+
+Belum diuji oleh Serambi TV. Selalu lihat rencananya dulu.
+
+| Merek | TV | Sistem | Berkas |
+|---|---|---|---|
+| AIWA | AIWA AI PONT SA (Changhong, osaka, ISDB86AW) | Google TV 14 | aiwa-ai-pont-sa.txt |
+| AQUA | AQUA MatrixTV EE 50" 4K (Haier, AQ9676EU, omonia, MediaTek), Indonesia | Google TV 14 | aqua-matrixtv-ee-50.txt |
+| ASUS | ASUS M1G Google TV (MOKA, dahu, Realtek RTD2851F), US | Android TV 11 | asus-m1g.txt |
+| Acer | Acer AR32HDIGU2841AT 32" HD (device R3_GTV, MOKA, Realtek RTD2841A), India | Google TV 14 | acer-ar32hdigu2841at.txt |
+| Acer | Acer AR55AR2851UDPRO 55" (SCBC R4, Realtek rtd2851m), India | Android TV 14 | acer-ar55ar2851udpro.txt |
+| Acer | Acer P Series AR32AP2841HDFL 32" HD (SCBC R1, Realtek RTD2841), India | Android TV 11 | acer-ar32ap2841hdfl.txt |
+| Acer | Acer R3 (SCBC device R3, Realtek rtd2841a), India | Android TV 14 | acer-ar3-r3.txt |
+| AiPro2K | AiPro2K (Expressluck, dongnae; Changhong AI PONT family) | Android TV 14 | aipro2k.txt |
+| AiPro4K | AiPro4K (Expressluck, sepolia; Changhong AI PONT family) | Android TV 14 | aipro4k.txt |
+| Alwtniet | Alwtniet HY320 Mini projector (device adt3, Askey; Allwinner/HTC firmware), 1 GB, 720p | Android 11 | alwtniet-hy320-mini.txt |
+| Anker Nebula | Anker Nebula Cosmos projector D2140 (D2140-Cosmos, SDMC/Amlogic, 2 GB), Vietnam | Android TV 9 | anker-nebula-d2140.txt |
+| Anker Nebula | Anker Nebula Mars 3 Air projector D2325 (Nebula_Mars_2_V2, taihang, MediaTek m7332), Portugal | Google TV 14 | anker-nebula-mars-3-air.txt |
+| Anker Nebula | Anker Nebula projector D2426 (D2426_CapsuleIIIPro, baekdu, SDMC/MediaTek m7632, 1.7 GB), Brazil | Android TV 14 | anker-nebula-d2426.txt |
+| Artel | Artel 43D1200B (Yandex TV / YaOS, CVTE, MediaTek m5621), Uzbekistan | Android 9 | artel-43d1200b.txt |
+| Artel | Artel A55LU8500 (device R3GS, MOKA, Realtek RTD2841A), Uzbekistan | Google TV 14 | artel-a55lu8500.txt |
+| Artel | Artel smart TV (CVTE TP.MT5510S.PB782, cvt_mt5863_eu, SMART_TV), Uzbekistan | Android 7.0 | artel-cvte-mt5863.txt |
+| Aurzen | Aurzen BOOM Air portable projector (SDMC, AURZEN_BOOMAIR, himalaya, MediaTek m7332) | Google TV 11 | aurzen-boom-air.txt |
+| BGH | BGH Smart TV (reported model; UKNV.260821.001) | Android TV 14 | bgh-smart-tv-android14.txt |
+| BPL | BPL 32H-E5341 (Changhong AI PONT, osaka, DVB86BL) | Android TV 11 (Google TV home) | bpl-32h-e5341.txt |
+| BTV | BTV B11 (franklin, Amlogic), streaming box | Android TV 9 | btv-b11.txt |
+| BTV | BTV B13 (ohm, Amlogic/Droidlogic), streaming box | Android 11 | btv-b13.txt |
+| BYINTEK | BYINTEK Love U4 projector, 1080P (Skyworth RG_HS352, HiSilicon Hi3751V350, 1 GB), Brazil | Android 9 | byintek-u4.txt |
+| BYINTEK | BYINTEK T5 Max projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Brazil | Google TV 14 | byintek-t5-max.txt |
+| Beko | Beko B43B880B (Arçelik, sinchon, MediaTek), Turkey | Android TV 11 | beko-b43b880b.txt |
+| Bell Canada | Bell Fibe TV (ARRIS VIP7802) | Android TV 11 | bell-fibe-tv-vip7802.txt |
+| BenQ | BenQ E55-735 (Changhong AI PONT, DVB96BQ) | Google TV 14 | benq-e55-735.txt |
+| BenQ | BenQ E55-750 (Changhong AI PONT, DVB96BQ) | Google TV (Android 11) | benq-e55-750.txt |
+| BenQ | BenQ E55-760 (Changhong AI PONT, GTVU64BQ, board alimos) | Google TV 14 | benq-e55-760.txt |
+| BenQ | BenQ E65-730 (Changhong AI PONT, longshan) | Android TV 11 | benq-e65-730.txt |
+| BenQ | BenQ GP520 projector (SDMC, BenQGP01, khandala, MediaTek m7632) | Google TV launcher on Android TV 11 | benq-gp520.txt |
+| BenQ | BenQ GV32 portable projector (SDMC, BenQ_GV01, himalaya, MediaTek m7332) | Google TV 14 | benq-gv32.txt |
+| BenQ | BenQ QS01 Android TV dongle for BenQ projectors (Inspur, Amlogic S905Y2, 2 GB) | Android TV 12 | benq-qs01.txt |
+| BenQ | BenQ QS02 Android TV stick for BenQ projectors (SDMC, YUL, Amlogic S905Y4, 2 GB) | Android TV 14 | benq-qs02.txt |
+| CHiQ | CHiQ AI PONT (Changhong GTVU65, dangni, MediaTek mt5867); also CHiQ L32FM10V | Google TV 14 | chiq-gtvu65.txt |
+| CHiQ | CHiQ AI PONT (DVB93CQ); also OK. ODL 43951UC-TAB (DVB93KO), Changhong AI PONT (ikebukuro) | Android TV 11 | chiq-ai-pont.txt |
+| CHiQ | CHiQ M75Q10S 75" 4K (Changhong "AI PONT MAX FF", G4FFDVB87, ventura, MediaTek mt5889) | Google TV 14 | chiq-m75q10s.txt |
+| CHiQ | CHiQ U43QM8V 43" (Changhong AI PONT, DVB99CQ, changi) | Google TV 11 | chiq-u43qm8v.txt |
+| Caxium | Caxium 58" 147 cm UHD Smart TV (Realtek RTD285O, RTK2851P, TopTech + Zeasn), Colombia | Android TV 9 | caxium-58-realtek-rtk2851p.txt |
+| Cecotec | Cecotec VQU10065S 65" QLED (Vestel-built, shandao, MediaTek), Spain | Android TV 14 | cecotec-shandao.txt |
+| Challenger | Challenger 32T22 BT (cvt_mt5863_col, board TP.MT5510.PB781, MediaTek MT5659, 1 GB RAM), Colombia | Android 7.0 | challenger-32t22bt.txt |
+| Challenger | Challenger R3 (SCBC R3, Realtek rtd2841a, 1.5 GB RAM), Colombia | Android TV 11 | challenger-r3.txt |
+| Chihi | Chihi HX P30 projector (Allwinner H713, h713m_tuna_p3, 1 GB) | Android 11 | chihi-hx-p30.txt |
+| Compac | Compac ATV R2 (SCBC R2, Realtek RTD285O) | Android TV 9 | compac-atv-r2.txt |
+| Continental Edison | Continental Edison CELED50SAV222B6 (Expressluck guandu, MediaTek m7632), France | Android TV 14 | continental-edison-celed50sav222b6.txt |
+| DEXP | DEXP 65UHG2 (HKC 4K PA Google TV, HKC_4K_GTV_PA, lakeside) | Google TV 14 | dexp-65uhg2.txt |
+| DEXP | DEXP A651 (Changhong AI PONT, longshan); also Hyundai AI PONT (H-LED50QBU7500) | Android TV 14 | dexp-a651.txt |
+| DYON | DYON 2K Android TV (MTC, komagome, MediaTek m5621), Germany | Android TV 11 | dyon-2k-android-tv.txt |
+| Daewoo | Daewoo 50DM62UA (Vestel finch) | Android TV 14 | daewoo-50dm62ua-finch.txt |
+| Dangbei | Dangbei Atom laser projector (SDMC, Dangbei_DBOD02, himalaya, MediaTek m7332, 2 GB) | Google TV (Android 11) | dangbei-atom.txt |
+| Dcolor | Dcolor GD2 (YHT) | Google TV 14 (SDK 34) | dcolor-gd2.txt |
+| Dialog | Dialog ViU (SEI Robotics SEI103DL, Amlogic, NES middleware), Sri Lanka | Android TV 9 | dialog-viu-sei103dl.txt |
+| Durabrand | Durabrand DB Android TV 4K (DURAT32ISDB, dupont, m7332 Haier/CVTE) | Android TV 11 | durabrand-durat32isdb.txt |
+| EKO | EKO 2K Google TV (MTC-built, tennoji, MediaTek mt5867 / T56) | Google TV 14 | eko-2k-google-tv-tennoji.txt |
+| EKO | EKO 4K Android TV (bangbae, MTC, MediaTek) | Android TV 11 | eko-4k-bangbae.txt |
+| ENGY | ENGY AI PONT (DVB64; Changhong build, set reports CHiQ, device alimos) | Google TV 14 | engy-ai-pont.txt |
+| Element | Element E450AD65G (65" 4K Google TV, kaitak, MTC/MediaTek), US | Google TV 14 | element-e450ad65g.txt |
+| Epson | Epson EF-21 laser projector (SDMC, HB35, himalaya, MediaTek m7332) | Google TV 14 | epson-ef21.txt |
+| Epson | Epson LS800 laser projector (Askey HA90 module, sti6202d101, Amlogic) | Android TV 14 | epson-ls800.txt |
+| Essentiel b | Essentiel b R3 (SCBC device R3, Realtek rtd2841a), France | Android TV 11 | essentiel-b-r3.txt |
+| FFalcon | FFalcon (雷鸟) r34a0, China (V8-A920T01-LF1V147, Amlogic T920), 1 GB | Android 5.1.1 | ffalcon-r34a0-cn.txt |
+| FFalcon | FFalcon (雷鸟) 鹏6 55S375C (China, 55" 4K, tc8000_ay30a2, Amlogic ohm TC8000, 3 GB) | Android 11 | ffalcon-peng6-55s375c.txt |
+| FFalcon | FFalcon (雷鸟) 鹤6 PRO 65S585C Pro (China, tcl_mt5879_cn, MediaTek MT9653) | Android TV 11 | ffalcon-65s585c-pro.txt |
+| Formovie | Formovie / Fengmi projector MiProjM05 (eva, Amlogic) | Android TV 9 | formovie-mprojm05.txt |
+| Formovie | Formovie Laser 4K projector / Formovie Theater (hanlla, MediaTek T31 / m7632, 1.8 GB) | Android TV 14 | formovie-laser-4k-hanlla.txt |
+| Formovie | Formovie Theater (L206FGN-X2, koroli, MediaTek m7632) | Android TV 11 (Google TV home) | formovie-theater-koroli.txt |
+| Formovie | Formovie XMing Page One projector (XMM2101, tianshan, MediaTek MT9630) | Google TV (Android 11) | formovie-xming-page-one-tianshan.txt |
+| Formuler | Formuler Z10 Neo | Android TV 10 | formuler-z10-neo.txt |
+| Freebox | Freebox Player POP (Free, fbx8am, Amlogic), IPTV/DVB-T box | Android TV 10 | freebox-player-pop.txt |
+| Gadnic | Gadnic PROJ100W projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic HP46B), Argentina | Google TV 14 | gadnic-proj100w.txt |
+| Glofiish | Glofiish iX 40 Smart 40" (RealtekATV, Android TV 7.1.1) | Android TV 7.1.1 | glofiish-ix40.txt |
+| Google | Google Chromecast with Google TV 4K (sabrina) | Google TV 14 | google-chromecast-gtv-4k.txt |
+| Google | Google Chromecast with Google TV HD (boreal) | Google TV 14 | google-chromecast-gtv-hd.txt |
+| Google | Google TV Streamer 4K (kirkwood, GZRNL) | Google TV 14 | google-tv-streamer-4k-kirkwood.txt |
+| Grundig | Grundig 50 GFU 7850 B 50" (Arçelik, CO3Plus, sinchon, MediaTek), Turkey | Android TV 11 | grundig-50gfu7850b.txt |
+| Grundig | Grundig 50VLX22LDLBV (Arçelik, CO3Plus, sinchon, MediaTek), Netherlands | Android TV 11 | grundig-50vlx22ldlbv.txt |
+| Grundig | Grundig Android UHD TV (Arçelik, GxGrNM, kunyang, MediaTek), Turkey | Android TV 14 | grundig-kunyang.txt |
+| HAAM | HAAM HM4K75S11TND (SCBC R4) | Android TV 11 | haam-hm4k75s11tnd.txt |
+| HOTACK | HOTACK L018 Smart Projector (Allwinner H713, reports ADT-3, LuminaOS) | Android 11 | hotack-l018.txt |
+| HOTACK | HOTACK SMART2KPJT projector, "Whale TV 95C8" (Amlogic am30b8, WhaleOS S8E, Zeasn firmware) | Android 13 | hotack-smart2kpjt.txt |
+| HY320 | HY320 projector (t950s_be311, Google-certified Android TV) | Android 13 | hy320.txt |
+| Haier | CANDY Android TV DVB (Haier, MediaTek m7332) | Android TV 14 | candy-android-tv-dvb.txt |
+| Haier | Haier Android TV DVB2K (broadway, HaierATVT56DVB; also sold as the CANDY Android TV DVB2K, CANDYATVT56) | Android TV 11 | haier-android-tv-dvb2k.txt |
+| Haier | Haier H32S80EFX (MatrixTV CE, HRT56EU, deto, MediaTek), Thailand | Google TV 14 | haier-h32s80efx.txt |
+| Haier | Haier H75S5UG (HaierATVT32DVB, dupont, MediaTek m7332) | Android TV 14 | haier-h75s5ug.txt |
+| Haier | Haier HRA962X2 (HRA962X2_2G_ALI6G_A) | Android TV 9 | haier-hra962x2.txt |
+| Haier | Haier L55F5 (LRM9633_ALI7H_A) | Android 13 (AliOS-family firmware) | haier-l55f5.txt |
+| Haier | Haier MatrixTV BE | Google TV 14 | haier-matrixtv-be.txt |
+| Haier | Haier MatrixTV DE (HR9676EUF, omonia, MediaTek) | Google TV 14 | haier-matrixtv-de.txt |
+| Haier | Haier MatrixTV GE (HR9216EU, haeundae, MediaTek), EU | Google TV 14 | haier-hr9216eu.txt |
+| Haier | Haier OLED TV AE (HRT51EUOL, irvine, MediaTek) | Google TV 14 | haier-oled-tv-ae.txt |
+| Hikeen | Hikeen smart TV ("Smart"/SmartTV, Realtek RTD285O, Zeasn) | Android TV 9 | hikeen-smart-rtd285o.txt |
+| Hisense | Hisense 40A4H (SmartTV, hayward, huashan_na; Hisense/CVTE board, MediaTek mt5867), US | Android TV 14 | hisense-40a4h.txt |
+| Hisense | Hisense 55D3KH (VIDAA_TV, MediaTek MT9603, board D3K), China | Android TV 11 | hisense-55d3kh.txt |
+| Hisense | Hisense 55QD6QF / 43QD65QFC Fire TV (AFTOLCBC82, ginza), Canada and US | Fire OS 8.1.8.0 / Android 11 | hisense-fire-tv-55qd6qf.txt |
+| Hisense | Hisense 65D62QH (VIDAA_TV, MediaTek MT9653), China | Android TV 11 | hisense-65d62qh.txt |
+| Hisense | Hisense 65E5H / 85U7G PRO (VIDAA_TV, MediaTek MT9652, hisense_m7642_cn), China | Android 9 | hisense-65e5h.txt |
+| Hisense | Hisense 65U75K (hengshan, MediaTek), US | Google TV 14 | hisense-u75-hengshan-android14.txt |
+| Hisense | Hisense 65U8H (wuyishan, MediaTek MT9900), US | Google TV 11 | hisense-65u8h.txt |
+| Hisense | Hisense 85E7Q (VIDAA_TV, MediaTek MT9655), China | Android 14 | hisense-85e7q.txt |
+| Hisense | Hisense E5Q Pro (VIDAA_TV, MediaTek MT9653), China | Android TV 11 | hisense-e5q-pro.txt |
+| Hisense | Hisense Fire TV (AFTCIBFBD1, coyote, MediaTek), US | Fire OS 8.0 / Android 11 | hisense-fire-tv-aftcibfbd1.txt |
+| Hisense | Hisense HG9 (HiSmart 4K A4FFM) | Android TV 9 | hisense-hg9.txt |
+| Hisense | Hisense HiSmart 2K ATV4 (hamamatsucho), India | Android TV 11 | hisense-hismart-2k-atv4-hamamatsucho.txt |
+| Hisense | Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), Android 11 firmware RTT2.221108.001 | Android TV 11 | hisense-hismarttv-a4-android11.txt |
+| Hisense | Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), India | Android TV 9 | hisense-hismarttv-a4.txt |
+| Hisense | Hisense SmartTV 4K FFM (huangshan, MediaTek), Latin America; also the US Hisense U9DG and 75U7G | Android TV 10 | hisense-smarttv-4k-ffm.txt |
+| Hisense | Hisense SmartTV 4K FFM (lushan, MediaTek MT9676), Mongolia; Hisense 65QD5N and 43A7N (lushan), US | Google TV 12 | hisense-smarttv-4k-ffm-lushan.txt |
+| Hisense | Hisense SmartTV 4K FFM (songshan, MediaTek m7632); also the US Hisense 50A6H4 and 65U6G, and the Hisense 43A7K (Mexico) | Android 11 (SDK 30) | hisense-smarttv-4k-ffm-android11.txt |
+| Hisense | Hisense U7 / 55U7SG (wutaishan, MediaTek MT9690), US | Google TV 14 | hisense-u7-wutaishan.txt |
+| Hisense | Hisense U75 / 75U75N / 65U7ESG / 65U86LUA / 75U75LUA (hengshan, MediaTek), Latin America and US | Google TV 12 | hisense-u75-hengshan.txt |
+| Hisense | Hisense VIDAA_TV (AMLOGICT963), China; retail model unconfirmed | Android 9 | hisense-amlogict963-android9.txt |
+| Hisense | Hisense VIDAA_TV (MTK9255 / mt5862), China; retail model 40E2F | Android 9 | hisense-40e2f.txt |
+| Hitachi | Hitachi 65QLEDSM20 (MTC, bangbae, MediaTek m7322), Australia | Android TV 11 | hitachi-65qledsm20.txt |
+| Hitachi | Hitachi CDH-LE32SMART21 (TCL-built C06, C06_2K_GB, MediaTek MT9221, 1 GB), Argentina | Android TV 11 | hitachi-cdh-le32smart21.txt |
+| Homatics | Homatics Box 4K V2 (SEI, SEID00BHMG, device HPH, Amlogic S905X5M) | Google TV 14 | homatics-box-4k-v2.txt |
+| Homatics | Homatics Box R 4K Plus (SEI Robotics, SEI804HM, device YYJ, Amlogic S905X4) | Android TV 14 | homatics-box-r-4k-plus.txt |
+| Home+ | Home+ STB-6252C (中嘉寬頻, Inspur, MT5221), DVB-C/OTT box | Android TV 11 | homeplus-stb-6252c.txt |
+| INCLO | INCLO Google TV 4K (KTC, Realtek, khardi, KTC_INCLO_4K_EU_23GV1), Taiwan | Google TV 11 | inclo-google-tv-4k.txt |
+| Impex | Impex evoQ 4K (Changhong, GTVU64IP, board alimos, MediaTek mt5896), India | Google TV 14 | impex-evoq-4k.txt |
+| Indurama | Indurama Google TV 4K (KTC hongkong, ISDB) | Google TV 14 | indurama-google-tv-4k-ktc-hongkong.txt |
+| JMGO | JMGO N1S 4K projector (S91A, lonavla, MediaTek m7632) | Google TV 14 | jmgo-n1s-4k-lonavla.txt |
+| JMGO | JMGO N1S projector (K80A, holan, MediaTek m7332), Australia | Google TV 14 | jmgo-n1s-holan.txt |
+| JVC | JVC 4K ISDB TV (KTC, KTC_JVC_4K_ISDB_22GV1, hongkong, MediaTek m7632) | Google TV launcher on Android TV 11 | jvc-4k-isdb-ktc-hongkong.txt |
+| JVC | JVC 4K Smart TV (KTC, MediaTek merak / mt5896, elliniko, KTC_JVC_4K_24GV1) | Google TV 14 | jvc-4k-smart-tv-elliniko.txt |
+| JVC | JVC Android TV (Vestel-built, BARTU_Jvc, menlo, MediaTek mt5867), Spain | Android TV 11 | jvc-android-tv-menlo.txt |
+| JVC | JVC LT-39VAH3055 (Vestel tokyo, MediaTek), build RTOC.250820.001 | Android TV 11 | jvc-lt-39vah3055.txt |
+| JVC | JVC LT-43KM348 (KTC-built, KTC_JVC_2K_25GV1, jagalchi, MediaTek mt5867 / T56) | Google TV 14 | jvc-lt-43km348.txt |
+| JVC | JVC LT-43KM4584 | Android TV 14 (UKN7.260716.013) | jvc-lt-43km4584.txt |
+| JVC | JVC LT-58CA810 (UK 4K Android TV, MTC, MTCMSD6886UK, sadang, MediaTek m7322), UK | Android TV 11 | jvc-uk-4k-sadang.txt |
+| JVC | JVC LT55MB508 (MTC, seocho, MediaTek MSD6886), Brazil | Android TV 11 | jvc-lt55mb508.txt |
+| Jio | Jio STB C200A (Jio, 4KOTTSTB, MSTB, Amlogic) | Android 11 (AOSP, no Google services) | jio-stb-c200a.txt |
+| KAGIS | KAGIS 4K Android TV (Expressluck yeongdeungpo, MediaTek m7322, CVTE) | Android TV 11 | kagis-4k-android-tv-yeongdeungpo.txt |
+| KIVI | KIVI 43U740NB (MTC, bangbae, MediaTek m7322), Ukraine | Android TV 11 | kivi-43u740nb.txt |
+| KIVI | KIVI 65U710KB (MTC/bangbae, MediaTek m7322, 1.3 GB), sold as "KIVI 4K Android TV" | Android TV 11 | kivi-65u710kb.txt |
+| KTC | KTC 4K Smart TV (device hongkong, MediaTek), Taiwan | Google TV 14 | ktc-4k-smart-tv-hongkong.txt |
+| KUNFT | KUNFT K8415H40F (Changhong AI PONT, redwood, DVB92KT) | Android TV 11 | kunft-k8415h40f.txt |
+| Kalley | Kalley 43G200 (device R3_GTV, MOKA, Realtek RTD2841A), Latin America | Google TV 14 | kalley-43g200.txt |
+| Kalley | Kalley R10G (device R10G, product ACER_FFM, MOKA, Realtek RTD2875P), Latin America | Google TV 14 | kalley-r10g.txt |
+| Karbonn | Karbonn / Motorola / Thomson SWTV-20AE and Hyundai TV (Skyworth OEM, SW4H, MediaTek), India and Latin America | Android TV 10 | karbonn-swtv-20ae.txt |
+| Kodak | Kodak 55CA0909 (SPPL-built, Skyworth SW3_ATV, MediaTek MT5886), India | Android TV 9 | kodak-55ca0909.txt |
+| Kogan | Kogan G7 (Expressluck, cottongreen, Realtek), Australia | Google TV (Android 11) | kogan-g7.txt |
+| Kogan | Kogan Google TV (Changhong CHiQ AI PONT, GTVU65KG, dangni, MediaTek mt5867), Australia | Google TV 14 | kogan-gtvu65kg.txt |
+| Koryo | Koryo 55" 4K Smart TV (CVTE TP.HV553.PC821B, HiSilicon Hi3751V553, 1 GB) | Android 7.0 | koryo-smart-tv-hi3751v553.txt |
+| LYNCAST | LYNCAST X3AQ (H726 Focus) | Android TV 14 | lyncast-x3aq.txt |
+| Liberton | Liberton LTV 24H01AT (Liberton, built by Changhong, device redwood), Ukraine | Android TV 11 | liberton-ltv-24h01at.txt |
+| Lumio | Lumio Arc 5 Projector (MediaTek) | Google TV | lumio-arc-5.txt |
+| Lumio | Lumio Vision 7 55" (KTC ODM, Realtek, khardi, KTC_LUMIO_4K_EU_23GV1), India | Google TV 14 | lumio-vision-7.txt |
+| MECOOL | MECOOL KM2 (Strong LEAP-S1) | Android TV 14 | mecool-km2.txt |
+| MECOOL | MECOOL KM2 Plus | Android TV 14 | mecool-km2-plus.txt |
+| MTC | MTC UK 2K Android TV (tabata, MediaTek m5621; JVC-family firmware, `android.autoinstalls.config.JVC` present), UK | Android TV 11 | mtc-uk-2k-android-tv.txt |
+| Magcubic | Magcubic HY300 Pro projector (rk3566_rgo, device adt3, Askey) | Android 11 | magcubic-hy300-pro.txt |
+| Magcubic | Magcubic HY300 Pro+ projector (rk3566_rgo) | Android 14 | magcubic-hy300-pro-plus.txt |
+| Magyar Telekom | Magyar Telekom TV box (SDMC DV8519B, Amlogic, 2 GB), Hungary | Android TV 12 | telekom-tv-sdmc-dv8519b.txt |
+| MarQ | MarQ 4K Android TV (bangbae, MTC / MediaTek) | Android TV 11 | marq-4k-android-tv.txt |
+| Master-G | Master-G 2K Smart TV (KTC mountbaker, KTC_MASTER_G_2K_SA_22GV1), Chile | Google TV (Android 14, SDK 34) | master-g-2k-smart-tv-jordanfarias.txt |
+| Master-G | Master-G Android TV 2K (Expressluck martin, MASTERG_2K_ATV), Chile | Android TV 14 | master-g-2k-atv-martin.txt |
+| Master-G | Master-G MGA3200 (SCBC R1, Realtek; Android reports model `ATV R1`), Chile | Android TV 9 | master-g-mga3200.txt |
+| MediaTek | MediaTek m7332 board (Chinese "RP" firmware, sold unbranded) | Android 11 | mediatek-m7332.txt |
+| Metz | METZ 40MTC6120Z (METZ 2K TV, Skyworth shinagawa, MediaTek) | Android TV 11 | metz-40mtc6120z.txt |
+| Metz | Metz 43MUB8000 (Skyworth SW3H_ATV, MediaTek MT5886), Europe | Android TV 9 | metz-43mub8000.txt |
+| Motorola | Motorola / Coocaa / Telefunken SWTV-24AE-FHD (24LP6000G, Skyworth OEM, beomil), India/SEA/Tunisia | Google TV 14 | motorola-swtv-24ae-fhd.txt |
+| Motorola | Motorola MT4310 (Newsan; Hisense board, hayward, MediaTek), Argentina | Android TV 11 | motorola-mt4310.txt |
+| Motorola | Motorola SWTV-24AE-4K (Skyworth OEM, eleonas, MediaTek), India | Google TV 14 | motorola-swtv-24ae-4k.txt |
+| NVIDIA Shield | NVIDIA SHIELD TV 2015 (foster) | Android TV 11 | nvidia-shield-tv-2015.txt |
+| NVIDIA Shield | NVIDIA SHIELD TV 2017 (darcy) | Android TV 11 | nvidia-shield-tv-2017.txt |
+| NVIDIA Shield | NVIDIA SHIELD TV 2019 tube (P3430, sif) | Android TV 11 | nvidia-shield-tv-2019.txt |
+| NVIDIA Shield | NVIDIA SHIELD TV Pro 2019 (P2897, mdarcy) | Android TV 11 | nvidia-shield-tv-pro-2019.txt |
+| Next | Next NEK7 (SDT newton, MECOOL-built Amlogic), Turkey, streaming box | Android TV 9 | next-nek7.txt |
+| Next | Next Start Pro 4K TV Box (SDT HPR314-Next, Realtek RTD1325), Turkey, streaming box | Google TV 14 | next-start-pro-4k.txt |
+| Noblex | Noblex DB58X7550 (Changhong AI PONT, ISDB93CH, sindorim, MediaTek m7322), Argentina | Android TV 11 | noblex-db58x7550.txt |
+| Noblex | Noblex DR55X9500 (Skyworth SW6H, MediaTek m7332, same board and firmware as `prismplus-p4ka-sw6h/`), Argentina | Android TV 11 (Google TV home) | noblex-dr55x9500.txt |
+| Noblex | Noblex NoblexTV (Skyworth-built, shinjuku, MediaTek m5621), Argentina | Android TV 11 | noblex-shinjuku.txt |
+| Nokia | Nokia ATV R2 (SCBC R2, Realtek RTD285O) | Android TV 11 | nokia-atv-r2.txt |
+| Nokia | Nokia R4 smart TV (Realtek, R4) | Android TV 11 | nokia-r4.txt |
+| Nokia | Nokia Streaming Box 8000 (Sagemcom/NES, SEI600NK4, HND, Amlogic) | Android TV 14 | nokia-streaming-box-8000.txt |
+| Nokia | Nokia Streaming Box 8010 (Sagemcom/NES, SEI804NK, YYJ, Amlogic) | Android TV 14 | nokia-streaming-box-8010.txt |
+| Nonete | Nonete portable projector (Allwinner H726, h726_p2, reports ADT-3), 1 GB, 720p | Android 14 | nonete-portable-projector-h726.txt |
+| OK. | OK. AI PONT (Changhong, ikebukuro, MediaTek), Italy; also Nikkei DVB91NK; also Saba SA40S67A9 | Android TV 11 | ok-ai-pont-ikebukuro.txt |
+| OPPO | OPPO K9 55 (OPPOCNM632) | Android 9 (ColorOS TV) | oppo-k9-55-oppocnm632.txt |
+| OnePlus | OnePlus TV (C00, Cebu, MediaTek m7632), India | Android TV 10 and 11 | oneplus-tv-cebu.txt |
+| OnePlus | OnePlus TV (D00, Dubai) | Android TV 11 / Google TV 14 | oneplus-tv-dubai.txt |
+| OnePlus | OnePlus TV (Dosa, Oneplus_Dosa_IN) | Android TV 11 | oneplus-tv-dosa.txt |
+| OnePlus | OnePlus Y1 43" / Model Y 32" (Y Series, shibuya) | Android TV 11 | oneplus-tv-y1.txt |
+| PEAQ | PEAQ PTV 43AQU-5023C (Changhong, reports OK. AI PONT, dundas, MediaTek m7332) | Android TV 11 | peaq-ptv43aqu-5023c.txt |
+| PPTV | PPTV p34a4p (Suning PPTV, Amlogic board), China | Android 5.1.1 | pptv-p34a4p.txt |
+| PRISM+ | PRISM+ P4KA 4K AI TV (device SW6H, made by Skyworth/Coocaa) | Android TV 11 | prismplus-p4ka-sw6h.txt |
+| PRISM+ | PRISM+ Q65 Ultra 2026 QLED 4K AI Google TV (R10G, PRISMPLUS_FFM, MOKA, Realtek RTD2875 SoC, RTD6748 platform) | Google TV 14 | prismplus-q65-ultra-r10g.txt |
+| Panasonic | Panasonic 4KTV-0SU (Skyworth-built SW4H, MediaTek m7332), Gulf region | Android TV 10 | panasonic-4ktv-0su.txt |
+| Panasonic | Panasonic 4KTV-3MUP / TH-65MX660DX (MOKA R4_GTV, Realtek rtd2851m), Taiwan and India | Google TV 14 | panasonic-4ktv-3mup.txt |
+| Panasonic | Panasonic 4KTV-3SU (Skyworth-built SW6H, MediaTek, same board as `thomson-sppl-4k-sw6h/`), ~1.9 GB | Android TV 14 (Google TV home) | panasonic-4ktv-3su.txt |
+| Panasonic | Panasonic 4KTV-JUP (Jupiter_PA, MediaTek) | Android TV 11 | panasonic-4ktv-jup.txt |
+| Panasonic | Panasonic ATV R2 (SCBC R2, Realtek RTD285O) | Android TV 11 | panasonic-atv-r2.txt |
+| Panasonic | Panasonic GS655 (Skyworth-built SW1, shibuya, MediaTek m5621) | Android TV 9 | panasonic-gs655.txt |
+| Panasonic | Panasonic Google TV LCD (OZUM_Panasonic, kowloon, MediaTek) | Android 14 | panasonic-kowloon.txt |
+| Panasonic | Panasonic TH-40HS550K (Skyworth-built, GS655 shibuya, MediaTek) | Android TV 11 | panasonic-th-40hs550k.txt |
+| Panavox | PANAVOX Google TV (dongnae) | Google TV 14 | panavox-google-tv.txt |
+| Philco | Philco Smart TV (Skyworth-built, sunnyvale, MediaTek; also sold as the Britania Smart TV), Brazil | Android TV 14 | philco-smart-tv-sunnyvale.txt |
+| Philips | Philips 24NA-4K (Skyworth SW10_Philips, eleonas, MediaTek MT9676), US | Google TV 14 | philips-24na-4k.txt |
+| Philips | Philips 32PFS6402/12 (TP Vision QM164E, QM16XE_F, MediaTek MT5861), France | Android TV 7.1.2 | philips-32pfs6402.txt |
+| Philips | Philips 49PUS6561/12 / 55PUS6581/12 (TP Vision QM163E, QM16XE_U, MediaTek MT5890), Europe and Turkey | Android TV 8.0 | philips-49pus6561.txt |
+| Philips | Philips 50PUD7406/43 (TPV, PH0M_EA_T32, MStar/MediaTek), Chile; 55PUS7906/12, Lithuania; 50PUS7906/12, Germany; 43PUS7406/12, Italy; 50PUD7406/77, Latin America; 50PUS8107/12, EU; 65PUS7956, EU; 43PUS8007/12, Germany; 43PUS7906/12, EU/UK | Android TV 11 and 14 | philips-50pud7406.txt |
+| Philips | Philips 50PUF7099/T3 (TPV EBONY_V560, Hisilicon), China | Android TV 9 | philips-50puf7099-t3.txt |
+| Philips | Philips 50PUS8517/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), Europe | Android TV 11 | philips-50pus8517.txt |
+| Philips | Philips 55OLED707/12 / 55OLED887/12 / 77OLED806/12 / 65OLED707/12 / 55OLED806/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), UK, Poland, Germany, Croatia and Italy | Android TV 11 | philips-55oled707.txt |
+| Philips | Philips 55OLED708/12 (TPV, PH1M_WW_9972, MediaTek), Poland | Google TV 12 | philips-55oled708.txt |
+| Philips | Philips 55OLED820/12 (TPV, PH1M_WW_9972, MediaTek), Czech Republic | Google TV 14 | philips-55oled820.txt |
+| Philips | Philips 55POS9002/12 OLED (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe | Android TV 8.0 | philips-55pos9002.txt |
+| Philips | Philips 55PUS7503/12, 50PUS7303/12, 49PUS7502/12, 55PUS7363/12 and 55OLED903/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe | Android TV 8.0 | philips-55pus7503.txt |
+| Philips | Philips 65OLED706/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), France; 55OLED706/12, Poland, Germany and Austria | Android TV 11 | philips-65oled706.txt |
+| Philips | Philips 65OLED807/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), Germany | Android TV 11 | philips-65oled807.txt |
+| Philips | Philips 65OLED907/12 and 55OLED907/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), UK and France | Android TV 11 | philips-65oled907.txt |
+| Philips | Philips 65OLED908/12 (TPV, PH1M_WW_9972, MediaTek), France | Google TV 14 | philips-65oled908.txt |
+| Philips | Philips 65PML9506/12 (TP Vision, PH1M_EA_9970A, MediaTek), Spain | Android TV 11 | philips-65pml9506.txt |
+| Philips | Philips 65PQT8169/56 (KTC, KTC_PHILIPS_4K_DVB_22GV1, hongkong, MediaTek m7632), UAE | Google TV 11 | philips-65pqt8169.txt |
+| Philips | Philips 65PUS8102/12 / 65PUS8602/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe | Android TV 8.0 | philips-65pus8102.txt |
+| Philips | Philips 65PUS8729/60 (TPV, PH1M_WW_9972, MediaTek), Russia; 55OLED718/12, Bulgaria; 65OLED818/12, Italy and Slovakia; 55OLED849/12, France | Google TV 14 | philips-google-tv-ta1.txt |
+| Philips | Philips 65PUS9435/12 / 55PUS9435/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Germany | Android TV 12 | philips-65pus9435.txt |
+| Philips | Philips 75PUS8303/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Austria | Android TV 8.0 | philips-75pus8303.txt |
+| Philips | Philips 75PUS8505/12 / 58PUS8555/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Europe | Android TV 12 | philips-75pus8505.txt |
+| Philips | Philips 77OLED810/12 (TPV, PH1M_WW_9972, MediaTek), Germany | Google TV 14 | philips-77oled810.txt |
+| Philips | Philips Google TV TA7 (TPV, PH3M_AL_T32, MediaTek), Brazil; 55PUD7908/77, Latin America; 50PUD7408/77, Argentina; 55PUG7908/78, Brazil | Google TV 14 | philips-google-tv-ta7.txt |
+| Philips | Philips R8G Google TV (MOKA, whitefield, Realtek RTD2851F), US | Google TV 14 | philips-r8g-google-tv.txt |
+| Philips | Philips Smart 4K TV (Skyworth, eleonas, MediaTek), India | Google TV 14 | philips-smart-4k-google-tv.txt |
+| Philips | Philips TPM191E / 50PUS8505 / 55OLED854 / 65OLED804 / 50PUS7354 / 43PUS7304 / 50PUS7304/12 / 65PUS8204 / 65PUS7354 / 70PUS8545 / 58PUS8505 / 65OLED894 (TP Vision, PH9M_EA_5599, MediaTek MT5887), Europe | Android TV 12 | philips-tpm191e.txt |
+| Polytron | Polytron 2K (WLTV POLYTRON2K, hayward; Hisense/CVTE board, MediaTek mt5867), Indonesia | Android TV 11 | polytron-2k-hayward.txt |
+| Portronics | Portronics Beem 470 Smart LED Projector (Allwinner H713, 1 GB), India | Android 11 | portronics-beem-470.txt |
+| Prosonic | Prosonic Android TV (Vestel-built, BODRUM, finch, MediaTek m7332), Denmark | Android TV 14 | prosonic-bodrum-finch.txt |
+| RCA | RCA 2K Android TV (KONKA, device lasalle, Realtek RTD2841A, ISDB) | Android TV 11 | rca-2k-android-tv-lasalle.txt |
+| RCA | RCA AI PONT SA (Changhong, redwood, ISDB92RC; also sold as realme 40-inch, AIWA AW32B4SMG, CHiQ AI PONT DVB92CQ and ERGO DVB92YC) | Android 14 | rca-ai-pont.txt |
+| RCA | RCA RC50A21S-4KSM, Zeasn home (Toptech firmware RTK2851P, Realtek RTD2851P, board mac6p) | Android TV 9 | rca-rc50a21s-4ksm.txt |
+| Redmi | Redmi TV (MiTV-ANTL0, starwars) | Android 5.1.1 (not Android TV) | redmi-mitv-antl0.txt |
+| Redmi | Redmi TV (MiTV-MFTP0, alita), China firmware 23.2.10.6129 | Android TV 9 (CN build) | redmi-mitv-mftp0.txt |
+| Redmi | Redmi TV 43" (MiTV-MOOQ3, tarzan) | Android TV 11 | redmi-mitv-mooq3.txt |
+| RockTek | RockTek G2 (RT-G2, SEI Robotics/NES, SEI804RT, YYJ, Amlogic S905X4) | Android TV 14 | rocktek-g2.txt |
+| RockTek | RockTek G2 Next (RT-G2 Next) | Google TV 14 | rocktek-g2-next.txt |
+| RockTek | RockTek GB1 | Google TV 14 | rocktek-gb1.txt |
+| RockTek | RockTek GX1 (HPR3A1325_4K) | Google TV 14 | rocktek-gx1.txt |
+| Rockchip | U1 Max (Rockchip rk3328, generic box) | Android 9 | rockchip-u1-max.txt |
+| SAMPO | SAMPO OLED-55ZW8212 (SWTV-22TW-4K, Skyworth anaheim, MediaTek), Taiwan | Google TV 11 | sampo-oled-55zw8212.txt |
+| SANYO | SANYO ATV R2 (SCBC, Realtek RTD285O) | Android TV 9 | sanyo-atv-r2.txt |
+| SHARP | SHARP 2K EU Android TV (Expressluck martin, MediaTek mt5867), EU | Android TV 14 | sharp-2k-eu.txt |
+| SHARP | SHARP 2T-C32GH3000I (SHARP 2K Smart TV-A; Skyworth-built, beomil, MediaTek mt5867), Indonesia | Google TV 14 | sharp-2t-c32gh3000i.txt |
+| SHARP | SHARP 2T-C43GH3000X (SHARP 2K Smart TV; Skyworth-built, umeda, MediaTek mt5867), Philippines | Google TV 11 | sharp-2t-c43gh3000x.txt |
+| SHARP | SHARP 55GP6260E (Sharp Google TV, kaitak, MediaTek MTK9612), EU | Google TV 11 | sharp-55gp6260e.txt |
+| SHARP | SHARP 85HP5465E (Sharp Google TV, maniatika, MediaTek MT9676), EU | Google TV 14 | sharp-85hp5465e.txt |
+| SHARP | SHARP AQUOS 4T-C43DL1 (AQUOS-TVJ21-2, tcve2uj, MediaTek), Japan | Android TV 11 | sharp-4t-c43dl1.txt |
+| SHARP | SHARP AQUOS TVE21F (AQUOS-TVE21F, banqiao, CVTE/MediaTek), UK | Android TV 14 | sharp-aquos-tve21f.txt |
+| SHARP | SHARP AQUOS TVE23A (AQUOS-TVE23A, sandiego, CVTE/MediaTek mt5889), Denmark | Google TV 14 | sharp-aquos-tve23a.txt |
+| SHARP | SHARP AQUOS-TVX18 (AQUOS-TVX18, tcth2ux, MediaTek MT5891), Asia | Android TV 8.0 | sharp-aquos-tvx18.txt |
+| SHARP | SHARP AQUOS-TVX19B (AQUOS-TVX19B, gangnam, MediaTek m7322), Taiwan | Android TV 11 | sharp-aquos-tvx19b.txt |
+| SHARP | Sharp 32GF3265E (umeda, Skyworth board) | Google TV 11 | sharp-32gf3265e.txt |
+| SHARP | Sharp AQUOS-TVE19C and TVE19A (sindang, CVTE/MStar) | Android TV 11 | sharp-aquos-tve19c.txt |
+| STRONG | STRONG SRT 43UD6593 (Changhong, reports AI PONT, dundas, MediaTek m7332) | Android TV 11 | strong-srt-43ud6593.txt |
+| Salora | Salora SMART24TV / Hitachi 32HAK4258 (Vestel-built, Ata/Aslan, tokyo, MediaTek m5621), Italy | Android TV 11 | salora-smart24tv.txt |
+| Sankey | Sankey SMART2KTVSE (Whale OS, SiliconPlayer am30bm) | Android TV 13 | sankey-smart2ktvse.txt |
+| Sankey | Sankey SMART_TV (CVTE, HiSilicon Hi3751V350, 1 GB) | Android 12 | sankey-smart-tv-hi3751v350.txt |
+| Sber | Sber Salute TV (SaluteTV, CVTE board, Amlogic t5d, 1.5 GB), Russia | Android 13 | sber-salute-tv-t5d.txt |
+| Sber | Sber Salute TV 32" (CVTE TPD.MT9216.PB766, MediaTek MT9256, 1 GB), Russia | StarOS 1.103 / Android 11 | sber-salute-tv-pb766.txt |
+| Sber | Sber Salute TV 43" (CVTE TP.T962D4.PC756, Amlogic T962D4, at30a6, 2 GB), Russia | StarOS 1.101 / Android 13 | sber-salute-tv-at30a6.txt |
+| Seleco | Seleco TV39020HDA9SMART 39" (AT_SmartScreen, Toptech + Zeasn, Realtek RTK2842P), Italy | Android TV 9 | seleco-tv39020hda9smart.txt |
+| Skyworth | Coocaa P9 projector (MediaTek mt5862), China | Android 9 (Coocaa OS) | coocaa-p9-projector.txt |
+| Skyworth | Skyworth / Coocaa 8R40_K5C (Realtek rtd285x, 1 GB, 32-bit), China domestic firmware | Android 8.0 (not Google TV) | skyworth-8r40-k5c.txt |
+| Skyworth | Skyworth 43E6A (open_fhd, MediaTek MT5886) | Android TV 8.0 | skyworth-43e6a.txt |
+| Skyworth | Skyworth 4K Google TV Stick (HP4609-Skyworth) | Google TV 14 | skyworth-4k-google-tv-stick.txt |
+| Skyworth | Skyworth 65A3F (7T641_A3F, MediaTek MT9633), China | Android 13 (CCOS 10.01.250328) | skyworth-65a3f.txt |
+| Skyworth | Skyworth 7S60_A5 (sky8S34, 1.9 GB), China market | Coocaa OS / Android 8 | skyworth-7s60-a5.txt |
+| Skyworth | Skyworth 7T861_A23 (MediaTek MT9638), China market | Coocaa OS / Android 10 | skyworth-7t861-a23.txt |
+| Skyworth | Skyworth 7T864_H5D (MediaTek MT9638), China market | Coocaa OS / Android 10 | skyworth-7t864-h5d.txt |
+| Skyworth | Skyworth 8N05 Q30 / 65Q30 (nt72671_a32, Novatek NT72671, 2 GB), China market | Coocaa CCOS / Android 8.0 | skyworth-8n05-q30.txt |
+| Skyworth | Skyworth Coocaa K3 Pro 90P3D Max (8R145_P3DM, Realtek RTD2885N), China market | Android 11 (Coocaa OS) | coocaa-k3-pro-90p3d-max.txt |
+| Skyworth | Skyworth SW-22HK NF (SW6H, MediaTek m7332) | Android TV 11 (Google TV home) | skyworth-sw-22hk-nf.txt |
+| Skyworth | Skyworth SW-22SA (SW6H, MediaTek), ~1.9 GB | Android TV 14 (Google TV home) | skyworth-sw-22sa.txt |
+| Skyworth | Skyworth SWTV-20SA-PRO (SW4H_FF, MediaTek m7332) | Android TV 10 | skyworth-swtv-20sa-pro.txt |
+| Skyworth | Skyworth SWTV-21AE (sunnyvale, MediaTek) | Android TV 14 | skyworth-swtv-21ae.txt |
+| Skyworth | Skyworth SWTV-22AE-FHD (umeda, MediaTek), Motorola-branded, Android 11 firmware RTM7.230903.221 | Google TV 11 | skyworth-swtv-22ae-fhd-android11.txt |
+| Skyworth | Skyworth SWTV-22AE-FHD (umeda, MediaTek), Vietnam/Global | Google TV 14 | skyworth-swtv-22ae-fhd.txt |
+| Skyworth | Skyworth SWTV-24AE-4K NF (eleonas, MediaTek mt5896), South Africa/Global | Google TV 14 | skyworth-swtv-24ae-4k-nf.txt |
+| Skyworth | Skyworth SWTV-24NA-4K NF (eleonas, MediaTek mt5896), US | Google TV 14 | skyworth-swtv-24na-4k-nf.txt |
+| Skyworth | Skyworth Xiaopai P3 (Q5001, cupid-p2), streaming box | Android 10 | skyworth-xiaopai-p3.txt |
+| Skyworth | Strong LEAP-S3 box (SkyworthDigital YDA, Amlogic S905Y4), Italy | Google TV 14 | strong-leap-s3.txt |
+| Smarttech | Smarttech Apollo Premium 4K (Expressluck marina, MediaTek m7332, 2 GB) | Google TV 14 | smarttech-apollo-premium-4k.txt |
+| Sony | Sony BRAVIA 4K AE2 (BRAVIA_AE2, MediaTek MT5897), North America and Europe | Google TV 14 | sony-bravia-ae2.txt |
+| Sony | Sony BRAVIA 4K GB (BRAVIA_ATV2_UC, MediaTek mt5891) | Android TV 9 | sony-bravia-4k-gb-us.txt |
+| Sony | Sony BRAVIA 4K GB (KD-75XE8596, KD-55XE9005, KD-75XE9005, KD-65XD7505, XBR-49X705D; BRAVIA_ATV2_EU, BRAVIA_ATV2_BR, BRAVIA_ATV2_SA) | Android TV 9 | sony-bravia-4k-gb.txt |
+| Sony | Sony BRAVIA 4K UR2 (BRAVIA_UR2_4K, MediaTek) | Android TV 10 | sony-bravia-4k-ur2.txt |
+| Sony | Sony BRAVIA 4K UR3 / KD-55X8000H / KD-65A8 / XBR-55A8H / KD-43XH8196 / KD-65XH8096 / KJ-48A9S (BRAVIA_UR3, MediaTek mt5893), EU, TW, US and Japan | Android TV 10 | sony-bravia-4k-ur3.txt |
+| Sony | Sony BRAVIA 4K VH1 (KD-55XH9096 / KD-65XH9296 / XBR-55X900H, BRAVIA_VH1, MediaTek MT5895), EU, UK and US | Google TV 12 | sony-bravia-4k-vh1.txt |
+| Sony | Sony BRAVIA 4K VH2 (KD-55X80J / XR-65A83J / XR-55X90J / XR-55X90JK, BRAVIA_VH2, MediaTek), EU, North America, India and Latin America | Google TV 12 | sony-bravia-4k-vh2.txt |
+| Sony | Sony BRAVIA 4K VH21 (KD-43X80K, 2022, BRAVIA_VH21, MediaTek), Latin America | Google TV 12 | sony-bravia-4k-vh21-sa.txt |
+| Sony | Sony BRAVIA 4K VH21 (KD-65X85K, 2022, BRAVIA_VH21, MediaTek MT5895), Australia & India | Google TV 12 | sony-bravia-4k-vh21.txt |
+| Sony | Sony BRAVIA 4K VH21 (XR-55A80K and XR-77A80K, 2022, BRAVIA_VH21, MediaTek mt5895), EU | Google TV 12 | sony-bravia-4k-vh21-eu.txt |
+| Sony | Sony BRAVIA 4K VH21 (XR-65A95K, XR-55A95K, 2022, BRAVIA_VH21, MediaTek), US | Google TV 12 | sony-bravia-4k-vh21-us.txt |
+| Sony | Sony BRAVIA 4K VH21 (XRM-65X95K, 2022, BRAVIA_VH21, MediaTek MT5895), Taiwan | Google TV 12 | sony-bravia-4k-vh21-tw.txt |
+| Sony | Sony BRAVIA 8 II (K-55XR8M2, BRAVIA_AE2), UK/EU | Google TV 14 | sony-bravia-8-ii.txt |
+| Sony | Sony BRAVIA 9 II (K-65XR90M2, BRAVIA_AE3, MediaTek MT5838) | Google TV 14 | sony-bravia-9-ii.txt |
+| Sony | Sony BRAVIA BF1 (BRAVIA 2 II class, BRAVIA_BF1_4K_A, MediaTek) | Google TV 12 | sony-bravia-bf1.txt |
+| Sony | Sony BRAVIA KD-43X8000G (2019, BRAVIA_ATV3_4K, MediaTek), APAC | Android TV 9 | sony-kd-43x8000g.txt |
+| Sony | Sony BRAVIA KD-43X80L / KD-55X80L (2023, BRAVIA_VH22, MediaTek MT5895), EU | Google TV 12 | sony-kd-43x80l.txt |
+| Sony | Sony BRAVIA KD-43X8200E (2017, BRAVIA_ATV2_PA, MediaTek), APAC | Android TV 9 | sony-kd-43x8200e.txt |
+| Sony | Sony BRAVIA KD-49X8000G (2019, BRAVIA_ATV3_4K, MediaTek), Hong Kong | Android TV 9 | sony-kd-49x8000g-hk.txt |
+| Sony | Sony BRAVIA KD-49X8307C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), EU firmware | Android TV 7.0 | sony-kd-49x8307c.txt |
+| Sony | Sony BRAVIA KD-55X75K (BRAVIA_VU3_4K, Realtek rtd2885m) | Google TV 14 | sony-bravia-vu3.txt |
+| Sony | Sony BRAVIA KD-55X8000C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), China firmware | Android TV 7.0 | sony-kd-55x8000c.txt |
+| Sony | Sony BRAVIA KD-55X80J (2021, BRAVIA_VH2, MediaTek), China | Android 12 (no Play Store) | sony-kd-55x80j.txt |
+| Sony | Sony BRAVIA KD-55X82L / KD-65X82L / KD-75X82L / XR-65X90L / BRAVIA 4K VH22 (2023, BRAVIA_VH22, MediaTek), India, US and Australia | Google TV 12 | sony-kd-65x82l.txt |
+| Sony | Sony BRAVIA KD-55X8509C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), EU firmware | Android TV 7.0 | sony-kd-55x8509c.txt |
+| Sony | Sony BRAVIA KD-55X85J (2021, BRAVIA_VH2, MediaTek MT5895), South America | Google TV 12 | sony-kd-55x85j.txt |
+| Sony | Sony BRAVIA KD-55X9500G (BRAVIA_UR2_4K_CN), China | Android TV 10 | sony-kd-55x9500g-cn.txt |
+| Sony | Sony BRAVIA KD-55XE8596 (2017, "BRAVIA 4K GB", BRAVIA_ATV2_EU, MediaTek MT5891), UK | Android TV 9 | sony-kd-55xe8596.txt |
+| Sony | Sony BRAVIA KD-55XF7596 (2018, "BRAVIA 4K GB ATV3", BRAVIA_ATV3_4K_EU, MediaTek MT5891), EU | Android TV 9 | sony-kd-55xf7596.txt |
+| Sony | Sony BRAVIA KD-55XF8096 (2018, "BRAVIA 4K GB ATV3", BRAVIA_ATV3_4K_EU, MediaTek MT5891), Spain; second unit KD-43XF8096, Ukraine | Android TV 9 | sony-kd-55xf8096.txt |
+| Sony | Sony BRAVIA KD-65X80J (2021, BRAVIA_VH2, MediaTek), India | Google TV 10 | sony-kd-65x80j.txt |
+| Sony | Sony BRAVIA KD-65X9300D (2016, SVP-DTV15, MediaTek), Asia-Pacific | Android TV 8.0 | sony-kd-65x9300d.txt |
+| Sony | Sony BRAVIA KDL-43W800D (2015, "BRAVIA 2015", SVP-DTV15, MediaTek), India/Pan-Asia firmware | Android TV 8.0 | sony-kdl-43w800d.txt |
+| Sony | Sony BRAVIA KDL-43W950D (2015/2016, SVP-DTV15, MediaTek), India ("PA") firmware | Android TV 8.0.0 | sony-kdl-43w950d.txt |
+| Sony | Sony BRAVIA KDL-55W800C (2015, "BRAVIA 2015", SVP-DTV15, MediaTek), Taiwan firmware | Android TV 7.0 | sony-kdl-55w800c.txt |
+| Sony | Sony BRAVIA KDL-55W805C (2015, "BRAVIA 2015", SVP-DTV15, MediaTek), EU firmware | Android TV 7.0 | sony-kdl-55w805c.txt |
+| Sony | Sony BRAVIA KJ-55X9300D (2016, SVP-DTV15, MediaTek mt5890), Japan | Android TV 7.0 | sony-kj-55x9300d.txt |
+| Sony | Sony BRAVIA TL2 (OD0M_EA_T32, TPV-built, MediaTek), Europe | Android TV 11 | sony-bravia-tl2.txt |
+| Sony | Sony BRAVIA VU1 (KD-43X7500H, KD-65X750H, BRAVIA_VU1_UC, Realtek) | Android TV 11 | sony-bravia-vu1.txt |
+| Sony | Sony BRAVIA VU2 (BRAVIA_VU2, Realtek rtd2885m), India | Android TV 11, 14 | sony-bravia-vu2.txt |
+| Sony | Sony BRAVIA VU31 4K (BRAVIA_VU31_4K, Realtek; BRAVIA 2 K-50S20B), India | Google TV 14 | sony-bravia-vu31.txt |
+| Sony | Sony BRAVIA X9000H (2020, BRAVIA_VH1_CN, MediaTek MT5895), China | Android TV 12 | sony-x9000h-cn.txt |
+| Sony | Sony BRAVIA XBR-55X805G (2019, BRAVIA_ATV3_4K_BR, MediaTek MT5891), Brazil | Android TV 9 | sony-xbr-55x805g-br.txt |
+| Sony | Sony BRAVIA XBR-55X850C and XBR-75X850C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), US firmware | Android TV 8.0 | sony-xbr-55x850c.txt |
+| Sony | Sony BRAVIA XBR-55X850D (Android model "BRAVIA 4K 2015"), firmware 6.827 | Android TV 8.0.0 | sony-xbr-55x850d.txt |
+| Sony | Sony BRAVIA XBR-65X900E (2017, BRAVIA_ATV2) | Android TV 9 | sony-xbr-x900e.txt |
+| Sony | Sony BRAVIA XBR-65X900F (2018, BRAVIA_ATV3_4K, MediaTek MT5891), US/Canada | Android TV 9 | sony-xbr-65x900f.txt |
+| Sony | Sony BRAVIA XBR-x805G (BRAVIA_ATV3_4K, MediaTek MT5891), Latin America | Android TV 9 | sony-xbr-x805g-sa.txt |
+| Sony | Sony BRAVIA XR-55A95L (A95L, 2023 QD-OLED; Android reports BRAVIA 4K AE1, BRAVIA_AE_M6L, MediaTek MT5838), EU | Google TV 12 | sony-bravia-ae1.txt |
+| Sony | Sony BRAVIA XR-85X90L (2023, BRAVIA_VH22, MediaTek), China | Google TV 12 | sony-xr-85x90l-cn.txt |
+| Sony | Sony KD-55X7500 (BRAVIA 4K GB ATV3, BRAVIA_ATV3_4K_CN), China | Android TV 9 | sony-kd-55x7500-cn.txt |
+| Sony | Sony XR-65A80J / XR-55A80J (OLED, 2021, BRAVIA_VH2), EU | Google TV 12 | sony-xr-65a80j.txt |
+| Sony | Sony XR-65X90J (2021, BRAVIA_VH2, MediaTek MT5895), China | Android TV 10 | sony-xr-65x90j-cn.txt |
+| Sony | Sony XR-77A80L (77-inch OLED, 2023, BRAVIA_VH22, MediaTek), North America | Google TV 12 | sony-xr-77a80l.txt |
+| Stellamore | Stellamore T950S projector (Droidlogic be30a3, Amlogic txhd2) | Android 13 | stellamore-t950s.txt |
+| SunWind | SunWind SUN-LED32XS305 32" (Yandex TV / YaOS, CVTE TP.MT9256.PB721, MediaTek MT9256), Russia | Android 11 | sunwind-sun-led32xs305.txt |
+| Super General | Super General 55" 4K (CVTE TP.SK708D.PC821, Amlogic T972, x30a4, 1 GB), Saudi Arabia | Android 9 | super-general-cvte-t972.txt |
+| Supersonic | Supersonic SC-4350GTV | Android TV 14 | supersonic-sc-4350gtv.txt |
+| Síragon | Síragon 4K Smart TV (KTC, MediaTek MT9676, elliniko, KTC_SIRAGON_4K_24GV1), Venezuela | Google TV 14 | siragon-4k-smart-tv-elliniko.txt |
+| Síragon | Síragon 58DA7000 (KTC, MediaTek MT7632, zhongshan, KTC_SIRAGON_4K_SA_21V2), Venezuela | Android TV 11 | siragon-58da7000.txt |
+| TCL | SEMP TCL 50P8M (Chassis R851T02, Realtek RTD2851) | Android TV 11 | semp-tcl-50p8m.txt |
+| TCL | TCL / FFalcon China (tcl9655_cn, MediaTek MT9655 "merak", UTT2.250416.001 AU01) | Android 14 | tcl-mt9655-cn-android14.txt |
+| TCL | TCL 32ES570F (C06, C06_2K_GB, MStar mt5867, 939 MB), Italy | Android TV 11 | tcl-32es570f.txt |
+| TCL | TCL 32L5A (C06, model "Smart TV", 1 GB) | Android TV 11 | tcl-32l5a.txt |
+| TCL | TCL 32S334 (BeyondTV5, North America, Realtek RTD2851) | Android TV 9 | tcl-32s334.txt |
+| TCL | TCL 32S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB), 2023 | Android TV 11 | tcl-32s5400a.txt |
+| TCL | TCL 32S5K (C06, C06_2K_GB, MediaTek MT9221, 918 MB), EU | Android TV 11 | tcl-32s5k.txt |
+| TCL | TCL 32S6200 (S65A, C06, C06_2K_GB, MediaTek MT9221), France | Android TV 11 | tcl-32s6200.txt |
+| TCL | TCL 32SF560 (TCL Fire TV, AFTSHN02, shine) | Fire OS 7.7.1.7 / Android 9 | tcl-32sf560-fire-tv.txt |
+| TCL | TCL 40" Smart TV (G06, MediaTek MT9221 / T221, AR2101, V8-T221T02-LF1V058), Indonesia | Google TV 11 | tcl-g06-google-tv-indonesia.txt |
+| TCL | TCL 40S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB) | Android TV 11 | tcl-40s5400a.txt |
+| TCL | TCL 43C645 / 55C645 (Smart TV Pro, Realtek RTD2851 / R51MT05, V8-R51MT05-LF1V652); also TCL 50C635 / 60C635 (G03_4K_GB, Realtek rtd288o), Spain | Google TV launcher on Android TV 11 | tcl-43c645.txt |
+| TCL | TCL 43EP660 (Europe, BeyondTV, Realtek rtd285o, V8-R851T02-LF1V378) | Android TV 9 | tcl-43ep660.txt |
+| TCL | TCL 43P615 (Europe, BeyondTV, Realtek RTD2851, AR06) | Android TV 11 | tcl-43p615.txt |
+| TCL | TCL 43P725 (Smart TV Pro, BeyondTV4, Realtek rtd288o), Italy | Android TV 11 | tcl-43p725.txt |
+| TCL | TCL 43P7L, Slovakia (G10, G10_4K_GB_32BIT, Realtek RTD2875P) | Google TV 12 | tcl-43p7l.txt |
+| TCL | TCL 43S434 (4-Series, C02_4K_US, BeyondTV, Realtek), US AP12 build | Android TV 9 | tcl-43s434.txt |
+| TCL | TCL 43S450F-CA (S4 Fire TV Edition, AFTDEC012E, ginza, MediaTek), Canada | Fire OS 8.1.8.5 / Android 11 | tcl-43s450f-ca.txt |
+| TCL | TCL 43S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB) | Android TV 11 | tcl-43s5400a.txt |
+| TCL | TCL 43S5K / 32V5C (G13, G13_2K_GB, MediaTek MT9221/MT5867, 1 GB), India; also a G13 unit from Brazil, a 40" V5C on AU13, a 32V51C from Indonesia (AU13), a second AU10 unit and a 50S5K from Colombia (AU11) | Google TV 14 | tcl-43s5k.txt |
+| TCL | TCL 50C725K (Smart TV Pro, BeyondTV4/BeyondTV6, RTD2851M, Realtek rtd288o, 2 GB), AR10 build | Android TV 11 | tcl-50c725k.txt |
+| TCL | TCL 50DP660 / L49C2US ("Percee TV", tcl_eu, MediaTek MT5658 / board mt5891, V8-T658T01-LF1V602 / V570) | Android TV 8.0 | tcl-50dp660.txt |
+| TCL | TCL 50EP660 (France, BeyondTV, Realtek RTD2851, AP06) | Android TV 9 | tcl-50ep660.txt |
+| TCL | TCL 50EP680 (Europe, BeyondTV, Realtek rtd285o) | Android TV 11 | tcl-50ep680.txt |
+| TCL | TCL 50J7000A (Thailand, BeyondTV, Realtek RT2851 / rtd285o, AR04, V8-R851T02-LF1V674) | Android TV 11 | tcl-50j7000a.txt |
+| TCL | TCL 50P615 (Greece and Türkiye, BeyondTV, Realtek RTD2851 / rtd285o, AR05) | Android TV 11 | tcl-50p615.txt |
+| TCL | TCL 50P735 (BeyondTV4, Smart TV Pro) | Google TV 11 | tcl-50p735.txt |
+| TCL | TCL 50P8S (BeyondTV), Japan (Realtek RTD2851, V8-R851T03-LF1V153) | Android TV 9 | tcl-beyondtv-jp.txt |
+| TCL | TCL 50S434 (4-Series, C03_4K_NA, BeyondTV4, Realtek rtd288o, 2 GB), US AR02 build | Android TV 11 | tcl-50s434.txt |
+| TCL | TCL 55" 4K Google TV, 2023 (G10, G10_4K_US_NF); also TCL 55P6K, Spain and TCL 43P69K, Netherlands (G10_4K_GB_NF_32BIT); and TCL 55Q651G, US (G10_4K_US_NF); and TCL 55Q6CS, India (G10_4K_GB); and TCL 55C6KS and 55C61KS, Italy (G10_4K_GB); and TCL 55C69B, France (G10_4K_GB); and TCL 55QM5K, US (G10_4K_US_NF); and TCL S551G, US (G10_4K_US_NF); and TCL Smart TV (G10_4K_GB_NF_32BIT, Android 14 AU02) | Google TV 12 and 14 | tcl-g10-google-tv.txt |
+| TCL | TCL 55A300W and 65A300W picture-frame TVs (2023-2024, G08, G08_4K_US_NF, MediaTek MT9653), US | Google TV 12 | tcl-55a300w.txt |
+| TCL | TCL 55C715 QLED (Europe, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V606); also TCL 55C718 (Finland, same build) | Android TV 9 | tcl-55c715.txt |
+| TCL | TCL 55C725 (Smart TV Pro, BeyondTV4, G03_4K_GB, Realtek R51MT05, V8-R51MT05-LF1V620), Italy; also TCL 65C655 Pro (same build) | Google TV launcher on Android TV 11 | tcl-55c725.txt |
+| TCL | TCL 55C745, 2023 (G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 | tcl-55c745.txt |
+| TCL | TCL 55C765X1 (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 | tcl-55c765.txt |
+| TCL | TCL 55C7K QD-Mini LED, 2025, UK (G08, MediaTek tcl9618) | Google TV 14 | tcl-55c7k-uk.txt |
+| TCL | TCL 55C815 (2020, Europe/Denmark, BeyondTV2, Realtek rtd285o) | Android TV 11 | tcl-55c815.txt |
+| TCL | TCL 55C845X2 / 75C845X2, UK/Europe (G08_4K_GB, MediaTek tcl9618) | Google TV 14 | tcl-c845x2-google-tv.txt |
+| TCL | TCL 55EP640 (Greece, BeyondTV, Realtek RTD2851 / rtd285o, AR04) | Android TV 11 | tcl-55ep640.txt |
+| TCL | TCL 55P638 (Smart TV, BeyondTV4) | Android TV 11 | tcl-55p638.txt |
+| TCL | TCL 55P7K, Middle East (G10, G10_4K_GB, Realtek RTD2875P); also TCL 55C655, Italy, TCL 55T7B, Turkey, and TCL 43T69C, Italy (G10_4K_GB_NF_32BIT, AS50) | Google TV 12 | tcl-55p7k.txt |
+| TCL | TCL 55P8LS QD-Mini LED, Vietnam (G10, G10_4K_GB_32BIT, Realtek rtd6748) | Google TV 12 | tcl-55p8ls.txt |
+| TCL | TCL 55Q10G Pro (China, tcl_mt5879_cn, MediaTek MT9952) | Android TV 11 | tcl-q10g-pro.txt |
+| TCL | TCL 55Q6CX1 (Smart TV Pro, G08, G08_4K_GB, MediaTek) | Google TV 12 | tcl-55q6cx1.txt |
+| TCL | TCL 55Q7D Pro, 65Q7D Pro and 50QM8B (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), EU Google TV build | Google TV 14 | tcl-55q7d-pro-google-tv.txt |
+| TCL | TCL 55Q9K (China, tcl_mt5879_cn) | Android TV 11 | tcl-55q9k.txt |
+| TCL | TCL 55S450G / 55S450G-CA / 43S450G (G03_4K_US_NF_DB, BeyondTV4, AR24), US / CA | Google TV 11 | tcl-55s450g.txt |
+| TCL | TCL 55S470G (G10, G10_4K_US_NF, Realtek), US; also TCL 65S450G-CA, Canada (same build) | Google TV 12 | tcl-55s470g.txt |
+| TCL | TCL 55S546 (5-Series, G03_4K_US, BeyondTV4, GTV93), US | Google TV 11 | tcl-55s546-us.txt |
+| TCL | TCL 58S571F (TCL Fire TV, AFTDEC012E, ginza, MediaTek mt5896), US | Fire OS 8 / Android 11 | tcl-58s571f-fire-tv.txt |
+| TCL | TCL 65C6K (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618 / mt5896, SoC MT9689), Latin America; also TCL 55C6K, Vietnam & India; also TCL 85C6K, Czechia (EU) | Google TV 14 | tcl-65c6k-google-tv.txt |
+| TCL | TCL 65C725 (Smart TV Pro, BeyondTV4) | Android TV 11 | tcl-65c725.txt |
+| TCL | TCL 65C735 (Smart TV Pro, G05, MediaTek), France; also TCL 55C728, Turkey, TCL 65C935, France, TCL 65C745, France, and TCL 55C735, France | Google TV 11 | tcl-65c735.txt |
+| TCL | TCL 65C7K (Smart TV Pro, G08, G08_4K_GB, MediaTek mt5896), Brazil and Australia | Google TV 14 | tcl-65c7k-google-tv.txt |
+| TCL | TCL 65C7L (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), 2025, Australia; also TCL 55C7L, Italy (MT9653, EU firmware) | Google TV 14 | tcl-65c7l-google-tv.txt |
+| TCL | TCL 65C8L (Smart TV Pro, G17, G17_4K_GB, MediaTek tcl9655), 2025, Australia | Google TV 14 | tcl-65c8l-google-tv.txt |
+| TCL | TCL 65EP640 (Finland, BeyondTV, Realtek RTD2851 / rtd285o, AP06) | Android TV 9 | tcl-65ep640.txt |
+| TCL | TCL 65EP68 (Europe, BeyondTV, Realtek RTD2851 / rtd285o, V8-R851T02-LF1V722) | Android TV 11 | tcl-65ep68.txt |
+| TCL | TCL 65MQLED80 (Smart TV Pro, G08, MediaTek tcl9618), Norway | Google TV 14 | tcl-65mqled80-google-tv.txt |
+| TCL | TCL 65P615 (Europe, BeyondTV, Realtek RTD2851, AP06, V8-R851T02-LF1V637) | Android TV 9 | tcl-65p615.txt |
+| TCL | TCL 65Q550G (TCL Smart TV, Google TV 11, V8-R51MT08-LF1V095.021344) | Google TV | tcl-65q550g.txt |
+| TCL | TCL 65Q6 (China, 2019, sugarcane, MStar MS848) | Android TV 8.0 | tcl-65q6-cn.txt |
+| TCL | TCL 65Q650G (US Q6 2023, BeyondTV4, Realtek RTD2851 / R51MT08, V8-R51MT08-LF1V095, 2 GB) | Google TV launcher on Android TV 11 | tcl-65q650g.txt |
+| TCL | TCL 65QM8L and 75QM8L (Smart TV Pro, G17, G17_4K_US, MediaTek tcl9655), 2025, US | Google TV 14 | tcl-65qm8l-google-tv.txt |
+| TCL | TCL 65X10 QLED (France, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V363) | Android TV 9 | tcl-65x10.txt |
+| TCL | TCL 75A300 Pro (G08, G08_4K_GB_NF, MediaTek) | Google TV 12 | tcl-75a300-pro.txt |
+| TCL | TCL 75P635 (Smart TV, BeyondTV4, G07), AR07 build | Android TV 11 | tcl-75p635.txt |
+| TCL | TCL 75P8K, Europe / Nordics (G10, G10_4K_GB / C6KS, Realtek RTD2875P / rtd6748) | Google TV 12 | tcl-75p8k.txt |
+| TCL | TCL 75T7 / 55Q77K / 55A400U (Smart TV Pro, G08, G08_4K_US, MediaTek tcl9618), US firmware | Google TV 14 | tcl-g08-us-google-tv.txt |
+| TCL | TCL 85QM7K (Smart TV Pro, G08, G08_4K_US), US firmware | Google TV 12 | tcl-85qm7k-google-tv.txt |
+| TCL | TCL 85RM7L (G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 | tcl-85rm7l-google-tv.txt |
+| TCL | TCL BeyondTV (India) | Android TV 9 | tcl-beyondtv.txt |
+| TCL | TCL BeyondTV, EU/Nordic (Realtek RTD2851, V8-R851T02-LF1V606) | Android TV 9 | tcl-beyondtv-rt2851.txt |
+| TCL | TCL BeyondTV, Poland (Realtek RTD2851, AP03, 2 GB) | Android TV 9 | tcl-beyondtv-pl.txt |
+| TCL | TCL BeyondTV2 (Latin America / Brazil, Realtek RTD2851); also confirmed on a 55" unit | Android TV 9 | tcl-beyondtv2-latin-america.txt |
+| TCL | TCL BeyondTV2, Android 11 build (AR05, Realtek rtd285o); also sold as the Hitachi CDH-LE554KSMART22 (Argentina); also the TCL 65P615 (product BeyondTV, ME firmware) and the TCL 43A8 (product BeyondTV, AR04) | Android TV 11 | tcl-beyondtv2-android-11.txt |
+| TCL | TCL C635 (Smart TV Pro, BeyondTV4, Realtek rtd288o, Android 11/SDK 30), Brazil | Android TV 11 | tcl-c635.txt |
+| TCL | TCL C755 QD-Mini LED, 2024, Australia and UAE; C805 in Europe (G08, MediaTek tcl9618) | Google TV 14 | tcl-c755-google-tv.txt |
+| TCL | TCL C89B 85", 2024, a local variant of the C855; also TCL 65C89K, France, TCL 55QM8B, Germany, and the TCL C855 itself (G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 | tcl-c89b-google-tv.txt |
+| TCL | TCL ES560, likely 32ES560 (TCL-built UnionTV, Realtek RT2841, TCL-EU-RT2841-S1) | Android TV 9 | tcl-es560.txt |
+| TCL | TCL L40S66E (C06, C06_2K_GB, MediaTek MT9221, 1 GB), Argentina | Android TV 11 | tcl-l40s66e.txt |
+| TCL | TCL Q7C (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), European firmware | Google TV 14 | tcl-q7c-google-tv.txt |
+| TCL | TCL QM6K Pro, 2025 (G08, MediaTek tcl9618) | Google TV 14 | tcl-qm6k-google-tv.txt |
+| TCL | TCL Smart TV (G06, G06_2K_US, MediaTek MT9221 / T221, AR2101, V8-T221T04-LF1V122), US firmware | Google TV 11 | tcl-g06-us-google-tv.txt |
+| TCL | TCL Smart TV (G07, G07_4K_GB_NF, Realtek RTD2851A, 2 GB; also sold as the TCL 55P61B) | Google TV 11 | tcl-g07-google-tv.txt |
+| TCL | TCL Smart TV Pro (G03, G03_4K_GB / G03_4K_US, BeyondTV4, Realtek R51MT05 / R51MT08, V8-R51MT05-LF1V620 / LF1V652 / LF1V813, V8-R51MT08-LF1V053), Middle East, EU (TCL 50C641), US (TCL 65S45G), Latin America, Asia-Pacific (Indonesia) and Australian firmware, TCL 50S546, TCL 43P739, TCL 43P735, TCL 43P755 | Google TV 11 | tcl-g03-google-tv.txt |
+| TCL | TCL Smart TV Pro (G05, G05_4K_US, MediaTek MT5889); also TCL 55Q750G | Google TV 11 | tcl-g05-google-tv.txt |
+| TCL | TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Australian firmware | Google TV 12 | tcl-g08-au-android12.txt |
+| TCL | TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Australian firmware | Google TV 14 | tcl-g08-au-android14.txt |
+| TCL | TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Europe/UK firmware | Android TV 12 | tcl-g08-eu-android12.txt |
+| TCL | TCL Smart TV Pro (G09, G09_4K_GB, Amlogic T5M, 2 GB), UK firmware, Brazil; also TCL 50P7K, Brazil (AS23) | Google TV 12 | tcl-g09-google-tv.txt |
+| TCL | TCL Smart TV Pro, UK Freeview Play (BeyondTV4 / BeyondTV6, Realtek rtd288o, 2 GB, AR05) | Android TV 11 | tcl-beyondtv4-uk.txt |
+| TCL | TCL UnionTV, Latin America (TCL-built like Thomson 32HE5800, Realtek RT2841); also confirmed on a TCL 32S6500S and L40S6500 (persist.tcl.client_type TCL-LA-RT41KB-S1), a TCL-CA-RT41KA-S1 unit and the EU TCL 32S5209K and 32S615 (TCL-EU-RT2841-S1) | Android TV 9 | tcl-uniontv-latin-america.txt |
+| TCL | TCL ak30a5 (China, Amlogic) | Android TV 9 | tcl-ak30a5.txt |
+| TCL | TCL tc8000_ay30a2 (China, Amlogic ohm, TC8000, 3.8 GB) | Android 11 | tcl-tc8000-ay30a2.txt |
+| TD Systems | TD Systems (Changhong, redwood, DVB92TD, CH17F40S) | Android 14 | tdsystems-ch17f40s-redwood.txt |
+| TIM | TIM TIMVISION Box (Technicolor DWT765TI, Marvell Berlin), Italy | Android TV 8.0 | tim-timvision-box-dwt765ti.txt |
+| TIM | TIM TIMVISION Box (Vantiva/Technicolor UZW4010TIM, Marvell BG4CT), Italy | Android TV 8.0 | tim-timvision-box-uzw4010tim.txt |
+| Tanix | Tanix TX6S (Allwinner H616, Alice UI), streaming box | Android 10 | tanix-tx6s.txt |
+| Tele System | Tele System TS ON T2/HD (ONT2HD, SDMC, Amlogic), Italy | Android TV 11 | telesystem-ont2hd.txt |
+| Tesla | Tesla Smart TV Q55E655GUS (Expressluck, sepolia, mt5896) | Google TV 14 | tesla-q55e655gus.txt |
+| Thomson | Thomson 32HE5800 (TCL-built UnionTV, Realtek RT2841), Spain | Android TV 9 | thomson-32he5800.txt |
+| Thomson | Thomson 43RT1055 FA Series (SPPL-built, sauve, Realtek RTD2841A), India | Android TV 14 | thomson-43rt1055.txt |
+| Thomson | Thomson 65QG7C14 and 65MG7C15 (Expressluck-built, cottongreen, Thomson_4K_RATV3, Realtek rtd6748) | Google TV 14 | thomson-65qg7c14.txt |
+| Thomson | Thomson ATV R1 (SCBC, R1, Realtek), Russia | Android TV 9 | thomson-atv-r1.txt |
+| Thomson | Thomson SPPL 4K Google TV (Skyworth SW6H, MediaTek, same board as `skyworth-sw-22sa/`), India, ~1.9 GB | Android TV 14 (Google TV home) | thomson-sppl-4k-sw6h.txt |
+| Thomson | Thomson T32RTL6000 (SCBC, Realtek; Android reports model `ATV R1`) | Android TV 9 | thomson-t32rtl6000.txt |
+| TiVo | TiVo Stream 4K (SEI Robotics IPA1104HDW, SEI400TV, Amlogic S905Y2, NES) | Android TV 12 | tivo-stream-4k.txt |
+| Tornado | Tornado 65UA1400E (El Araby, Skyworth-built SW4H, MediaTek m7332), Egypt | Android TV 11 | tornado-65ua1400e.txt |
+| Toshiba | Toshiba (Vestel Cosmos170, yeoksam, MediaTek), Spain | Android TV 11 | toshiba-cosmos-android-tv.txt |
+| Toshiba | Toshiba 43V35KP (hayward, huashan_emT; Hisense/CVTE board, MediaTek mt5867), EU | Android TV 11 | toshiba-43v35kp.txt |
+| Toshiba | Toshiba 55M550LP (Hisense-built, songshan, MediaTek m7632), Malaysia | Android 11 (SDK 30) | toshiba-55m550lp.txt |
+| Toshiba | Toshiba 65UA2363DG (Vestel-built, BODRUM_Toshiba, finch, MediaTek m7332), France | Android TV 14 | toshiba-65ua2363dg.txt |
+| Toshiba | Toshiba Android TV (Vestel shandao, MediaTek), UK, build RTM6.230109.207 | Android TV 11 | toshiba-shandao-atv11.txt |
+| Toshiba | Toshiba Fire TV (AFTHA004, hazel) | Fire OS 7 / Android 9 | toshiba-fire-tv-aftha004.txt |
+| Turbo-X | Turbo-X 40AS60T (Vestel-built, BARTU_TurboX, menlo, MediaTek mt5867), Greece | Android TV 14 | turbo-x-40as60t.txt |
+| Turkcell | Turkcell TV+ 4K Box (SDMC DV6069Y, Amlogic), Turkey, operator streaming box | Android TV 10 | turkcell-tv-plus-4k-box-dv6069y.txt |
+| Tuvio | Tuvio TD43UFBCV5 / TD50UFBCV5 (Changhong AI PONT, DVB96, MediaTek m7632), Russia | Google TV 14 | tuvio-td43ufbcv5.txt |
+| VISIO | VISIO 32" (VISIO TV / Iris 2K TV, shinagawa, MediaTek m5621) | Android TV 11 | visio-32.txt |
+| VSTV | VSTV MT9255T (MediaTek mt5862) | Android 9 | vstv-mt9255t.txt |
+| Verizon | Verizon Stream TV, 1st gen (WNC JS8V, Amlogic), US | Android 12 | verizon-stream-tv.txt |
+| Verizon | Verizon Stream TV, 2nd gen (ARRIS VIP7802W, Broadcom f354), US | Android TV 14 | verizon-stream-tv-gen2.txt |
+| Vidda | Vidda C1S and C1 4K laser projectors (VIDAA_TV, device MT9669, board m7642), China JuUI | Android 9 | vidda-c1s-mt9669.txt |
+| Vidda | Vidda VIDAA_TV (Hisense sub-brand; device MT9653, board mt5879), China JuUI | Android TV 11 | vidda-mt9653.txt |
+| Vidda | Vidda VL7R-PRO 4K Laser Projector (MediaTek MT9655, board mt5877), China JuUI | Android 14 (VIDAA) | vidda-vl7r-pro.txt |
+| Vision | Vision 2024VISION43STV (CVTE TP.T950D4T.PB751, Amlogic T950D4, 1 GB), Europe | Android 13 | vision-2024vision43stv.txt |
+| Vityas | Vityas Hi TV 50 (KTC/KGZN build, board m7332) | Android TV 11 | vityas-hitv-50-m7332.txt |
+| Vivensis | Vivensis VX Smart (`HYR2B-Vivensis`, SkyworthDigital, Realtek) | Android TV 12 | vivensis-vx-smart.txt |
+| Vu | Vu 4K (HVCL, lushan, MediaTek), India | Google TV 12 | vu-4k-lushan.txt |
+| Vu | Vu Premium FHD 43-inch (Smart 2K ATV4, hamamatsucho), India | Android TV 9 | vu-premium-fhd-43-hamamatsucho.txt |
+| Vu | Vu VIBE TV (KONKA, bandra, Realtek), India | Google TV 14 | vu-vibe-tv.txt |
+| Walton | WALTON GSMART 2KTV | Android TV 14 | walton-gsmart-2ktv.txt |
+| Wanbo | Wanbo Vali 1 Pro projector (SDMC, Vali1_Pro, coorg, MediaTek mt5896), Switzerland | Google TV 14 | wanbo-vali-1-pro.txt |
+| Wanbo | Wanbo X5 Pro projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Australia | Google TV 14 | wanbo-x5-pro.txt |
+| WiMiUS | WiMiUS G2 projector (SDMC, coorg, MediaTek), build UKN7.260716.024 | Google TV 14 | wimius-g2.txt |
+| X.Vision | X.Vision 50XYU765 (XYU Series, MAADIRAN; CVTE TP.MT9632.PC752, MediaTek m7332, 1.5 GB), Iran | Android 11 | xvision-50xyu765.txt |
+| XGIMI | XGIMI Horizon 20 projector (XR13A, kasol) | Google TV 14 | xgimi-horizon-20.txt |
+| XGIMI | XGIMI Horizon S Pro / Halo+ / Horizon Pro projector (XK03H, xgimigalileo, MediaTek) | Android TV 11 | xgimi-horizon-s-pro.txt |
+| XGIMI | XGIMI MoGo 2 / MoGo 2 Pro projector (MoGo, xgimiapollo, pokemon) | Android TV 11 | xgimi-mogo-2.txt |
+| XGIMI | XGIMI MoGo 3 Pro projector (G0035, altai, MediaTek) | Google TV 14 | xgimi-mogo-3-pro.txt |
+| XGIMI | XGIMI MoGo 4 Laser projector (WK03K, altai, MediaTek) | Google TV 14 | xgimi-mogo-4-laser.txt |
+| XGIMI | XGIMI MoGo 4 projector (WK08K, altai, MediaTek) | Google TV 14 | xgimi-mogo-4.txt |
+| XGIMI | XGIMI RS10 Ultra projector (device pig_chivalrous, MediaTek m7642), China | Android 9 | xgimi-rs10-ultra.txt |
+| XGIMI | XGIMI Vibe One projector (WM03H, altai, MediaTek m7332) | Google TV 11 | xgimi-vibe-one.txt |
+| XGIMI | XGIMI Z9X projector (Product_raptor, snake_deep, G0074), China | Android 12 | xgimi-z9x-china.txt |
+| Xiaomi | Xiaomi F2 Fire TV / Xiaomi TV F Pro 32 2026 (AFTMA2857F, L32MB-FPEU, shine) | Fire OS 7.7.1.7 / Android 9 | xiaomi-f2-fire-tv-aftma2857f.txt |
+| Xiaomi | Xiaomi Fire TV (AFTNE4E43F, ginzaeu) | Fire OS 8.1.8.5 / Android 11 | xiaomi-fire-tv-aftne4e43f.txt |
+| Xiaomi | Xiaomi Mi 4K Laser Projector 150" (MiProjL1, angleeUHD) | Android TV 9 | xiaomi-mi-4k-laser-projector-150.txt |
+| Xiaomi | Xiaomi Mi Box 3 (MIBOX3, once), streaming box | Android TV 9 | xiaomi-mi-box-3.txt |
+| Xiaomi | Xiaomi Mi Box 4S Pro (MiTV-AZFP0, frozen), China | Android 9 | xiaomi-mi-box-4s-pro-frozen.txt |
+| Xiaomi | Xiaomi Mi Box S (MIBOX4, oneday), streaming box | Android TV 9 | xiaomi-mi-box-s.txt |
+| Xiaomi | Xiaomi Mi Box S (MIBOX4, oneday), streaming box, Android 12 update | Android TV 12 | xiaomi-mi-box-s-android12.txt |
+| Xiaomi | Xiaomi Mi Box S 2nd gen (MiTV-AFKR0, jaws), streaming box | Google TV 11 | xiaomi-mi-box-s-2nd-gen.txt |
+| Xiaomi | Xiaomi Mi TV (MiTV-MOOQ0, croods; includes P1 43" EU variant) | Android TV 10 and 11 | xiaomi-mitv-mooq0.txt |
+| Xiaomi | Xiaomi Mi TV 4A (MiTV-MOOQ1) | Android TV 10 and 11 | xiaomi-mi-tv-4a.txt |
+| Xiaomi | Xiaomi Mi TV P1 43" (MiTV-MOOQ2, croods) | Android TV 11 | xiaomi-mitv-mooq2.txt |
+| Xiaomi | Xiaomi Mi TV Stick, first generation 1080p (MDZ-24-AA, reports as MiTV-AESP0, aquaman, 1 GB) | Android TV 9 | xiaomi-mitv-aesp0.txt |
+| Xiaomi | Xiaomi MiTV-ANSP0 (小米电视5 Pro 65", jobs, Amlogic), China firmware 23.6.5.3226, 4 GB RAM | Android TV 9 (CN build) | xiaomi-mitv-ansp0.txt |
+| Xiaomi | Xiaomi MiTV-ASTP0 (mulan, sold as L55M7-EA), China firmware 22.12.2.1630, 1.5 GB RAM | Android TV 9 (CN build) | xiaomi-mitv-astp0.txt |
+| Xiaomi | Xiaomi MiTV-ASTP1 (maverick), China firmware 2.40.641.0514.cn, 1 GB RAM, 720p | Android TV 9 (CN build) | xiaomi-mitv-astp1.txt |
+| Xiaomi | Xiaomi MiTV-AXFR0 (rango, Amlogic, 1 GB), India | Android TV 11 | xiaomi-mitv-axfr0.txt |
+| Xiaomi | Xiaomi MiTV-AXFR1 (rango, Amlogic, 1 GB), India | Android TV 11 | xiaomi-mitv-axfr1.txt |
+| Xiaomi | Xiaomi MiTV-AXFR2 (watchmen, MediaTek, 1 GB), India | Google TV 14 | xiaomi-mitv-axfr2.txt |
+| Xiaomi | Xiaomi MiTV-AXSO0 (dangal; Mi TV 4C Pro 2019 / 4A Pro) | Android TV 9 | xiaomi-mitv-axso0.txt |
+| Xiaomi | Xiaomi MiTV-AXSO1 (dangalFHD, India) | Android TV 9 | xiaomi-mitv-axso1.txt |
+| Xiaomi | Xiaomi MiTV-AXSO2 (dangalUHD, Amlogic, India), Android 11 firmware RTT0.211201.001.1150 | Android TV 11 | xiaomi-mitv-axso2-android11.txt |
+| Xiaomi | Xiaomi MiTV-AXSO2 (dangalUHD, India, 2 GB) | Android TV 9 / 11 | xiaomi-mitv-axso2.txt |
+| Xiaomi | Xiaomi MiTV-MFTR0 (freeguy, MediaTek mt9653), China firmware OS2.0.23.0.RFTMATV (HyperOS TV 2) | Android 11 (HyperOS TV 2, CN build) | xiaomi-mitv-mftr0.txt |
+| Xiaomi | Xiaomi MiTV-MFTR0 (freeguy, MediaTek mt9653), China firmware OS3.0.101.0.UFTMATV (HyperOS TV 3) | Android 14 (HyperOS TV 3, CN build) | xiaomi-mitv-mftr0-android14.txt |
+| Xiaomi | Xiaomi MiTV-MOOR0 (venom, MediaTek) | Google TV 11 | xiaomi-mitv-moor0.txt |
+| Xiaomi | Xiaomi MiTV-MOOR2 / MOOR4 / MOOR6 (venom, MediaTek) | Google TV 11 | xiaomi-mitv-moor2.txt |
+| Xiaomi | Xiaomi MiTV-MOSR1 (hermano) | Android TV 11 | xiaomi-mitv-mosr1.txt |
+| Xiaomi | Xiaomi MiTV-MOSR4 (irobot, MediaTek) | Google TV 11 | xiaomi-mitv-mosr4.txt |
+| Xiaomi | Xiaomi MiTV-MSSP0 / Xiaomi Mi TV 4A 32 (amelie), firmware PI.5926 | Android TV 9 | xiaomi-mitv-mssp0.txt |
+| Xiaomi | Xiaomi MiTV-MSSP1 (nino), firmware PI.5925; also sold as Mi TV 4S | Android TV 9 | xiaomi-mitv-mssp1.txt |
+| Xiaomi | Xiaomi MiTV-MSSP2 (volver, MediaTek), Android 11 firmware RTT2.211214.001.933, low-RAM | Android TV 11 | xiaomi-mitv-mssp2-android11.txt |
+| Xiaomi | Xiaomi MiTV-MSSP2 (volver, MediaTek), firmware PI.4621, low-RAM | Android TV 9 | xiaomi-mitv-mssp2.txt |
+| Xiaomi | Xiaomi MiTV-MSSP3 (machuca, MediaTek) | Android TV 11 | xiaomi-mitv-mssp3.txt |
+| Xiaomi | Xiaomi MiTV-MSSP3 (machuca, MediaTek), Android 9 firmware PI.7524 | Android TV 9 | xiaomi-mitv-mssp3-android9.txt |
+| Xiaomi | Xiaomi MiTV4I (magnolia, Amlogic) | Android TV 9 | xiaomi-mitv4i-magnolia.txt |
+| Xiaomi | Xiaomi Redmi Smart TV A Pro 55"/50" 2025 Energy-saving (MiTV-ASTR0, blueplanet, Amlogic), China firmware OS3.0.106.0 / OS3.0.119.0.USTAATV, 3 GB RAM | Android 14 (HyperOS 3, CN build) | xiaomi-mitv-astr0.txt |
+| Xiaomi | Xiaomi Smart Projector (C025RGN, tianshan, FORMOVIE ODM, MediaTek T32) | Google TV (Android 14) | xiaomi-smart-projector-c025rgn.txt |
+| Xiaomi | Xiaomi Smart Projector L1 Pro (C045RGN, tianshan, FORMOVIE ODM, MediaTek T32) | Google TV (Android 14) | xiaomi-smart-projector-l1-pro-tianshan.txt |
+| Xiaomi | Xiaomi TV A Pro 32" (MiTV-AXFU0, arctictale, Amlogic) | Google TV 14 | xiaomi-mitv-axfu0.txt |
+| Xiaomi | Xiaomi TV A Pro 55"/75" 2026 (MiTV-MZTU0, river, MediaTek) | Google TV 14 | xiaomi-tv-a-pro-2026.txt |
+| Xiaomi | Xiaomi TV A43 2025 (MiTV-MOOQ1) | Google TV 11 | xiaomi-tv-a43-2025.txt |
+| Xiaomi | Xiaomi TV Box S 3rd gen (MiTV-AFMU0, twilight, Amlogic), streaming box | Google TV 14 | xiaomi-mitv-afmu0.txt |
+| Xiaomi | Xiaomi TV EA Pro 55" (MiTV-MTEQ0, baymax, MediaTek), China firmware 23.6.26.4028 | Android TV 10 (CN build) | xiaomi-mitv-mteq0.txt |
+| Xiaomi | Xiaomi TV S Mini LED 75 2025 (MiTV-MOEU0, ladybird, MediaTek) | Google TV 14 | xiaomi-mitv-moeu0.txt |
+| Xiaomi | Xiaomi TV S Pro 100 Mini LED 2025 (小米电视 S Pro 100, L100MB-SP, MiTV-MFFU0, finch, MediaTek), China firmware OS3.0.115.0.UFFMATV, 4 GB RAM | Android 14 (HyperOS 3, CN build) | xiaomi-mitv-mffu0.txt |
+| Xiaomi | Xiaomi TV Stick 4K (MiTV-AYFR0, soul, Amlogic), streaming stick | Android TV 11 / 14 | xiaomi-mitv-ayfr0.txt |
+| Xiaomi | Xiaomi TV Stick 4K 2nd gen (MiTV-AFMU1, twilight, adastra, Amlogic), streaming stick | Google TV 14 | xiaomi-mitv-afmu1.txt |
+| onn | onn 4K Pro Streaming Device (Gen 2, Walmart; jarvis2, Amlogic S905X5M), US | Google TV 14 | onn-4k-pro-gen2.txt |
+| onn | onn 4K Streaming Box (2023, Walmart; YOC, Amlogic), US | Google TV 14 | onn-4k-streaming-box-2023.txt |
+| onn | onn. 4K Plus Streaming (2025, Walmart; coffey, Amlogic S905X5M), US | Google TV 14 | onn-4k-plus-2025.txt |
+| realme | realme Smart TV (SW4H_FF, Skyworth board, MediaTek m7332) | Android TV 11 | realme-smart-tv.txt |

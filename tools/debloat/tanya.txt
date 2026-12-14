@@ -1,0 +1,16 @@
+# Hanya dimatikan bila pemilik TV menyebut namanya sendiri. Satu regex per baris.
+netflix
+youtube(\.tv)?$
+amazonvideo
+primevideo
+disney
+hotstar
+spotify
+vidio
+iqiyi
+mediashell
+katniss
+miracast
+airplay
+updat
+\.ota($|\.)

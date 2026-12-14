@@ -24,3 +24,7 @@
 ## beranda/ (menu utama)
 
 Diturunkan dari CleanYourTV (MIT, Copyright (c) 2026 Gathin). Lisensinya ada di beranda/LICENSE.
+
+## Daftar debloat
+
+tools/debloat/cyt/ disalin dari CleanYourTV (MIT, Copyright (c) 2026 Gathin). Lisensinya ada di tools/debloat/cyt/LICENSE.

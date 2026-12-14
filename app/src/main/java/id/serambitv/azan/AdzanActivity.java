@@ -18,6 +18,7 @@ public class AdzanActivity extends Activity {
     private MediaPlayer player;
     private AudioFocusRequest focus;
     private Runnable restoreVolume;
+    private boolean jeda;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -45,6 +46,9 @@ public class AdzanActivity extends Activity {
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        // Ada tayangan berbunyi: jeda dulu, lanjutkan setelah azan.
+        jeda = am.isMusicActive();
+        if (jeda) tombolMedia(am, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE);
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 .setAudioAttributes(attrs).build();
         am.requestAudioFocus(focus);
@@ -66,6 +70,7 @@ public class AdzanActivity extends Activity {
 
     // Tombol Home: azan dihentikan, tidak terus berbunyi di belakang.
     @Override protected void onUserLeaveHint() {
+        jeda = false; // pemirsa pindah sendiri, jangan diputar lagi
         finish();
     }
 
@@ -79,6 +84,13 @@ public class AdzanActivity extends Activity {
         if (player != null) player.release();
         if (restoreVolume != null) restoreVolume.run();
         if (focus != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocusRequest(focus);
+        if (jeda && ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isInteractive())
+            tombolMedia((AudioManager) getSystemService(AUDIO_SERVICE), android.view.KeyEvent.KEYCODE_MEDIA_PLAY);
         super.onDestroy();
+    }
+
+    private static void tombolMedia(AudioManager am, int kode) {
+        am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, kode));
+        am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, kode));
     }
 }

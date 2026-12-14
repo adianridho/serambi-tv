@@ -7,7 +7,7 @@
                       "com.rctiplus.atv",
                       "com.fifa.plus.android"
                   ],
-    "greeting_name":  "JAKARTAAA!!!",
+    "greeting_name":  "",
     "live_tv_package":  "com.android.tv",
     "hidden_apps":  [
                         "com.android.tv",

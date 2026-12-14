@@ -5,5 +5,7 @@ local.properties
 tools/nilai-awal-*.txt
 tools/dimatikan-*.txt
 tools/screensaver-*.txt
+tools/jam-*.txt
+tools/diam-*.txt
 rilis/
 launcher/

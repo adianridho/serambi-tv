@@ -1,20 +1,24 @@
+# Lepas Serambi TV dan kembalikan pengaturan awal.
 param([Parameter(Mandatory)][string]$Ip)
-# adb dari Android SDK bila belum ada di PATH.
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
 adb connect $s | Out-Null
-$simpan = "$PSScriptRoot\nilai-awal-$Ip.txt"
-if (Test-Path $simpan) {
-    $lama, $on = Get-Content $simpan
-    if ($lama -eq 'null' -or -not $lama) { adb -s $s shell settings delete secure enabled_accessibility_services }
-    else { adb -s $s shell settings put secure enabled_accessibility_services $lama }
-    if ($on -eq '0' -or $on -eq '1') { adb -s $s shell settings put secure accessibility_enabled $on }
-    Remove-Item $simpan
-}
+function Baca($nama) { $f = "$PSScriptRoot\$nama-$Ip.txt"; if (Test-Path $f) { @(Get-Content $f); Remove-Item $f } }
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
-adb -s $s shell pm enable com.google.android.tvlauncher
-$layar = "$PSScriptRoot\screensaver-$Ip.txt"
-$awal = "com.google.android.backdrop/.Backdrop"
-if (Test-Path $layar) { $isi = "$(Get-Content $layar)".Trim(); if ($isi -and $isi -ne 'null' -and $isi -notlike 'id.serambitv*') { $awal = $isi }; Remove-Item $layar }
-adb -s $s shell settings put secure screensaver_components $awal
+foreach ($p in 'com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx', 'com.google.android.leanbacklauncher') { adb -s $s shell pm enable $p 2>$null | Out-Null }
+$a = @(Baca 'nilai-awal')
+if ($a.Count) {
+    if ($a[0] -eq 'null' -or -not $a[0]) { adb -s $s shell settings delete secure enabled_accessibility_services }
+    else { adb -s $s shell settings put secure enabled_accessibility_services $a[0] }
+    if ($a[1] -eq '0' -or $a[1] -eq '1') { adb -s $s shell settings put secure accessibility_enabled $a[1] }
+}
+$layar = "$(Baca 'screensaver')".Trim()
+if (-not $layar -or $layar -eq 'null' -or $layar -like 'id.serambitv*') { $layar = 'com.google.android.backdrop/.Backdrop' }
+adb -s $s shell settings put secure screensaver_components $layar
+foreach ($x in @(@('jam', 'time_12_24'), @('diam', 'screen_off_timeout'))) {
+    $v = "$(Baca $x[0])".Trim()
+    if ($v -eq 'null') { adb -s $s shell settings delete system $x[1] } elseif ($v) { adb -s $s shell settings put system $x[1] $v }
+}
+adb -s $s uninstall id.serambi.tvhome
 adb -s $s uninstall id.serambitv.azan
+Write-Host "Selesai. Untuk menghidupkan aplikasi yang didebloat: .\tools\restore.ps1 -Ip $Ip"

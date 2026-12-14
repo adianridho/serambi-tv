@@ -1,0 +1,38 @@
+---
+name: serambi-tv
+description: Use when someone wants to set up, debloat, calibrate, restore or remove Serambi TV on an Android TV or Google TV over ADB (azan by region, home screen, screensaver).
+---
+
+# Serambi TV
+
+Pasang dari folder repo Serambi TV. Bicara dalam bahasa pengguna. Skrip `.ps1` untuk Windows, `.sh` untuk Mac/Linux.
+
+## Aturan
+- Jangan menyentuh TV sebelum pengguna menyebut IP dan mengatakan boleh.
+- Sebelum mengubah apa pun, tampilkan rencana dan tunggu persetujuan.
+- Debloat hanya `disable-user`. Jangan `uninstall` paket bawaan. Jangan memakai adb langsung untuk melewati pengaman skrip.
+- Paket bertanda TANYA ditanyakan satu per satu.
+- Jangan menyimpulkan berhasil tanpa memeriksa hasilnya.
+
+## Langkah
+1. **Siapkan.** Perlu `adb` (Android platform-tools), JDK 17/21 dan Android SDK untuk membangun APK. Di TV: Setelan > Preferensi Perangkat > Tentang > tekan "Build" 7 kali, lalu Opsi developer > nyalakan USB debugging (dan Network debugging bila ada). TV dan komputer satu jaringan.
+2. **Hubungkan.** `adb connect <ip>:5555`, minta pengguna menyetujui dialog di TV.
+3. **Kenali TV.** `adb shell getprop ro.product.manufacturer`, `ro.product.model`, `ro.build.version.sdk`. SDK di bawah 26: aplikasi tidak bisa dipasang; tawarkan debloat saja.
+4. **Bangun.** Pastikan `JAVA_HOME` (JDK 17/21) dan `ANDROID_HOME` (Android SDK) terisi. Windows: `.\gradlew.bat assembleDebug` di akar repo, lalu `.\gradlew.bat assembleRelease` di folder `beranda`. Mac/Linux: `./gradlew` dengan perintah yang sama.
+5. **Pasang.** `tools/install.ps1 -Ip <ip> -Beranda` atau `tools/install.sh <ip> --beranda`. Opsional: jam 24 (`-Jam24` / `--jam24`), screensaver setelah diam (`-LayarDiamMenit 5` / `--diam 5`).
+6. **Debloat.** Cari daftar di `tools/debloat/` atau `tools/debloat/cyt/INDEKS.md` yang cocok dengan model DAN versi Android. Tidak ada yang cocok: jangan memakai daftar model lain; tunjukkan hasil `pm list packages` dan bahas bersama pengguna. Jalankan tanpa terapkan untuk melihat rencana, lalu dengan `-Terapkan` / `--terapkan` (dan `-Ikut` / `--ikut` untuk paket TANYA yang disetujui).
+7. **Periksa.** Tekan Home: beranda Serambi tampil. TV, HDMI, tombol input, dan satu aplikasi streaming masih berfungsi. Mulai ulang TV dan periksa lagi.
+8. **Atur.** Pengguna memilih kota dan suara azan di aplikasi Serambi TV di TV. Suara azan tambahan: `tools/suara.ps1 -Ip <ip> -Folder <folder>` atau `tools/suara.sh <ip> <folder>` (azan Subuh di subfolder `Khusus Subuh`). Foto sendiri: `tools/latar.ps1` atau `tools/latar.sh`. Remote HP (opsional): Pengaturan azan > Remote HP, buka `http://<ip>:8787`; tidak terenkripsi, matikan bila tidak dipakai.
+9. **Kalibrasi gambar dan suara** (ditawarkan; diubah pengguna lewat menu TV, nama menu berbeda tiap merek). Catat nilai lama dulu.
+   - Mode gambar: Film/Movie/Cinema. Suhu warna: Hangat.
+   - Penghalus gerakan (MEMC/Motion smoothing): mati. Ketajaman: rendah. Kontras dinamis: mati.
+   - Ukuran layar/overscan: penuh (1:1 / Just Scan).
+   - Suara: mode Standar; nyalakan penjernih dialog atau volume otomatis bila ada. Uji dengan azan dan acara TV.
+10. **Tutup.** Sarankan mematikan Network/USB debugging. Catatan: remote web berhenti bekerja bila debugging dimatikan.
+
+## Mengembalikan
+- Aplikasi yang didebloat: `tools/restore.ps1 -Ip <ip>` / `tools/restore.sh <ip>`.
+- Lepas Serambi TV: `tools/uninstall.ps1 -Ip <ip>` / `tools/uninstall.sh <ip>`.
+
+## Belum tersedia
+Jadwal Malaysia, Singapura, Brunei; mode Umum dan Masjid; tampilan bahasa Melayu dan Inggris. Katakan terus terang bila diminta.

@@ -31,12 +31,17 @@ kosong dan 900000. `uninstall.ps1` tidak mengembalikan keduanya.
 - Layanan azan mati bila aplikasinya dihentikan paksa. Pengaturan azan menampilkan peringatan.
 
 ## Belum diuji
-- Azan pada jam salat sebenarnya.
-- Setelah TV dicabut dari listrik atau dimulai ulang (termasuk tombol arah remote web,
-  yang butuh debugging jaringan tetap aktif).
+- Azan sesudah TV dicabut dari listrik atau dimulai ulang (azan Dzuhur 14 Desember sudah tepat waktu).
+- Jeda dan lanjut tayangan saat azan (siaran langsung dan HDMI).
+- Skrip pasang dan debloat baru (`install`, `debloat`, `uninstall`, `suara`, `latar`): baru diuji dengan adb tiruan.
 - Ketik teks dari remote web ke kolom isian.
 - Pengingat Ramadan pada bulannya.
-- Video latar (belum terunduh).
+- Video latar (belum terunduh; `video.ps1` belum punya versi Mac/Linux).
+
+## Catatan bangun
+- Pakai JDK 17 atau 21. JDK 25 (bawaan Android Studio terbaru) gagal saat `assembleRelease` Beranda.
+- `uninstall` sekarang juga mengembalikan format jam dan waktu screensaver yang disimpan `install`.
 
 ## Belum dibuat
-Mode masjid, jadwal Malaysia/Singapura/Brunei, skill Claude, dan publikasi ke GitHub.
+Mode Umum dan Masjid, jadwal Malaysia/Singapura/Brunei, layar bahasa Inggris/Melayu, dan publikasi ke GitHub.
+Skrip lama `beranda/build-and-install.*` memanggil `tools/tv.py` yang tidak ada di repo.

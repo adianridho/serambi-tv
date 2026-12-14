@@ -1,0 +1,22 @@
+# Paket yang TIDAK PERNAH dimatikan, apa pun isi daftarnya. Satu regex per baris.
+# inti Android dan middleware TV
+^android$
+^android\.ext\.(services|shared)$
+^com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata|sdksandbox|webview)$
+^com\.android\.(systemui|shell|phone|settings|tv\.settings|location\.fused|vending|bluetooth|inputdevices)$
+^com\.android\.hdmi
+^com\.android\.providers\.(?!(calendar|contacts|userdictionary|blockednumber)$)
+^com\.google\.android\.overlay\.modules
+^com\.cltv\.mal$
+^com\.mediatek\.(tis|tv\.service|tv\.agent|wwtv\.tvcenter|hotkey\.dispatcher)$
+# layanan Google, remote, papan ketik, HDMI/tuner
+^com\.google\.android\.(gms|gsf|webview|tv\.remote\.service)$
+^com\.google\.android\.inputmethod\.
+(?i)tvinput
+^com\.mi\.bluetooth$
+^mitv\.service$
+# penyimpan jaringan Wi-Fi pada sebagian TV
+^com\.google\.android\.tungsten\.setupwraith$
+# aplikasi Serambi TV sendiri
+^id\.serambitv\.azan$
+^id\.serambi\.tvhome$
