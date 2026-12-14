@@ -43,5 +43,5 @@ kosong dan 900000. `uninstall.ps1` tidak mengembalikan keduanya.
 - `uninstall` sekarang juga mengembalikan format jam dan waktu screensaver yang disimpan `install`.
 
 ## Belum dibuat
-Mode Umum dan Masjid, jadwal Malaysia/Singapura/Brunei, layar bahasa Inggris/Melayu, dan publikasi ke GitHub.
-Skrip lama `beranda/build-and-install.*` memanggil `tools/tv.py` yang tidak ada di repo.
+Mode Masjid, jadwal Malaysia/Singapura/Brunei, beranda dan screensaver baru, dan publikasi ke GitHub.
+Skrip lama `beranda/build-and-install.*` sudah dihapus; pemasangan memakai `tools/install.*`.
