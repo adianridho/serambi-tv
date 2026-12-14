@@ -58,6 +58,7 @@ public class PilihModeActivity extends Activity {
         k.setGravity(Gravity.CENTER_HORIZONTAL);
         k.setPadding(dp(14), dp(14), dp(14), dp(14));
         k.setFocusable(true);
+        k.setDefaultFocusHighlightEnabled(false);
         k.setClickable(true);
         k.addView(teks("10:35", 30, TEKS));
         // Gambaran kecil: Muslim dengan lima waktu salat, Umum hanya pemandangan.

@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="baris_pengingat">Reminder before prayer</string>
+    <string name="baris_tanda">Imsak and iftar signal</string>
+    <string name="baris_ucapan">Spoken imsak and iftar</string>
+    <string name="baris_ganti_foto">Change photo every</string>
+    <string name="menit">%1$d min</string>
+    <string name="detik">%1$d s</string>
+    <string name="bel">Chime</string>
+    <string name="senyap">Silent</string>
+    <string name="album_petunjuk">Album photos come from the Serambi TV album folder on the TV</string>
+    <string name="tombol_input">Input</string>
+    <string name="tombol_wifi">Wi-Fi</string>
+    <string name="tombol_setelan">Settings</string>
+    <string name="belum_ada_aplikasi">No such app on this TV</string>
     <string name="label_azan">Serambi TV (automatic adhan)</string>
     <string name="label_saver">Serambi TV - Prayer times</string>
     <string name="imsak">Imsak</string>
@@ -83,9 +96,24 @@
     </string-array>
     <string-array name="latar_pilihan">
         <item>Mosque photos</item>
-        <item>Campfire video</item>
-        <item>Waterfall video</item>
-        <item>Aquarium video</item>
+        <item>Scenery</item>
+        <item>My album</item>
+        <item>Campfire</item>
+        <item>Waterfall</item>
+        <item>Aquarium</item>
+    </string-array>
+    <string-array name="kategori">
+        <item>Video</item>
+        <item>Movies</item>
+        <item>Live TV</item>
+        <item>Music</item>
+        <item>Apps</item>
+    </string-array>
+    <string-array name="sapaan">
+        <item>Good morning</item>
+        <item>Good afternoon</item>
+        <item>Good afternoon</item>
+        <item>Good evening</item>
     </string-array>
     <string-array name="bulan_hijriah">
         <item>Muharram</item>
@@ -117,5 +145,9 @@
     <plurals name="ramadan_lagi">
         <item quantity="one">Ramadan in %1$d day</item>
         <item quantity="other">Ramadan in %1$d days</item>
+    </plurals>
+    <plurals name="pengingat_lagi">
+        <item quantity="one">%1$s in %2$d minute</item>
+        <item quantity="other">%1$s in %2$d minutes</item>
     </plurals>
 </resources>

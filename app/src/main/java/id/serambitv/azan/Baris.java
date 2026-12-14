@@ -5,11 +5,11 @@ import java.util.List;
 
 /** Baris layar pengaturan, urut seperti tampilnya. */
 enum Baris {
-    MODE, BAHASA, LOKASI, AZAN_SUBUH, AZAN_DZUHUR, AZAN_ASHAR, AZAN_MAGHRIB, AZAN_ISYA, VOLUME, HIJRIAH, LATAR, REMOTE;
+    MODE, BAHASA, LOKASI, AZAN_SUBUH, AZAN_DZUHUR, AZAN_ASHAR, AZAN_MAGHRIB, AZAN_ISYA, VOLUME, PENGINGAT, TANDA, UCAPAN, HIJRIAH, LATAR, GANTI_FOTO, REMOTE;
 
     /** Belum memilih mode (null) tetap lengkap, agar kota bisa dipilih. */
     static List<Baris> untuk(Mode m) {
-        return m == Mode.UMUM ? Arrays.asList(MODE, BAHASA, LATAR, REMOTE) : Arrays.asList(values());
+        return m == Mode.UMUM ? Arrays.asList(MODE, BAHASA, LATAR, GANTI_FOTO, REMOTE) : Arrays.asList(values());
     }
 
     /** Azan dan server remote HP sama-sama berjalan di layanan aksesibilitas. */

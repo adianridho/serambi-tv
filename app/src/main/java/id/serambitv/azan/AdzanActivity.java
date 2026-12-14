@@ -19,6 +19,7 @@ public class AdzanActivity extends Activity {
     private AudioFocusRequest focus;
     private Runnable restoreVolume;
     private boolean jeda;
+    private final Suara suara = new Suara();
 
     @Override protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(Bahasa.wrap(base));
@@ -44,6 +45,7 @@ public class AdzanActivity extends Activity {
 
         // Imsak hanya pengingat di layar, ditutup sendiri.
         if (imsak) {
+            suara.tanda(this, "imsak", () -> { });
             v.postDelayed(this::finish, 30_000);
             return;
         }
@@ -71,7 +73,10 @@ public class AdzanActivity extends Activity {
         }
         restoreVolume = Volume.apply(this, Volume.saved(this));
         player.setOnCompletionListener(p -> finish());
-        player.start();
+        // Saat Ramadan, tanda berbuka diucapkan dulu, lalu azan Maghrib.
+        if ("MAGHRIB".equals(name) && getIntent().getBooleanExtra("ramadan", false))
+            suara.tanda(this, "berbuka", () -> { if (!isDestroyed()) player.start(); });
+        else player.start();
     }
 
     // Tombol Home: azan dihentikan, tidak terus berbunyi di belakang.
@@ -87,6 +92,7 @@ public class AdzanActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        suara.stop();
         if (player != null) player.release();
         if (restoreVolume != null) restoreVolume.run();
         if (focus != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocusRequest(focus);

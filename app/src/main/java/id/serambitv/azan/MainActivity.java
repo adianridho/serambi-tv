@@ -136,6 +136,7 @@ public class MainActivity extends Activity {
         LinearLayout v = new LinearLayout(this);
         v.setId(View.generateViewId());
         v.setFocusable(true);
+        v.setDefaultFocusHighlightEnabled(false); // sorotan digambar sendiri
         v.setClickable(true);
         v.setGravity(Gravity.CENTER_VERTICAL);
         v.setPadding(dp(14), dp(3), dp(14), dp(3));
@@ -206,6 +207,10 @@ public class MainActivity extends Activity {
             case LOKASI: return getString(R.string.baris_lokasi);
             case VOLUME: return getString(R.string.volume_azan);
             case HIJRIAH: return getString(R.string.baris_hijriah);
+            case PENGINGAT: return getString(R.string.baris_pengingat);
+            case TANDA: return getString(R.string.baris_tanda);
+            case UCAPAN: return getString(R.string.baris_ucapan);
+            case GANTI_FOTO: return getString(R.string.baris_ganti_foto);
             case LATAR: return getString(R.string.baris_latar);
             default: return getString(R.string.remote_judul);
         }
@@ -230,6 +235,16 @@ public class MainActivity extends Activity {
             case VOLUME: return panah(Volume.label(this, Volume.saved(this)));
             case HIJRIAH: return panah(Hijri.label(hariIniDiKota(), Hijri.saved(this), bulan()));
             case LATAR: return panah(Latar.label(this, Latar.saved(this)));
+            case PENGINGAT: {
+                int n = Updater.prefs(this).getInt("pengingat", 5);
+                return panah(n == 0 ? getString(R.string.padam) : getString(R.string.menit, n));
+            }
+            case TANDA: return panah(getString(Updater.prefs(this).getBoolean("tanda", true) ? R.string.bel : R.string.senyap));
+            case UCAPAN: return panah(getString(Updater.prefs(this).getBoolean("ucapan", true) ? R.string.nyala : R.string.padam));
+            case GANTI_FOTO: {
+                int d = Latar.detik(this);
+                return panah(d < 60 ? getString(R.string.detik, d) : getString(R.string.menit, d / 60));
+            }
             default: return getString(Remote.enabled(this) ? R.string.nyala : R.string.padam);
         }
     }
@@ -278,13 +293,28 @@ public class MainActivity extends Activity {
             int i = Baris.geser(Hijri.saved(this) + 2, arah, Hijri.CORRECTIONS.length);
             prefs.edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
         } else if (b == Baris.LATAR) {
-            // Hanya latar yang berkasnya ada di TV.
+            // Video hanya ditawarkan bila berkasnya ada di TV.
             List<String> ada = new java.util.ArrayList<>();
-            for (String id : Latar.IDS) if ("foto".equals(id) || Latar.video(this, id) != null) ada.add(id);
-            if (ada.size() == 1) toast(getString(R.string.video_tidak_ada));
-            prefs.edit().putString("latar", ada.get(Baris.geser(Math.max(0, ada.indexOf(Latar.saved(this))), arah, ada.size()))).apply();
+            for (String id : Latar.pilihan(Mode.saved(this)))
+                if (!"api air akuarium".contains(id) || Latar.video(this, id) != null) ada.add(id);
+            String baru = ada.get(Baris.geser(Math.max(0, ada.indexOf(Latar.saved(this))), arah, ada.size()));
+            prefs.edit().putString("latar", baru).apply();
+            if ("album".equals(baru)) toast(getString(R.string.album_petunjuk));
+        } else if (b == Baris.PENGINGAT) {
+            prefs.edit().putInt("pengingat", berikut(Pengingat.MENIT, prefs.getInt("pengingat", 5), arah)).apply();
+        } else if (b == Baris.GANTI_FOTO) {
+            prefs.edit().putInt("ganti_foto", berikut(Latar.DETIK, Latar.detik(this), arah)).apply();
+        } else if (b == Baris.TANDA || b == Baris.UCAPAN) {
+            String kunci = b == Baris.TANDA ? "tanda" : "ucapan";
+            prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, true)).apply();
         }
         segar();
+    }
+
+    private static int berikut(int[] pilihan, int kini, int arah) {
+        int i = 0;
+        while (i < pilihan.length - 1 && pilihan[i] != kini) i++;
+        return pilihan[Baris.geser(i, arah, pilihan.length)];
     }
 
     private void tekan(Baris b) {

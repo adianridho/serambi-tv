@@ -40,6 +40,11 @@ public class WatchService extends AccessibilityService {
     private final BroadcastReceiver test = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             String p = i.getStringExtra("prayer");
+            String ingat = i.getStringExtra("pengingat");
+            if (ingat != null) {
+                if (ingat.matches("SUBUH|DZUHUR|ASHAR|MAGHRIB|ISYA|IMSAK")) spanduk(ingat, 5);
+                return;
+            }
             // "ramadan" untuk mencoba tampilan Ramadan di luar bulannya.
             // Nama yang salah akan menjatuhkan aplikasi, dan layanan azan ikut mati.
             if (p != null && !p.matches("SUBUH|DZUHUR|ASHAR|MAGHRIB|ISYA|IMSAK")) return;
@@ -90,11 +95,46 @@ public class WatchService extends AccessibilityService {
             show("IMSAK", false);
             return;
         }
+        int menit = prefs.getInt("pengingat", 5);
+        Pengingat.Kejadian ingat = Pengingat.due(schedule, now, menit,
+                Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)), prefs.getString("lastIngat", ""));
+        if (ingat != null) {
+            prefs.edit().putString("lastIngat", ingat.kunci).commit();
+            spanduk(ingat.nama, menit);
+        }
         Schedule.Due due = schedule.due(now, prefs.getString("lastKey", ""));
         if (due == null) return;
         // Disimpan lebih dulu agar tidak dobel kalau layanan dimulai ulang.
         prefs.edit().putString("lastKey", due.key).commit();
         show(due.prayer.name(), Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)));
+    }
+
+    /** Pil kecil di pojok kanan atas, di atas tayangan, hilang sendiri. */
+    private void spanduk(String nama, int menit) {
+        Context teks = Bahasa.wrap(this);
+        String salat = "IMSAK".equals(nama) ? teks.getString(R.string.imsak)
+                : teks.getResources().getStringArray(R.array.salat)[Schedule.Prayer.valueOf(nama).ordinal()];
+        android.widget.TextView v = new android.widget.TextView(this);
+        v.setText(teks.getResources().getQuantityString(R.plurals.pengingat_lagi, menit, salat, menit));
+        v.setTextSize(20);
+        v.setTextColor(android.graphics.Color.rgb(16, 42, 34));
+        int d = Math.round(getResources().getDisplayMetrics().density * 12);
+        v.setPadding(2 * d, d, 2 * d, d);
+        android.graphics.drawable.GradientDrawable pil = new android.graphics.drawable.GradientDrawable();
+        pil.setColor(android.graphics.Color.rgb(218, 180, 106));
+        pil.setCornerRadius(3 * d);
+        v.setBackground(pil);
+        android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams(-2, -2,
+                android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                android.graphics.PixelFormat.TRANSLUCENT);
+        lp.gravity = android.view.Gravity.TOP | android.view.Gravity.END;
+        lp.x = 2 * d;
+        lp.y = 2 * d;
+        android.view.WindowManager wm = (android.view.WindowManager) getSystemService(WINDOW_SERVICE);
+        wm.addView(v, lp);
+        handler.postDelayed(() -> wm.removeView(v), 30_000);
+        Log.i(TAG, "pengingat " + nama);
     }
 
     private void show(String prayer, boolean ramadan) {

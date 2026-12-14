@@ -28,6 +28,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Beranda Serambi: menjadi menu utama hanya bila dipasang dengan opsi beranda. -->
+        <activity
+            android:name=".BerandaActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".PilihModeActivity"
             android:exported="false"
