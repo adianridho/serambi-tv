@@ -51,9 +51,16 @@ final class Kemenag {
             String date = it.next();
             JSONObject d = data.getJSONObject(date);
             days.put(date, date + "," + d.getString("subuh") + "," + d.getString("dzuhur") + ","
-                    + d.getString("ashar") + "," + d.getString("maghrib") + "," + d.getString("isya"));
+                    + d.getString("ashar") + "," + d.getString("maghrib") + "," + d.getString("isya") + extras(d));
         }
         return new ArrayList<>(days.values());
+    }
+
+    /** ",imsak,terbit,dhuha", atau kosong bila salah satunya tidak dikirim. */
+    private static String extras(JSONObject d) {
+        String imsak = d.optString("imsak"), terbit = d.optString("terbit"), dhuha = d.optString("dhuha");
+        if (imsak.isEmpty() || terbit.isEmpty() || dhuha.isEmpty()) return "";
+        return "," + imsak + "," + terbit + "," + dhuha;
     }
 
     /** Gabungkan jadwal lama dengan yang baru; tanggal lewat dibuang. */

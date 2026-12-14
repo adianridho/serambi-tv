@@ -7,7 +7,7 @@ import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Jadwal salat dari CSV: tanggal,subuh,dzuhur,ashar,maghrib,isya. */
+/** Jadwal salat dari CSV: tanggal,subuh,dzuhur,ashar,maghrib,isya[,imsak,terbit,dhuha]. */
 public final class Schedule {
     public enum Prayer { SUBUH, DZUHUR, ASHAR, MAGHRIB, ISYA }
 
@@ -18,16 +18,23 @@ public final class Schedule {
     }
 
     private final Map<LocalDate, LocalTime[]> days = new HashMap<>();
+    private final Map<LocalDate, LocalTime[]> extras = new HashMap<>();
 
     public static Schedule parse(String csv) {
         Schedule s = new Schedule();
         for (String line : csv.split("\n")) {
             String[] f = line.trim().split(",");
-            if (f.length != 6) continue;
+            if (f.length != 6 && f.length != 9) continue;
             try {
                 LocalTime[] t = new LocalTime[5];
                 for (int i = 0; i < 5; i++) t[i] = LocalTime.parse(f[i + 1].trim());
-                s.days.put(LocalDate.parse(f[0].trim()), t);
+                LocalDate day = LocalDate.parse(f[0].trim());
+                s.days.put(day, t);
+                if (f.length == 9) {
+                    LocalTime[] x = new LocalTime[3];
+                    for (int i = 0; i < 3; i++) x[i] = LocalTime.parse(f[i + 6].trim());
+                    s.extras.put(day, x);
+                }
             } catch (java.time.format.DateTimeParseException ignored) {
                 // baris rusak dilewati
             }
@@ -44,6 +51,17 @@ public final class Schedule {
     /** Waktu salat hari itu, atau null bila belum terunduh. */
     public LocalTime[] times(LocalDate day) {
         return days.get(day);
+    }
+
+    /** Imsak, terbit, dan dhuha hari itu (bukan waktu azan), atau null. */
+    public LocalTime[] extras(LocalDate day) {
+        return extras.get(day);
+    }
+
+    /** Hitung mundur jam:menit:detik, dibulatkan ke atas. */
+    static String hms(Duration left) {
+        long s = Math.max(0, (left.toMillis() + 999) / 1000);
+        return String.format(java.util.Locale.ROOT, "%02d:%02d:%02d", s / 3600, s / 60 % 60, s % 60);
     }
 
     /** Salat berikutnya, hari ini atau besok. */

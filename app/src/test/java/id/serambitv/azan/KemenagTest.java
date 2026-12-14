@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.Test;
 
 public class KemenagTest {
-    static final String DAY = "{\"imsak\":\"04:00\",\"subuh\":\"04:10\",\"terbit\":\"05:30\",\"dzuhur\":\"11:51\",\"ashar\":\"15:17\",\"maghrib\":\"18:05\",\"isya\":\"19:20\"}";
+    static final String DAY = "{\"imsak\":\"04:00\",\"subuh\":\"04:10\",\"dhuha\":\"05:59\",\"terbit\":\"05:30\",\"dzuhur\":\"11:51\",\"ashar\":\"15:17\",\"maghrib\":\"18:05\",\"isya\":\"19:20\"}";
 
     @Test public void listSkipsPusat() throws Exception {
         List<Kemenag.Item> l = Kemenag.parseList("{\"data\":[{\"id\":\"a\",\"name\":\"PUSAT\"},{\"id\":\"b\",\"name\":\"ACEH\"}]}");
@@ -19,7 +19,7 @@ public class KemenagTest {
 
     @Test public void monthBecomesCsvSorted() throws Exception {
         String json = "{\"status\":1,\"data\":{\"2026-12-15\":" + DAY + ",\"2026-12-14\":" + DAY + "}}";
-        assertEquals(Arrays.asList("2026-12-14,04:10,11:51,15:17,18:05,19:20", "2026-12-15,04:10,11:51,15:17,18:05,19:20"),
+        assertEquals(Arrays.asList("2026-12-14,04:10,11:51,15:17,18:05,19:20,04:00,05:30,05:59", "2026-12-15,04:10,11:51,15:17,18:05,19:20,04:00,05:30,05:59"),
                 Kemenag.parseMonth(json));
     }
 
