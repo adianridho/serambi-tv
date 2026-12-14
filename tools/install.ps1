@@ -1,4 +1,5 @@
-param([Parameter(Mandatory)][string]$Ip, [string]$Apk = "$PSScriptRoot\..\app\build\outputs\apk\debug\app-debug.apk")
+param([Parameter(Mandatory)][string]$Ip, [string]$Apk)
+if (-not $Apk) { $Apk = Join-Path $PSScriptRoot '..\app\build\outputs\apk\debug\app-debug.apk' }
 $s = "${Ip}:5555"
 $svc = "id.serambitv.azan/id.serambitv.azan.WatchService"
 adb connect $s | Out-Null
