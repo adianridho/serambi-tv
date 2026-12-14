@@ -78,9 +78,19 @@ public class WatchService extends AccessibilityService {
     private void call(Schedule.Prayer prayer) {
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
         Log.i(TAG, "azan " + prayer);
-        startActivity(new Intent(this, AdzanActivity.class)
+        wakeFromScreensaver();
+        Intent adzan = new Intent(this, AdzanActivity.class)
                 .putExtra("prayer", prayer.name())
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        handler.postDelayed(() -> startActivity(adzan), 800);
+    }
+
+    // Screensaver menutupi layar azan, jadi diakhiri dulu. TV yang standby tidak sampai ke sini.
+    @SuppressWarnings("deprecation")
+    private void wakeFromScreensaver() {
+        ((PowerManager) getSystemService(POWER_SERVICE))
+                .newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP, "serambitv:adzan")
+                .acquire(5000);
     }
 
     private void refresh() {
