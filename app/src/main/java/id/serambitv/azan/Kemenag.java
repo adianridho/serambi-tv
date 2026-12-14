@@ -106,10 +106,24 @@ final class Kemenag {
     }
 
     private static String get(String path) throws IOException {
+        IOException last = null;
+        for (int i = 0; i < 3; i++) {
+            try {
+                return fetch(path);
+            } catch (IOException e) {
+                last = e;
+            }
+        }
+        throw last;
+    }
+
+    private static String fetch(String path) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(BASE + path).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(20000);
         c.setRequestProperty("Accept", "application/json");
+        // Di TV, balasan gzip dari server ini putus di tengah.
+        c.setRequestProperty("Accept-Encoding", "identity");
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
