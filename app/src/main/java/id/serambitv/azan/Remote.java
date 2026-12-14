@@ -23,9 +23,8 @@ import java.security.KeyFactory;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.SecureRandom;
-import java.security.interfaces.RSAPrivateCrtKey;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.security.spec.RSAPublicKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.Collections;
 
 /** Remote HP di dalam layanan aksesibilitas: server web + tombol lewat ADB ke TV sendiri. */
@@ -100,20 +99,22 @@ final class Remote implements RemoteServer.Actions {
         }
     }
 
+    // Kunci publik disimpan terpisah: di Android kunci privatnya tidak bisa dipakai menurunkannya.
     private static synchronized KeyPair key(Context c) throws IOException, GeneralSecurityException {
-        File f = new File(c.getFilesDir(), "adbkey");
-        if (!f.exists()) {
+        File priv = new File(c.getFilesDir(), "adbkey");
+        File pub = new File(c.getFilesDir(), "adbkey.pub");
+        if (!priv.exists() || !pub.exists()) {
             KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
             g.initialize(2048);
-            Files.write(f.toPath(), g.generateKeyPair().getPrivate().getEncoded());
+            KeyPair k = g.generateKeyPair();
+            Files.write(priv.toPath(), k.getPrivate().getEncoded());
+            Files.write(pub.toPath(), k.getPublic().getEncoded());
         }
         KeyFactory factory = KeyFactory.getInstance("RSA");
-        RSAPrivateCrtKey priv = (RSAPrivateCrtKey) factory.generatePrivate(
-                new PKCS8EncodedKeySpec(Files.readAllBytes(f.toPath())));
-        return new KeyPair(factory.generatePublic(
-                new RSAPublicKeySpec(priv.getModulus(), priv.getPublicExponent())), priv);
+        return new KeyPair(
+                factory.generatePublic(new X509EncodedKeySpec(Files.readAllBytes(pub.toPath()))),
+                factory.generatePrivate(new PKCS8EncodedKeySpec(Files.readAllBytes(priv.toPath()))));
     }
-
     /** Meminta izin debugging; TV menampilkan dialognya. Panggil di luar thread utama. */
     static boolean authorize(Context c) {
         try (AdbLink l = AdbLink.connect("127.0.0.1", 5555, key(c), true)) {
