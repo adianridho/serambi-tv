@@ -1,0 +1,11 @@
+param([Parameter(Mandatory)][string]$Ip)
+$s = "${Ip}:5555"
+adb connect $s | Out-Null
+$catatan = Join-Path $PSScriptRoot "dimatikan-$Ip.txt"
+if (-not (Test-Path $catatan)) { "Tidak ada yang perlu dikembalikan."; return }
+$sisa = @()
+foreach ($p in Get-Content $catatan) {
+    $hasil = "$(adb -s $s shell pm enable $p 2>&1)"
+    if ($hasil -match 'enabled') { "hidup   $p" } else { $sisa += $p; "GAGAL   $p : $hasil" }
+}
+if ($sisa) { Set-Content $catatan $sisa -Encoding ascii } else { Remove-Item $catatan }
