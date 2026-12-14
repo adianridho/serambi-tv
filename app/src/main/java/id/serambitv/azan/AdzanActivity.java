@@ -17,6 +17,7 @@ import android.widget.TextView;
 public class AdzanActivity extends Activity {
     private MediaPlayer player;
     private AudioFocusRequest focus;
+    private Runnable restoreVolume;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -48,12 +49,14 @@ public class AdzanActivity extends Activity {
             Log.w(WatchService.TAG, "suara azan tidak bisa diputar");
             return;
         }
+        restoreVolume = Volume.apply(this, Volume.saved(this));
         player.setOnCompletionListener(p -> finish());
         player.start();
     }
 
     @Override protected void onDestroy() {
         if (player != null) player.release();
+        if (restoreVolume != null) restoreVolume.run();
         if (focus != null) ((AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocusRequest(focus);
         super.onDestroy();
     }

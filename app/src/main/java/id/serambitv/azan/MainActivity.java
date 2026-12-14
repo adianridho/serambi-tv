@@ -19,6 +19,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     private MediaPlayer preview;
     private LinearLayout box;
+    private Runnable restoreVolume;
     private File root;
 
     @Override protected void onCreate(Bundle state) {
@@ -62,6 +63,9 @@ public class MainActivity extends Activity {
             b.setOnClickListener(v -> pick(p, name));
             if (p.ordinal() == focused) b.requestFocus();
         }
+        Button volume = button("Volume azan: " + Volume.label(Volume.saved(this)));
+        volume.setOnClickListener(v -> pickVolume());
+        if (focused == Schedule.Prayer.values().length) volume.requestFocus();
     }
 
     private Button button(String text) {
@@ -79,7 +83,7 @@ public class MainActivity extends Activity {
         String day = java.time.LocalDate.now(Kemenag.zone(prov)).toString();
         for (String line : Updater.read(this).split("\n")) {
             String[] f = line.split(",");
-            if (f.length == 6 && f[0].equals(day)) {
+            if (f.length >= 6 && f[0].equals(day)) {
                 return "Hari ini  Subuh " + f[1] + "  Dzuhur " + f[2] + "  Ashar " + f[3]
                         + "  Maghrib " + f[4] + "  Isya " + f[5] + "\nSumber: Bimas Islam Kemenag";
             }
@@ -152,6 +156,29 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    private void pickVolume() {
+        String[] labels = new String[Volume.CHOICES.length];
+        int current = 0;
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = Volume.label(Volume.CHOICES[i]);
+            if (Volume.CHOICES[i] == Volume.saved(this)) current = i;
+        }
+        final int[] sel = { current };
+        new AlertDialog.Builder(this)
+                .setTitle("Volume azan")
+                .setSingleChoiceItems(labels, current, (d, i) -> {
+                    sel[0] = i;
+                    // Contoh bunyi pada volume yang dipilih.
+                    play(null);
+                    restoreVolume = Volume.apply(this, Volume.CHOICES[i]);
+                })
+                .setPositiveButton("Simpan", (d, w) ->
+                        Updater.prefs(this).edit().putInt("volume", Volume.CHOICES[sel[0]]).apply())
+                .setNegativeButton("Batal", null)
+                .setOnDismissListener(d -> { stop(); draw(Schedule.Prayer.values().length); })
+                .show();
+    }
+
     private void play(File f) {
         stop();
         preview = f == null ? MediaPlayer.create(this, R.raw.adzan) : MediaPlayer.create(this, Uri.fromFile(f));
@@ -161,6 +188,8 @@ public class MainActivity extends Activity {
     private void stop() {
         if (preview != null) preview.release();
         preview = null;
+        if (restoreVolume != null) restoreVolume.run();
+        restoreVolume = null;
     }
 
     @Override protected void onStop() {
