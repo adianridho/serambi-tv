@@ -5,3 +5,12 @@
 - Jadwal salat Indonesia: https://bimasislam.kemenag.go.id/jadwal-sholat (diambil saat dipakai, tidak disertakan di repo)
 - res/font/outfit.ttf: Outfit, SIL OFL 1.1 (FONT-LICENSE-OFL.txt)
 - Menu utama: aplikasi terpisah id.serambi.tvhome, turunan CleanYourTV (MIT, Copyright (c) 2026 Gathin)
+
+## Foto latar screensaver (app/src/main/assets/latar) - CC0, Wikimedia Commons
+
+- 01-masjidil-haram.jpg: https://commons.wikimedia.org/wiki/File:Maghrib_Prayer_in_Masjid_Al-Haram.jpg
+- 02-senja-istanbul.jpg: https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1,_Sultanahmet_2015.jpg
+- 03-kapitan-keling.jpg: https://commons.wikimedia.org/wiki/File:Kapitan_Keling_Mosque_at_night.jpg
+- 04-blue-mosque.jpg: https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Blue_Mosque,_Istanbul._(54505628417).jpg
+- 05-blue-mosque-dalam.jpg: https://commons.wikimedia.org/wiki/File:Interior_of_the_Blue_Mosque,_Istanbul_(53820561620).jpg
+- 06-baitul-hikmah.jpg: https://commons.wikimedia.org/wiki/File:Masjid_agung_baitul_hikmah.jpg

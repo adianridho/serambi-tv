@@ -1,5 +1,7 @@
 package id.serambitv.azan;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -7,27 +9,39 @@ import android.os.Handler;
 import android.os.Looper;
 import android.service.dreams.DreamService;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 /** Screensaver: jam besar, tanggal, kota, jadwal hari ini, dan hitung mundur ke salat berikutnya. */
 public class JadwalDream extends DreamService {
-    private static final String[] NAMES = { "Imsak", "Subuh", "Terbit", "Dhuha", "Dzuhur", "Ashar", "Maghrib", "Isya" };
-    /** Kartu untuk lima salat (urutan Schedule.Prayer) dan untuk imsak, terbit, dhuha. */
-    private static final int[] PRAYER_CARD = { 1, 4, 5, 6, 7 };
-    private static final int[] EXTRA_CARD = { 0, 2, 3 };
+    private static final String[] NAMES = { "Imsak", "Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya" };
+    /** Kartu untuk lima salat (urutan Schedule.Prayer); kartu 0 adalah imsak. */
+    private static final int[] PRAYER_CARD = { 1, 2, 3, 4, 5 };
     private static final int GREEN = Color.rgb(31, 138, 84);
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final TextView[] names = new TextView[8];
-    private final TextView[] times = new TextView[8];
-    private final LinearLayout[] cards = new LinearLayout[8];
+    private final TextView[] names = new TextView[6];
+    private final TextView[] times = new TextView[6];
+    private final LinearLayout[] cards = new LinearLayout[6];
+    private ImageView background;
+    private final List<String> photos = new ArrayList<>();
+    private File ownPhotos;
     private LinearLayout page;
     private TextView clock, date, countdown;
     private Typeface font;
@@ -52,21 +66,20 @@ public class JadwalDream extends DreamService {
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
-        page.setBackgroundColor(Color.BLACK);
-        clock = text(page, 130, Color.WHITE, 400);
+                clock = text(page, 130, Color.WHITE, 400);
         date = text(page, 20, Color.LTGRAY, 300);
 
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(32), 0, 0);
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 6; i++) {
             cards[i] = new LinearLayout(this);
             cards[i].setOrientation(LinearLayout.VERTICAL);
             cards[i].setPadding(0, dp(14), 0, dp(14));
             names[i] = text(cards[i], 16, Color.LTGRAY, 300);
             names[i].setText(NAMES[i]);
             times[i] = text(cards[i], 30, Color.WHITE, 300);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(104), -2);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(132), -2);
             lp.setMargins(dp(4), 0, dp(4), 0);
             row.addView(cards[i], lp);
         }
@@ -75,7 +88,61 @@ public class JadwalDream extends DreamService {
         countdown = text(page, 30, Color.WHITE, 400);
         countdown.setPadding(0, dp(30), 0, 0);
         countdown.setFontFeatureSettings("tnum");
-        setContentView(page);
+        // Foto di belakang, diredupkan agar jam dan jadwal tetap terbaca.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
+        background = new ImageView(this);
+        background.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        root.addView(background, new FrameLayout.LayoutParams(-1, -1));
+        View shade = new View(this);
+        shade.setBackgroundColor(Color.argb(140, 0, 0, 0));
+        root.addView(shade, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
+        findPhotos();
+    }
+
+    /** Foto sendiri di Android/data/id.serambitv.azan/files/latar menggantikan foto bawaan di assets/latar. */
+    private void findPhotos() {
+        photos.clear();
+        ownPhotos = null;
+        File folder = new File(getExternalFilesDir(null), "latar");
+        String[] names = folder.list((d, n) -> n.toLowerCase(Locale.ROOT).matches(".*\\.(jpe?g|png)"));
+        if (names != null && names.length > 0) {
+            ownPhotos = folder;
+        } else {
+            try {
+                names = getAssets().list("latar");
+            } catch (IOException e) {
+                names = null;
+            }
+        }
+        if (names == null) return;
+        Arrays.sort(names);
+        photos.addAll(Arrays.asList(names));
+    }
+
+    private void showPhoto(long index) {
+        if (photos.isEmpty()) return;
+        String name = photos.get((int) (index % photos.size()));
+        try (InputStream in = ownPhotos != null ? new FileInputStream(new File(ownPhotos, name)) : getAssets().open("latar/" + name)) {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inPreferredConfig = Bitmap.Config.RGB_565;
+            // Foto besar milik sendiri diperkecil agar memori TV cukup.
+            if (ownPhotos != null) o.inSampleSize = sample(new File(ownPhotos, name));
+            background.setImageBitmap(BitmapFactory.decodeStream(in, null, o));
+        } catch (IOException | OutOfMemoryError e) {
+            background.setImageDrawable(null);
+        }
+    }
+
+    private static int sample(File f) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        int s = 1;
+        while (o.outWidth / (s * 2) >= 1920 || o.outHeight / (s * 2) >= 1920) s *= 2;
+        return s;
     }
 
     @Override public void onDreamingStarted() {
@@ -93,6 +160,7 @@ public class JadwalDream extends DreamService {
             minute = now.getMinute();
             schedule = Schedule.parse(Updater.read(this));
             updateMinute(now);
+            showPhoto(System.currentTimeMillis() / 60000);
         }
         Schedule.Next next = schedule.next(now);
         countdown.setText(next == null ? "" : "Menuju " + NAMES[PRAYER_CARD[next.prayer.ordinal()]]
@@ -109,15 +177,15 @@ public class JadwalDream extends DreamService {
         LocalTime[] extra = schedule.extras(now.toLocalDate());
         Schedule.Next next = schedule.next(now);
         for (int i = 0; i < 5; i++) times[PRAYER_CARD[i]].setText(today == null ? "--:--" : today[i].toString());
-        for (int i = 0; i < 3; i++) times[EXTRA_CARD[i]].setText(extra == null ? "--:--" : extra[i].toString());
+        times[0].setText(extra == null ? "--:--" : extra[0].toString());
 
         int spot = next == null ? -1 : PRAYER_CARD[next.prayer.ordinal()];
         // Lewat Isya, yang disorot adalah Subuh besok beserta jamnya.
         if (spot >= 0) times[spot].setText(next.at.toLocalTime().toString());
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 6; i++) {
             boolean on = i == spot;
             GradientDrawable box = new GradientDrawable();
-            box.setColor(on ? GREEN : Color.rgb(30, 30, 30));
+            box.setColor(on ? GREEN : Color.argb(170, 20, 20, 20));
             box.setCornerRadius(dp(12));
             cards[i].setBackground(box);
             names[i].setTextColor(on ? Color.WHITE : Color.LTGRAY);
