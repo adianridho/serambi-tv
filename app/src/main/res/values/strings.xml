@@ -11,23 +11,12 @@
     <string name="selamat_berbuka">Selamat berbuka puasa</string>
     <string name="lokasi_belum">Lokasi belum dipilih</string>
     <string name="momen_hari_ini">Hari ini %1$s</string>
-    <string name="judul_azan">Serambi TV — Pengaturan azan</string>
     <string name="peringatan_layanan">PERINGATAN: azan otomatis mati. Tekan untuk menyalakan di Aksesibilitas</string>
-    <string name="lokasi">Lokasi: %1$s</string>
-    <string name="lokasi_kosong">Lokasi: belum dipilih</string>
     <string name="bawaan">Bawaan (KLCC)</string>
-    <string name="baris_suara">%1$s: %2$s</string>
     <string name="azan_nama">Azan %1$s</string>
     <string name="volume_azan">Volume azan</string>
-    <string name="volume_isi">Volume azan: %1$s</string>
     <string name="ikut_volume">Ikuti volume TV</string>
-    <string name="hijriah_isi">Tanggal Hijriah: %1$s</string>
-    <string name="hijriah_judul">Tanggal Hijriah hari ini</string>
-    <string name="latar_isi">Latar screensaver: %1$s</string>
-    <string name="latar_judul">Latar screensaver</string>
     <string name="video_tidak_ada">Videonya belum ada di TV</string>
-    <string name="remote_aktif">Remote HP: aktif</string>
-    <string name="remote_mati">Remote HP: mati</string>
     <string name="remote_judul">Remote HP</string>
     <string name="remote_penjelasan">Remote HP mati. Kalau diaktifkan, HP di Wi-Fi yang sama bisa mengendalikan TV dengan PIN.</string>
     <string name="remote_buka">Buka di browser HP (Wi-Fi yang sama):\n%1$s\n\nPIN: %2$s\n\nTombol arah dan OK butuh izin sekali: pilih Izinkan tombol, lalu di dialog TV centang \"Selalu izinkan\".</string>
@@ -48,8 +37,21 @@
     <string name="mengunduh">Mengunduh jadwal...</string>
     <string name="tersimpan">Jadwal tersimpan</string>
     <string name="gagal_unduh">Jadwal gagal diunduh</string>
-    <string name="simpan">Simpan</string>
-    <string name="batal">Batal</string>
+    <string name="judul_awal">Serambi TV — Pengaturan</string>
+    <string name="judul_pengaturan">Pengaturan mode %1$s</string>
+    <string name="petunjuk">Pilih baris, lalu tekan kiri atau kanan pada remote</string>
+    <string name="petunjuk_azan">Tekan OK pada baris azan untuk mendengar contoh suaranya</string>
+    <string name="mode_umum">Umum</string>
+    <string name="mode_muslim">Muslim</string>
+    <string name="mode_masjid">Masjid</string>
+    <string name="baris_mode">Pindah mode</string>
+    <string name="baris_bahasa">Bahasa</string>
+    <string name="baris_lokasi">Kota</string>
+    <string name="baris_hijriah">Tanggal Hijriah</string>
+    <string name="baris_latar">Latar</string>
+    <string name="belum_dipilih">Belum dipilih</string>
+    <string name="nyala">Aktif</string>
+    <string name="padam">Mati</string>
     <string-array name="salat">
         <item>Subuh</item>
         <item>Dzuhur</item>

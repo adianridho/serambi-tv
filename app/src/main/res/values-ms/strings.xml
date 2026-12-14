@@ -11,23 +11,12 @@
     <string name="selamat_berbuka">Selamat berbuka puasa</string>
     <string name="lokasi_belum">Lokasi belum dipilih</string>
     <string name="momen_hari_ini">Hari ini %1$s</string>
-    <string name="judul_azan">Serambi TV — Tetapan azan</string>
     <string name="peringatan_layanan">AMARAN: azan automatik dimatikan. Tekan untuk menghidupkannya di Kebolehaksesan</string>
-    <string name="lokasi">Lokasi: %1$s</string>
-    <string name="lokasi_kosong">Lokasi: belum dipilih</string>
     <string name="bawaan">Lalai (KLCC)</string>
-    <string name="baris_suara">%1$s: %2$s</string>
     <string name="azan_nama">Azan %1$s</string>
     <string name="volume_azan">Kelantangan azan</string>
-    <string name="volume_isi">Kelantangan azan: %1$s</string>
     <string name="ikut_volume">Ikut kelantangan TV</string>
-    <string name="hijriah_isi">Tarikh Hijrah: %1$s</string>
-    <string name="hijriah_judul">Tarikh Hijrah hari ini</string>
-    <string name="latar_isi">Latar screensaver: %1$s</string>
-    <string name="latar_judul">Latar screensaver</string>
     <string name="video_tidak_ada">Video belum ada pada TV</string>
-    <string name="remote_aktif">Alat kawalan telefon: hidup</string>
-    <string name="remote_mati">Alat kawalan telefon: mati</string>
     <string name="remote_judul">Alat kawalan telefon</string>
     <string name="remote_penjelasan">Alat kawalan telefon dimatikan. Jika dihidupkan, telefon pada Wi-Fi yang sama boleh mengawal TV dengan PIN.</string>
     <string name="remote_buka">Buka dalam pelayar telefon (Wi-Fi yang sama):\n%1$s\n\nPIN: %2$s\n\nButang arah dan OK perlukan kebenaran sekali: pilih Benarkan butang, kemudian tandakan \"Sentiasa benarkan\" pada dialog TV.</string>
@@ -48,8 +37,21 @@
     <string name="mengunduh">Memuat turun jadual...</string>
     <string name="tersimpan">Jadual disimpan</string>
     <string name="gagal_unduh">Jadual gagal dimuat turun</string>
-    <string name="simpan">Simpan</string>
-    <string name="batal">Batal</string>
+    <string name="judul_awal">Serambi TV — Tetapan</string>
+    <string name="judul_pengaturan">Tetapan mod %1$s</string>
+    <string name="petunjuk">Pilih baris, kemudian tekan kiri atau kanan pada alat kawalan</string>
+    <string name="petunjuk_azan">Tekan OK pada baris azan untuk mendengar contoh suaranya</string>
+    <string name="mode_umum">Umum</string>
+    <string name="mode_muslim">Muslim</string>
+    <string name="mode_masjid">Masjid</string>
+    <string name="baris_mode">Tukar mod</string>
+    <string name="baris_bahasa">Bahasa</string>
+    <string name="baris_lokasi">Bandar</string>
+    <string name="baris_hijriah">Tarikh Hijrah</string>
+    <string name="baris_latar">Latar</string>
+    <string name="belum_dipilih">Belum dipilih</string>
+    <string name="nyala">Hidup</string>
+    <string name="padam">Mati</string>
     <string-array name="salat">
         <item>Subuh</item>
         <item>Zohor</item>

@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.view.View;
+import android.view.KeyEvent;
+import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -15,12 +18,23 @@ import android.widget.TextView;
 import java.io.File;
 import java.util.List;
 
-/** Pengaturan suara azan per waktu salat. */
+/** Layar pengaturan: pilih baris, lalu kiri atau kanan untuk mengganti nilainya. */
 public class MainActivity extends Activity {
+    private static final int LATAR_LAYAR = Color.rgb(15, 42, 34);
+    private static final int ISI_BARIS = Color.rgb(22, 56, 46);
+    private static final int EMAS = Color.rgb(218, 180, 106);
+    private static final int TEKS = Color.rgb(246, 241, 228);
+    private static final String[] BAHASA = { "id", "ms", "en" };
+    private static final String[] NAMA_BAHASA = { "Indonesia", "Melayu", "English" };
+
     private MediaPlayer preview;
-    private LinearLayout box;
+    private Baris bunyi;
     private Runnable restoreVolume;
     private File root;
+    private final java.util.Map<Baris, TextView> nilai = new java.util.EnumMap<>(Baris.class);
+    private final java.util.Map<Baris, View> kotak = new java.util.EnumMap<>(Baris.class);
+    private TextView hariIni;
+    private Baris fokus;
 
     @Override protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(Bahasa.wrap(base));
@@ -30,66 +44,268 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         root = soundRoot(this);
         new File(root, "subuh").mkdirs();
-        box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER);
-        box.setBackgroundColor(Color.rgb(8, 40, 32));
-        // Tombolnya lebih banyak daripada tinggi layar, jadi bisa digulir.
-        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setBackgroundColor(Color.rgb(8, 40, 32));
-        scroll.addView(box);
-        setContentView(scroll);
-        draw(-1);
+        if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
+        draw();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        if (fokus != null) state.putString("fokus", fokus.name());
     }
 
     static File soundRoot(android.content.Context c) {
         return new File(c.getExternalFilesDir(null), "adzan");
     }
 
-    private void draw(int focused) {
-        box.removeAllViews();
-        TextView title = new TextView(this);
-        title.setText(R.string.judul_azan);
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(28);
-        title.setGravity(Gravity.CENTER);
-        box.addView(title);
-        if (!serviceOn()) {
-            Button fix = button(getString(R.string.peringatan_layanan));
+    private void draw() {
+        nilai.clear();
+        kotak.clear();
+        hariIni = null;
+        Mode mode = Mode.saved(this);
+        boolean ibadah = mode != Mode.UMUM;
+
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(48), dp(24), dp(48), dp(20));
+        TextView judul = teks(26, EMAS);
+        judul.setText(mode == null ? getString(R.string.judul_awal) : getString(R.string.judul_pengaturan, namaMode(mode)));
+        page.addView(judul);
+        TextView petunjuk = teks(13, TEKS);
+        petunjuk.setText(R.string.petunjuk);
+        petunjuk.setPadding(0, dp(2), 0, dp(10));
+        page.addView(petunjuk);
+
+        View peringatan = null;
+        if (ibadah && !serviceOn()) {
+            Button fix = new Button(this);
+            fix.setAllCaps(false);
+            fix.setText(R.string.peringatan_layanan);
             fix.setTextColor(Color.rgb(255, 196, 107));
+            fix.setId(View.generateViewId());
             fix.setOnClickListener(v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+            page.addView(fix);
+            peringatan = fix;
         }
-        Button place = button(Updater.prefs(this).getString("kabko", "").isEmpty()
-                ? getString(R.string.lokasi_kosong) : getString(R.string.lokasi, Updater.prefs(this).getString("kabko", "")));
-        place.setOnClickListener(v -> pickProvince());
-        if (focused < 0) place.requestFocus();
-        TextView today = new TextView(this);
-        today.setTextColor(Color.WHITE);
-        today.setGravity(Gravity.CENTER);
-        today.setText(todayText());
-        box.addView(today);
-        SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
-        for (Schedule.Prayer p : Schedule.Prayer.values()) {
-            File f = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
-            String name = getResources().getStringArray(R.array.salat)[p.ordinal()];
-            Button b = button(getString(R.string.baris_suara, name, f == null ? getString(R.string.bawaan) : Sounds.label(f.getName())));
-            b.setOnClickListener(v -> pick(p, name));
-            if (p.ordinal() == focused) b.requestFocus();
+
+        List<Baris> daftar = Baris.untuk(mode);
+        // Daftar panjang dibagi dua kolom; daftar pendek satu kolom di tengah.
+        boolean dua = daftar.size() > 6;
+        LinearLayout kolom = new LinearLayout(this);
+        kolom.setGravity(Gravity.CENTER_HORIZONTAL);
+        LinearLayout kiri = new LinearLayout(this), kanan = new LinearLayout(this);
+        kiri.setOrientation(LinearLayout.VERTICAL);
+        kanan.setOrientation(LinearLayout.VERTICAL);
+        if (dua) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+            lp.setMargins(0, 0, dp(12), 0);
+            kolom.addView(kiri, lp);
+            kolom.addView(kanan, new LinearLayout.LayoutParams(0, -2, 1));
+        } else {
+            kolom.addView(kiri, new LinearLayout.LayoutParams(dp(520), -2));
         }
-        Button volume = button(getString(R.string.volume_isi, Volume.label(this, Volume.saved(this))));
-        volume.setOnClickListener(v -> pickVolume());
-        if (focused == Schedule.Prayer.values().length) volume.requestFocus();
-        Button hijri = button(getString(R.string.hijriah_isi, Hijri.label(java.time.LocalDate.now(
-                Kemenag.zone(Updater.prefs(this).getString("prov", ""))), Hijri.saved(this), bulan())));
-        hijri.setOnClickListener(v -> pickHijri());
-        if (focused == Schedule.Prayer.values().length + 1) hijri.requestFocus();
-        Button latar = button(getString(R.string.latar_isi, Latar.label(this, Latar.saved(this))));
-        latar.setOnClickListener(v -> pickLatar());
-        if (focused == Schedule.Prayer.values().length + 2) latar.requestFocus();
-        Button remote = button(getString(Remote.enabled(this) ? R.string.remote_aktif : R.string.remote_mati));
-        remote.setOnClickListener(v -> pickRemote());
-        if (focused == Schedule.Prayer.values().length + 3) remote.requestFocus();
+        page.addView(kolom);
+        int separuh = dua ? (daftar.size() + 1) / 2 : daftar.size();
+        for (int i = 0; i < daftar.size(); i++) (i < separuh ? kiri : kanan).addView(baris(daftar.get(i)));
+
+        // Kiri dan kanan dipakai untuk nilai, jadi atas dan bawah melewati semua baris berurutan.
+        for (int i = 0; i < daftar.size(); i++) {
+            View v = kotak.get(daftar.get(i));
+            View atas = i > 0 ? kotak.get(daftar.get(i - 1)) : peringatan;
+            if (atas != null) v.setNextFocusUpId(atas.getId());
+            v.setNextFocusDownId(i + 1 < daftar.size() ? kotak.get(daftar.get(i + 1)).getId() : v.getId());
+        }
+        if (peringatan != null) peringatan.setNextFocusDownId(kotak.get(daftar.get(0)).getId());
+
+        if (ibadah) {
+            TextView contoh = teks(12, Color.LTGRAY);
+            contoh.setText(R.string.petunjuk_azan);
+            contoh.setGravity(Gravity.CENTER);
+            contoh.setPadding(0, dp(10), 0, 0);
+            page.addView(contoh);
+            hariIni = teks(12, Color.LTGRAY);
+            hariIni.setGravity(Gravity.CENTER);
+            hariIni.setPadding(0, dp(6), 0, 0);
+            page.addView(hariIni);
+        }
+
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(LATAR_LAYAR);
+        scroll.addView(page);
+        setContentView(scroll);
+        segar();
+        View awal = fokus == null ? null : kotak.get(fokus);
+        if (awal == null) awal = kotak.get(daftar.get(0));
+        awal.requestFocus();
+    }
+
+    private View baris(Baris b) {
+        LinearLayout v = new LinearLayout(this);
+        v.setId(View.generateViewId());
+        v.setFocusable(true);
+        v.setClickable(true);
+        v.setGravity(Gravity.CENTER_VERTICAL);
+        v.setPadding(dp(14), dp(6), dp(14), dp(6));
+        v.setMinimumHeight(dp(40));
+        TextView label = teks(15, TEKS), isi = teks(15, TEKS);
+        label.setText(label(b));
+        isi.setGravity(Gravity.END);
+        isi.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        v.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+        v.addView(isi);
+        isi.setMaxWidth(dp(230));
+        sorot(v, false);
+        v.setOnFocusChangeListener((view, ada) -> {
+            sorot(v, ada);
+            if (ada) fokus = b;
+            // Contoh bunyi berhenti saat barisnya ditinggalkan.
+            else if (bunyi == b) stop();
+        });
+        v.setOnKeyListener((view, kode, e) -> {
+            if (kode != KeyEvent.KEYCODE_DPAD_LEFT && kode != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+            if (e.getAction() == KeyEvent.ACTION_DOWN) ganti(b, kode == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1);
+            return true;
+        });
+        v.setOnClickListener(view -> tekan(b));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(3), 0, dp(3));
+        v.setLayoutParams(lp);
+        nilai.put(b, isi);
+        kotak.put(b, v);
+        return v;
+    }
+
+    private void sorot(LinearLayout v, boolean ada) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(ada ? EMAS : ISI_BARIS);
+        g.setStroke(dp(1), EMAS);
+        g.setCornerRadius(dp(10));
+        v.setBackground(g);
+        for (int i = 0; i < v.getChildCount(); i++) ((TextView) v.getChildAt(i)).setTextColor(ada ? LATAR_LAYAR : TEKS);
+    }
+
+    private TextView teks(int size, int color) {
+        TextView t = new TextView(this);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        return t;
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private String namaMode(Mode m) {
+        return getString(m == Mode.UMUM ? R.string.mode_umum : m == Mode.MUSLIM ? R.string.mode_muslim : R.string.mode_masjid);
+    }
+
+    private static Schedule.Prayer salat(Baris b) {
+        return b.compareTo(Baris.AZAN_SUBUH) < 0 || b.compareTo(Baris.AZAN_ISYA) > 0
+                ? null : Schedule.Prayer.values()[b.ordinal() - Baris.AZAN_SUBUH.ordinal()];
+    }
+
+    private String label(Baris b) {
+        Schedule.Prayer p = salat(b);
+        if (p != null) return getString(R.string.azan_nama, getResources().getStringArray(R.array.salat)[p.ordinal()]);
+        switch (b) {
+            case MODE: return getString(R.string.baris_mode);
+            case BAHASA: return getString(R.string.baris_bahasa);
+            case LOKASI: return getString(R.string.baris_lokasi);
+            case VOLUME: return getString(R.string.volume_azan);
+            case HIJRIAH: return getString(R.string.baris_hijriah);
+            case LATAR: return getString(R.string.baris_latar);
+            default: return getString(R.string.remote_judul);
+        }
+    }
+
+    private String isi(Baris b) {
+        Schedule.Prayer p = salat(b);
+        if (p != null) {
+            File f = Sounds.choose(root, p, Updater.prefs(this).getString("suara_" + p, ""));
+            return panah(f == null ? getString(R.string.bawaan) : Sounds.label(f.getName()));
+        }
+        switch (b) {
+            case MODE: {
+                Mode m = Mode.saved(this);
+                return m == null ? getString(R.string.belum_dipilih) : namaMode(m);
+            }
+            case BAHASA: return panah(NAMA_BAHASA[java.util.Arrays.asList(BAHASA).indexOf(Bahasa.kode(this))]);
+            case LOKASI: {
+                String kota = Updater.prefs(this).getString("kabko", "");
+                return kota.isEmpty() ? getString(R.string.belum_dipilih) : kota;
+            }
+            case VOLUME: return panah(Volume.label(this, Volume.saved(this)));
+            case HIJRIAH: return panah(Hijri.label(hariIniDiKota(), Hijri.saved(this), bulan()));
+            case LATAR: return panah(Latar.label(this, Latar.saved(this)));
+            default: return getString(Remote.enabled(this) ? R.string.nyala : R.string.padam);
+        }
+    }
+
+    private static String panah(String s) {
+        return "\u25c0  " + s + "  \u25b6";
+    }
+
+    private java.time.LocalDate hariIniDiKota() {
+        return java.time.LocalDate.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
+    }
+
+    private void segar() {
+        for (java.util.Map.Entry<Baris, TextView> e : nilai.entrySet()) e.getValue().setText(isi(e.getKey()));
+        if (hariIni != null) hariIni.setText(todayText());
+    }
+
+    private void ganti(Baris b, int arah) {
+        SharedPreferences prefs = Updater.prefs(this);
+        Schedule.Prayer p = salat(b);
+        if (p != null) {
+            File dir = Sounds.dir(root, p);
+            List<String> pilihan = new java.util.ArrayList<>();
+            pilihan.add(Sounds.BUILT_IN);
+            pilihan.addAll(Sounds.list(dir));
+            File kini = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
+            int i = Baris.geser(kini == null ? 0 : pilihan.indexOf(kini.getName()), arah, pilihan.size());
+            prefs.edit().putString("suara_" + p, pilihan.get(i)).apply();
+            play(i == 0 ? null : new File(dir, pilihan.get(i)));
+            bunyi = b;
+        } else if (b == Baris.BAHASA) {
+            int i = Baris.geser(java.util.Arrays.asList(BAHASA).indexOf(Bahasa.kode(this)), arah, BAHASA.length);
+            prefs.edit().putString("bahasa", BAHASA[i]).commit();
+            recreate();
+            return;
+        } else if (b == Baris.VOLUME) {
+            int i = 0;
+            while (i < Volume.CHOICES.length - 1 && Volume.CHOICES[i] != Volume.saved(this)) i++;
+            int baru = Volume.CHOICES[Baris.geser(i, arah, Volume.CHOICES.length)];
+            prefs.edit().putInt("volume", baru).apply();
+            // Contoh bunyi pada volume yang dipilih.
+            play(null);
+            restoreVolume = Volume.apply(this, baru);
+            bunyi = b;
+        } else if (b == Baris.HIJRIAH) {
+            int i = Baris.geser(Hijri.saved(this) + 2, arah, Hijri.CORRECTIONS.length);
+            prefs.edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
+        } else if (b == Baris.LATAR) {
+            // Hanya latar yang berkasnya ada di TV.
+            List<String> ada = new java.util.ArrayList<>();
+            for (String id : Latar.IDS) if ("foto".equals(id) || Latar.video(this, id) != null) ada.add(id);
+            if (ada.size() == 1) toast(getString(R.string.video_tidak_ada));
+            prefs.edit().putString("latar", ada.get(Baris.geser(Math.max(0, ada.indexOf(Latar.saved(this))), arah, ada.size()))).apply();
+        }
+        segar();
+    }
+
+    private void tekan(Baris b) {
+        if (b == Baris.LOKASI) pickProvince();
+        else if (b == Baris.REMOTE) pickRemote();
+        else if (salat(b) != null) {
+            // OK: dengarkan contoh, tekan lagi untuk berhenti.
+            if (bunyi == b) stop();
+            else {
+                Schedule.Prayer p = salat(b);
+                play(Sounds.choose(root, p, Updater.prefs(this).getString("suara_" + p, "")));
+                bunyi = b;
+            }
+        } else if (b != Baris.MODE) ganti(b, 1);
     }
 
     private boolean serviceOn() {
@@ -101,22 +317,12 @@ public class MainActivity extends Activity {
     // Kembali dari Aksesibilitas: peringatan digambar ulang.
     @Override protected void onRestart() {
         super.onRestart();
-        draw(-1);
-    }
-
-    private Button button(String text) {
-        Button b = new Button(this);
-        b.setAllCaps(false);
-        b.setText(text);
-        box.addView(b, new LinearLayout.LayoutParams(
-                (int) (520 * getResources().getDisplayMetrics().density),
-                LinearLayout.LayoutParams.WRAP_CONTENT));
-        return b;
+        draw();
     }
 
     private String todayText() {
         String prov = Updater.prefs(this).getString("prov", "");
-        String day = java.time.LocalDate.now(Kemenag.zone(prov)).toString();
+        String day = hariIniDiKota().toString();
         for (String line : Updater.read(this).split("\n")) {
             String[] f = line.split(",");
             if (f.length >= 6 && f[0].equals(day)) {
@@ -127,11 +333,11 @@ public class MainActivity extends Activity {
         return getString(prov.isEmpty() ? R.string.pilih_lokasi : R.string.jadwal_belum);
     }
 
-    private interface Fetch { List<Kemenag.Item> run() throws Exception; }
-
     private String[] bulan() {
         return getResources().getStringArray(R.array.bulan_hijriah);
     }
+
+    private interface Fetch { List<Kemenag.Item> run() throws Exception; }
 
     private void choose(String title, Fetch fetch, java.util.function.Consumer<Kemenag.Item> then) {
         new Thread(() -> {
@@ -158,12 +364,12 @@ public class MainActivity extends Activity {
     private void save(String prov, String city) {
         Updater.prefs(this).edit().putString("prov", prov).putString("kabko", city).commit();
         Updater.file(this).delete();
-        draw(-1);
+        segar();
         toast(getString(R.string.mengunduh));
         new Thread(() -> {
             boolean ok = Updater.update(getApplicationContext());
             runOnUiThread(() -> {
-                draw(-1);
+                segar();
                 toast(getString(ok ? R.string.tersimpan : R.string.gagal_unduh));
             });
         }).start();
@@ -171,80 +377,6 @@ public class MainActivity extends Activity {
 
     private void toast(String text) {
         android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show();
-    }
-
-    private void pick(Schedule.Prayer p, String name) {
-        SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
-        File dir = Sounds.dir(root, p);
-        List<String> files = Sounds.list(dir);
-        String[] labels = new String[files.size() + 1];
-        labels[0] = getString(R.string.bawaan);
-        for (int i = 0; i < files.size(); i++) labels[i + 1] = Sounds.label(files.get(i));
-        File now = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
-        final int[] sel = { now == null ? 0 : files.indexOf(now.getName()) + 1 };
-
-        new AlertDialog.Builder(this)
-                .setTitle(getString(R.string.azan_nama, name))
-                .setSingleChoiceItems(labels, sel[0], (d, i) -> {
-                    sel[0] = i;
-                    play(i == 0 ? null : new File(dir, files.get(i - 1)));
-                })
-                .setPositiveButton(R.string.simpan, (d, w) -> prefs.edit().putString("suara_" + p,
-                        sel[0] == 0 ? Sounds.BUILT_IN : files.get(sel[0] - 1)).apply())
-                .setNegativeButton(R.string.batal, null)
-                .setOnDismissListener(d -> { stop(); draw(p.ordinal()); })
-                .show();
-    }
-
-    private void pickVolume() {
-        String[] labels = new String[Volume.CHOICES.length];
-        int current = 0;
-        for (int i = 0; i < labels.length; i++) {
-            labels[i] = Volume.label(this, Volume.CHOICES[i]);
-            if (Volume.CHOICES[i] == Volume.saved(this)) current = i;
-        }
-        final int[] sel = { current };
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.volume_azan)
-                .setSingleChoiceItems(labels, current, (d, i) -> {
-                    sel[0] = i;
-                    // Contoh bunyi pada volume yang dipilih.
-                    play(null);
-                    restoreVolume = Volume.apply(this, Volume.CHOICES[i]);
-                })
-                .setPositiveButton(R.string.simpan, (d, w) ->
-                        Updater.prefs(this).edit().putInt("volume", Volume.CHOICES[sel[0]]).apply())
-                .setNegativeButton(R.string.batal, null)
-                .setOnDismissListener(d -> { stop(); draw(Schedule.Prayer.values().length); })
-                .show();
-    }
-
-    private void pickHijri() {
-        java.time.LocalDate today = java.time.LocalDate.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
-        String[] labels = new String[Hijri.CORRECTIONS.length];
-        for (int i = 0; i < labels.length; i++) labels[i] = Hijri.label(today, Hijri.CORRECTIONS[i], bulan());
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.hijriah_judul)
-                .setSingleChoiceItems(labels, Hijri.saved(this) + 2, (d, i) -> {
-                    Updater.prefs(this).edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
-                    d.dismiss();
-                })
-                .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 1))
-                .show();
-    }
-
-    private void pickLatar() {
-        int current = java.util.Arrays.asList(Latar.IDS).indexOf(Latar.saved(this));
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.latar_judul)
-                .setSingleChoiceItems(R.array.latar_pilihan, Math.max(0, current), (d, i) -> {
-                    String id = Latar.IDS[i];
-                    if (i > 0 && Latar.video(this, id) == null) toast(getString(R.string.video_tidak_ada));
-                    else Updater.prefs(this).edit().putString("latar", id).apply();
-                    d.dismiss();
-                })
-                .setOnDismissListener(d -> draw(Schedule.Prayer.values().length + 2))
-                .show();
     }
 
     private void pickRemote() {
@@ -257,7 +389,7 @@ public class MainActivity extends Activity {
                 .setMessage(message)
                 .setPositiveButton(on ? R.string.matikan : R.string.aktifkan, (d, i) -> {
                     Updater.prefs(this).edit().putBoolean("remote", !on).commit();
-                    draw(Schedule.Prayer.values().length + 3);
+                    segar();
                     if (!on) pickRemote();
                 })
                 .setNegativeButton(R.string.tutup, null);
@@ -281,6 +413,7 @@ public class MainActivity extends Activity {
     private void stop() {
         if (preview != null) preview.release();
         preview = null;
+        bunyi = null;
         if (restoreVolume != null) restoreVolume.run();
         restoreVolume = null;
     }
