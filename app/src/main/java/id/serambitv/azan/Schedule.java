@@ -35,6 +35,36 @@ public final class Schedule {
         return s;
     }
 
+    public static final class Next {
+        public final Prayer prayer;
+        public final LocalDateTime at;
+        Next(Prayer prayer, LocalDateTime at) { this.prayer = prayer; this.at = at; }
+    }
+
+    /** Waktu salat hari itu, atau null bila belum terunduh. */
+    public LocalTime[] times(LocalDate day) {
+        return days.get(day);
+    }
+
+    /** Salat berikutnya, hari ini atau besok. */
+    public Next next(LocalDateTime now) {
+        for (int d = 0; d < 2; d++) {
+            LocalDate day = now.toLocalDate().plusDays(d);
+            LocalTime[] t = days.get(day);
+            if (t == null) continue;
+            for (Prayer p : Prayer.values()) {
+                LocalDateTime at = day.atTime(t[p.ordinal()]);
+                if (at.isAfter(now)) return new Next(p, at);
+            }
+        }
+        return null;
+    }
+
+    static String countdown(Duration left) {
+        long minutes = Math.max(1, (left.getSeconds() + 59) / 60);
+        return (minutes >= 60 ? minutes / 60 + " jam " : "") + minutes % 60 + " menit";
+    }
+
     /** Salat yang waktunya baru masuk (kurang dari 60 detik) dan belum dipanggil. */
     public Due due(LocalDateTime now, String lastKey) {
         LocalTime[] t = days.get(now.toLocalDate());

@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
     private void draw(int focused) {
         box.removeAllViews();
         TextView title = new TextView(this);
-        title.setText("Serambi TV — Suara azan");
+        title.setText("Serambi TV — Pengaturan azan");
         title.setTextColor(Color.WHITE);
         title.setTextSize(28);
         title.setGravity(Gravity.CENTER);
