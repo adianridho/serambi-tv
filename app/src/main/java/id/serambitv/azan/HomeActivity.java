@@ -90,20 +90,25 @@ public class HomeActivity extends Activity {
         String prov = Updater.prefs(this).getString("prov", "");
         LocalDateTime now = LocalDateTime.now(Kemenag.zone(prov));
         Locale id = new Locale("id", "ID");
-        clock.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
-        date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", id)));
+        set(clock, now.format(DateTimeFormatter.ofPattern("HH:mm")));
+        set(date, now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", id)));
         Schedule s = Schedule.parse(Updater.read(this));
         LocalTime[] t = s.times(now.toLocalDate());
         Schedule.Next n = s.next(now);
         if (t == null || n == null) {
-            next.setText("Jadwal salat belum ada");
-            times.setText("Buka Azan & lokasi untuk memilih kota");
+            set(next, "Jadwal salat belum ada");
+            set(times, "Buka Azan & lokasi untuk memilih kota");
             return;
         }
-        next.setText(name(n.prayer) + " " + n.at.toLocalTime() + " · " + Schedule.countdown(Duration.between(now, n.at)) + " lagi");
+        set(next, name(n.prayer) + " " + n.at.toLocalTime() + " · " + Schedule.countdown(Duration.between(now, n.at)) + " lagi");
         StringBuilder line = new StringBuilder();
         for (Schedule.Prayer p : Schedule.Prayer.values()) line.append("   ").append(name(p)).append(' ').append(t[p.ordinal()]);
-        times.setText(Updater.prefs(this).getString("kabko", "") + "\n" + line.toString().trim());
+        set(times, Updater.prefs(this).getString("kabko", "") + "\n" + line.toString().trim());
+    }
+
+    // Teks hanya diganti bila berubah, supaya layar tidak digambar ulang tiap detik.
+    private static void set(TextView view, String text) {
+        if (!text.contentEquals(view.getText())) view.setText(text);
     }
 
     private static String name(Schedule.Prayer p) {
