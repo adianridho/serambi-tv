@@ -17,6 +17,7 @@ Serambi TV mengubah Android TV atau Google TV menjadi beranda yang tenang dengan
 - Remote lewat browser HP, untuk saat remote TV hilang
 - Debloat dengan rencana ditampilkan dulu; aplikasi bawaan hanya dimatikan, tidak dihapus
 - **Kembalikan seperti semula** langsung dari TV
+- Ralat jadwal dan versi baru ditarik sendiri oleh TV dari GitHub; aplikasi baru dipasang hanya setelah Anda setuju (TV meminta sekali izin memasang dari Serambi TV)
 - Tampilan bahasa Indonesia, Melayu, dan Inggris
 
 ## Pemasangan

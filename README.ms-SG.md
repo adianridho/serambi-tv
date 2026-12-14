@@ -17,6 +17,7 @@ Serambi TV menjadikan Android TV atau Google TV sebagai skrin utama yang tenang 
 - Alat kawalan jauh melalui pelayar telefon, jika alat kawalan TV hilang
 - Nyahkembung (debloat) dengan rancangan dipaparkan dahulu; aplikasi asal hanya dimatikan, tidak dibuang
 - **Kembalikan seperti asal** terus dari TV
+- Pembetulan waktu solat dan versi baharu ditarik sendiri oleh TV daripada GitHub; aplikasi hanya dikemas kini selepas anda bersetuju (TV meminta sekali kebenaran memasang daripada Serambi TV)
 - Paparan dalam bahasa Melayu, Indonesia dan Inggeris
 
 ## Pemasangan

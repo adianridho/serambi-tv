@@ -17,6 +17,7 @@ Serambi TV turns an Android TV or Google TV into a calm home screen that plays t
 - Phone web remote, for when the TV remote is lost
 - Debloat with the plan shown first; system apps are disabled, never removed
 - **Restore** everything from the TV itself
+- Schedule corrections and new versions are pulled from GitHub by the TV itself; an app update installs only after you agree (the TV asks once to allow installs from Serambi TV)
 - Screens in Indonesian, Malay and English
 
 ## Install
