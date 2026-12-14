@@ -22,6 +22,10 @@ kosong dan 900000. `uninstall.ps1` tidak mengembalikan keduanya.
 ## Keterbatasan
 - Remote web tidak bisa menyalakan TV: saat standby TV lepas dari jaringan. Pakai tombol fisik.
 - Remote web tidak terenkripsi (HTTP). Matikan bila tidak dipakai.
+- Tombol arah, OK, ketik teks, dan Daya di remote web butuh debugging (ADB) menyala. Saat ADB
+  dimatikan, remote tidak bisa dipakai sebagai pengganti remote (dicoba di TV, 14 Desember).
+  Setelah ADB dinyalakan lagi, tombol arah kembali jalan tanpa izin ulang. Azan dan
+  screensaver tidak bergantung pada ADB.
 - Azan hanya berbunyi saat TV menyala.
 - Tabel Hijriah Kemenag berlaku sampai awal 2028, setelah itu memakai Umm al-Qura.
 - Layanan azan mati bila aplikasinya dihentikan paksa. Pengaturan azan menampilkan peringatan.
