@@ -205,6 +205,17 @@ final class Remote implements RemoteServer.Actions {
     }
 
     private String launch(String id) {
+        if (id.equals("input")) {
+            // Daftar input milik beranda Serambi TV (HDMI, AV).
+            try {
+                service.startActivity(new Intent("com.android.tv.action.VIEW_INPUTS")
+                        .setClassName("id.serambi.tvhome", "com.gathin.tvhome.MainActivity")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return null;
+            } catch (android.content.ActivityNotFoundException e) {
+                return "Beranda Serambi TV belum terpasang";
+            }
+        }
         String pkg = id.equals("youtube") ? "com.google.android.youtube.tv"
                 : id.equals("netflix") ? "com.netflix.ninja"
                 : id.equals("vidio") ? "com.vidio.android.tv" : null;

@@ -15,6 +15,8 @@ button:active{background:#2e7d5b}
 input{height:52px;width:100%;padding:0 14px;text-align:center}
 .r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
 .pad button{height:76px;font-size:26px}
+.four{grid-template-columns:repeat(4,1fr)}
+.four button{font-size:15px}
 .ok{background:#2e7d5b}
 #msg{min-height:22px;color:#ffc46b;font-size:14px;margin:6px 0}
 [hidden]{display:none}
@@ -28,7 +30,7 @@ input{height:52px;width:100%;padding:0 14px;text-align:center}
   <p><button style="width:100%">Sambungkan</button></p>
 </form>
 <div id="remote" hidden>
-  <div class="r"><button data-k="power">&#9211; Daya</button><button data-k="mute">Senyap</button><button data-k="settings">Setelan</button></div>
+  <div class="r four"><button data-k="power">&#9211; Daya</button><button data-a="input">Input</button><button data-k="mute">Senyap</button><button data-k="settings">Setelan</button></div>
   <div class="r pad">
     <span></span><button data-k="up">&#9650;</button><span></span>
     <button data-k="left">&#9664;</button><button data-k="ok" class="ok">OK</button><button data-k="right">&#9654;</button>
