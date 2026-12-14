@@ -51,6 +51,11 @@ public class MainActivity extends Activity {
         title.setTextSize(28);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
+        if (!serviceOn()) {
+            Button fix = button("PERINGATAN: azan otomatis mati. Tekan untuk menyalakan di Aksesibilitas");
+            fix.setTextColor(Color.rgb(255, 196, 107));
+            fix.setOnClickListener(v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        }
         Button place = button(Updater.prefs(this).getString("kabko", "").isEmpty()
                 ? "Lokasi: belum dipilih" : "Lokasi: " + Updater.prefs(this).getString("kabko", ""));
         place.setOnClickListener(v -> pickProvince());
@@ -63,7 +68,7 @@ public class MainActivity extends Activity {
         SharedPreferences prefs = getSharedPreferences("azan", MODE_PRIVATE);
         for (Schedule.Prayer p : Schedule.Prayer.values()) {
             File f = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
-            String name = p.name().charAt(0) + p.name().substring(1).toLowerCase();
+            String name = p.name().charAt(0) + p.name().substring(1).toLowerCase(java.util.Locale.ROOT);
             Button b = button(name + ": " + (f == null ? "Bawaan (KLCC)" : Sounds.label(f.getName())));
             b.setOnClickListener(v -> pick(p, name));
             if (p.ordinal() == focused) b.requestFocus();
@@ -81,6 +86,18 @@ public class MainActivity extends Activity {
         Button remote = button("Remote HP: " + (Remote.enabled(this) ? "aktif" : "mati"));
         remote.setOnClickListener(v -> pickRemote());
         if (focused == Schedule.Prayer.values().length + 3) remote.requestFocus();
+    }
+
+    private boolean serviceOn() {
+        String on = android.provider.Settings.Secure.getString(getContentResolver(),
+                android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return on != null && on.contains(getPackageName() + "/");
+    }
+
+    // Kembali dari Aksesibilitas: peringatan digambar ulang.
+    @Override protected void onRestart() {
+        super.onRestart();
+        draw(-1);
     }
 
     private Button button(String text) {

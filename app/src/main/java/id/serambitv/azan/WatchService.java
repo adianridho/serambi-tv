@@ -41,10 +41,14 @@ public class WatchService extends AccessibilityService {
         @Override public void onReceive(Context c, Intent i) {
             String p = i.getStringExtra("prayer");
             // "ramadan" untuk mencoba tampilan Ramadan di luar bulannya.
+            // Nama yang salah akan menjatuhkan aplikasi, dan layanan azan ikut mati.
+            if (p != null && !p.matches("SUBUH|DZUHUR|ASHAR|MAGHRIB|ISYA|IMSAK")) return;
             show(p == null ? "DZUHUR" : p, i.getBooleanExtra("ramadan", false));
         }
     };
 
+    // Di bawah Android 13 tidak ada bendera exported; penerima ini sudah dibatasi izin DUMP.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     @Override protected void onServiceConnected() {
         // Perbarui jadwal setiap kali TV tersambung ke internet.
         network = new android.net.ConnectivityManager.NetworkCallback() {

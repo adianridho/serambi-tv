@@ -69,7 +69,7 @@ public class JadwalDream extends DreamService {
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
-                clock = text(page, 130, Color.WHITE, 400);
+        clock = text(page, 130, Color.WHITE, 400);
         date = text(page, 20, Color.LTGRAY, 300);
 
         LinearLayout row = new LinearLayout(this);

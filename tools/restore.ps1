@@ -1,4 +1,6 @@
 param([Parameter(Mandatory)][string]$Ip)
+# adb dari Android SDK bila belum ada di PATH.
+if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
 adb connect $s | Out-Null
 $catatan = Join-Path $PSScriptRoot "dimatikan-$Ip.txt"

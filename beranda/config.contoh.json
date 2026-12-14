@@ -1,0 +1,24 @@
+{
+    "columns":  5,
+    "dock_apps":  [
+                      "com.google.android.youtube.tv",
+                      "com.netflix.ninja",
+                      "com.vidio.android.tv",
+                      "com.rctiplus.atv",
+                      "com.fifa.plus.android"
+                  ],
+    "greeting_name":  "JAKARTAAA!!!",
+    "live_tv_package":  "com.android.tv",
+    "hidden_apps":  [
+                        "com.android.tv",
+                        "com.mitv.livetv.ci_mediatek"
+                    ],
+    "app_keys":  [
+                     "190:com.google.android.youtube.tv"
+                 ],
+    "settings_key_keycodes":  [
+                                  176
+                              ],
+    "locale":  "id",
+    "clock_format":  "24"
+}

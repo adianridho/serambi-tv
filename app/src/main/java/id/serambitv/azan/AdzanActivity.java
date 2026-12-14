@@ -28,7 +28,7 @@ public class AdzanActivity extends Activity {
         v.setTextColor(Color.WHITE);
         v.setTextSize(48);
         String name = getIntent().getStringExtra("prayer");
-        String title = "Waktu " + (name == null ? "salat" : name.charAt(0) + name.substring(1).toLowerCase());
+        String title = "Waktu " + (name == null ? "salat" : name.charAt(0) + name.substring(1).toLowerCase(java.util.Locale.ROOT));
         boolean imsak = "IMSAK".equals(name);
         if (imsak) title += "\nSelesaikan sahur";
         else if ("MAGHRIB".equals(name) && getIntent().getBooleanExtra("ramadan", false)) title = "Selamat berbuka puasa\n" + title;
@@ -62,6 +62,17 @@ public class AdzanActivity extends Activity {
         restoreVolume = Volume.apply(this, Volume.saved(this));
         player.setOnCompletionListener(p -> finish());
         player.start();
+    }
+
+    // Tombol Home: azan dihentikan, tidak terus berbunyi di belakang.
+    @Override protected void onUserLeaveHint() {
+        finish();
+    }
+
+    // TV dimatikan selagi azan.
+    @Override protected void onStop() {
+        super.onStop();
+        if (!((android.os.PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) finish();
     }
 
     @Override protected void onDestroy() {

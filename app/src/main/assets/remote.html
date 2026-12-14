@@ -69,20 +69,22 @@ $('type').onsubmit=function(e){
   e.preventDefault();
   post('/text',$('text').value).then(function(t){if(t){$('text').value=''}});
 };
-var timer;
-function stop(){clearTimeout(timer)}
+// Nomor tekanan: ulangan dari tekanan lama berhenti sendiri.
+var press=0;
 document.querySelectorAll('[data-k],[data-a]').forEach(function(b){
   if(b.dataset.a){b.onclick=function(){post('/app',b.dataset.a)};return}
   // Ditahan: arah dan volume berulang.
   var repeat=/^(up|down|left|right|volup|voldown|del)$/.test(b.dataset.k);
   b.onpointerdown=function(){
+    // TV tidak bisa dinyalakan lagi dari HP, jadi daya ditanya dulu.
+    if(b.dataset.k=='power'){if(confirm('Matikan TV? Menyalakannya lagi harus lewat tombol di TV.'))post('/key','power');return}
+    var mine=++press;
     var send=function(wait){post('/key',b.dataset.k).then(function(t){
-      if(repeat&&t&&held)timer=setTimeout(function(){send(120)},wait)})};
-    held=true;send(400);
+      if(repeat&&t&&mine==press)setTimeout(function(){if(mine==press)send(120)},wait)})};
+    send(400);
   };
-  b.onpointerup=b.onpointerleave=b.onpointercancel=function(){held=false;stop()};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=function(){press++};
 });
-var held=false;
 show(!!token);
 </script>
 </body>

@@ -15,7 +15,7 @@
         </intent>
     </queries>
 
-    <application android:label="Serambi TV" android:banner="@drawable/banner">
+    <application android:allowBackup="false" android:label="Serambi TV" android:banner="@drawable/banner">
 
         <activity
             android:name=".MainActivity"

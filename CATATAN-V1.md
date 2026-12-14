@@ -1,0 +1,38 @@
+# Serambi TV versi 1.0 (14 Desember 2026)
+
+## Isi
+- Azan otomatis sesuai jadwal Bimas Islam, suara bisa dipilih per waktu salat, volume bisa diatur.
+- Pengingat imsak dan ucapan berbuka saat Ramadan.
+- Screensaver: jam, tanggal Masehi dan Hijriah, jadwal, hitung mundur salat dan momen Islam, foto masjid.
+- Beranda (folder `beranda`): sapaan, jam, tanggal Masehi dan Hijriah.
+- Remote web ber-PIN di `http://<IP-TV>:8787` (diaktifkan lewat Pengaturan azan, Remote HP).
+- Debloat yang bisa dikembalikan (`tools/debloat.ps1`, `tools/restore.ps1`).
+
+## Pasang
+1. `.\gradlew.bat assembleDebug`, lalu `tools\install.ps1 -Ip <IP-TV>`.
+2. Beranda: `cd beranda; .\gradlew.bat assembleRelease`, pasang APK-nya dengan `adb install -r`.
+   Contoh setelan ada di `beranda/config.contoh.json`, ditaruh di
+   `/sdcard/Android/data/id.serambi.tvhome/files/config.json`.
+3. Suara azan sendiri: `tools\suara.ps1 -Ip <IP-TV> -Folder <folder mp3>`.
+
+Di TV kantor juga diubah manual: format jam 24 (`settings put system time_12_24 24`) dan
+screensaver setelah 5 menit (`settings put system screen_off_timeout 300000`). Nilai awalnya
+kosong dan 900000. `uninstall.ps1` tidak mengembalikan keduanya.
+
+## Keterbatasan
+- Remote web tidak bisa menyalakan TV: saat standby TV lepas dari jaringan. Pakai tombol fisik.
+- Remote web tidak terenkripsi (HTTP). Matikan bila tidak dipakai.
+- Azan hanya berbunyi saat TV menyala.
+- Tabel Hijriah Kemenag berlaku sampai awal 2028, setelah itu memakai Umm al-Qura.
+- Layanan azan mati bila aplikasinya dihentikan paksa. Pengaturan azan menampilkan peringatan.
+
+## Belum diuji
+- Azan pada jam salat sebenarnya.
+- Setelah TV dicabut dari listrik atau dimulai ulang (termasuk tombol arah remote web,
+  yang butuh debugging jaringan tetap aktif).
+- Ketik teks dari remote web ke kolom isian.
+- Pengingat Ramadan pada bulannya.
+- Video latar (belum terunduh).
+
+## Belum dibuat
+Mode masjid, jadwal Malaysia/Singapura/Brunei, skill Claude, dan publikasi ke GitHub.

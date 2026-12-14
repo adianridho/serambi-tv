@@ -72,7 +72,7 @@ final class Remote implements RemoteServer.Actions {
         SharedPreferences p = Updater.prefs(c);
         String pin = p.getString("remotePin", null);
         if (pin == null) {
-            pin = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+            pin = String.format(java.util.Locale.ROOT, "%06d", new SecureRandom().nextInt(1_000_000));
             p.edit().putString("remotePin", pin).commit();
         }
         return pin;
@@ -166,8 +166,9 @@ final class Remote implements RemoteServer.Actions {
             case "app":
                 return launch(value);
             case "text":
-                if (value.isEmpty() || value.length() > 200) return "Teks kosong atau terlalu panjang";
-                return inject("t " + Base64.encodeToString(value.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))
+                String typed = RemoteKeys.cleanText(value);
+                if (typed == null) return "Hanya huruf, angka, dan tanda baca biasa (maksimal 200)";
+                return inject("t " + Base64.encodeToString(typed.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))
                         ? null : NEEDS;
             default:
                 Integer code = RemoteKeys.code(value);

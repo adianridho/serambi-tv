@@ -1,5 +1,7 @@
 # Ganti foto latar screensaver dengan foto sendiri. Tanpa -Folder: kembali ke foto bawaan.
 param([Parameter(Mandatory)][string]$Ip, [string]$Folder)
+# adb dari Android SDK bila belum ada di PATH.
+if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
 $tujuan = "/sdcard/Android/data/id.serambitv.azan/files/latar"
 adb connect $s | Out-Null

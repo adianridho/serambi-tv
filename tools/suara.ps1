@@ -1,4 +1,6 @@
 param([Parameter(Mandatory)][string]$Ip, [Parameter(Mandatory)][string]$Folder, [string]$Subuh = "Khusus Subuh")
+# adb dari Android SDK bila belum ada di PATH.
+if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
 $tujuan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
 adb connect $s | Out-Null

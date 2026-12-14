@@ -1,5 +1,7 @@
 # Unduh video latar CC0 dari Wikimedia Commons, lalu kirim ke TV. Video tidak ikut di repo karena besar.
 param([Parameter(Mandatory)][string]$Ip)
+# adb dari Android SDK bila belum ada di PATH.
+if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 $s = "${Ip}:5555"

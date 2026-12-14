@@ -4,4 +4,6 @@ app/build/
 local.properties
 tools/nilai-awal-*.txt
 tools/dimatikan-*.txt
+tools/screensaver-*.txt
+rilis/
 launcher/

@@ -56,6 +56,12 @@ public class RemoteTest {
         assertNull(RemoteKeys.code("rm -rf"));
     }
 
+    @Test public void teksHanyaYangBisaDiketik() {
+        assertEquals("halo 'kata'", RemoteKeys.cleanText("halo \u2018kata\u2019"));
+        assertNull(RemoteKeys.cleanText("hai \uD83D\uDE00"));
+        assertNull(RemoteKeys.cleanText(""));
+    }
+
     private static String[] call(int port, String method, String path, String body, String token) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL("http://127.0.0.1:" + port + path).openConnection();
         c.setRequestMethod(method);
