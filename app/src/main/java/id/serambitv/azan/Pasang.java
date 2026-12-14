@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
@@ -79,6 +80,11 @@ final class Pasang {
         }
     }
 
+    /** Sistem menambahkan status ke intent hasil, jadi sejak Android 12 harus boleh diubah. */
+    static int bendera(int sdk) {
+        return PendingIntent.FLAG_UPDATE_CURRENT | (sdk >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+    }
+
     /** Unduh APK, cocokkan sidiknya, lalu serahkan ke sistem; TV meminta persetujuan pengguna. */
     static boolean pasang(Context c, Pembaruan p) {
         PackageInstaller installer = c.getPackageManager().getPackageInstaller();
@@ -102,10 +108,11 @@ final class Pasang {
                 }
                 if (!Pembaruan.hex(sidik.digest()).equals(p.sha256)) throw new IOException("sidik APK tidak cocok");
                 s.commit(PendingIntent.getBroadcast(c, id, new Intent(c, Hasil.class),
-                        PendingIntent.FLAG_UPDATE_CURRENT).getIntentSender());
+                        bendera(Build.VERSION.SDK_INT)).getIntentSender());
             }
             return true;
-        } catch (IOException | SecurityException e) {
+        } catch (IOException | RuntimeException e) {
+            // Aplikasi tidak boleh jatuh: layanan azan ikut mati.
             Log.w(WatchService.TAG, "pemasangan pembaruan gagal", e);
             if (id >= 0) {
                 try {

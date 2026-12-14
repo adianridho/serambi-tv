@@ -41,4 +41,10 @@ public class PembaruanTest {
     @Test public void sidik() {
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", Pembaruan.sha256("abc".getBytes()));
     }
+
+    @Test public void statusPemasanganBolehDiisiSistemSejakAndroid12() {
+        // Tanpa FLAG_MUTABLE, getBroadcast melempar di Android 12+ dan aplikasi jatuh.
+        assertEquals(android.app.PendingIntent.FLAG_UPDATE_CURRENT, Pasang.bendera(30));
+        assertEquals(android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_MUTABLE, Pasang.bendera(31));
+    }
 }
