@@ -29,7 +29,7 @@ foreach ($p in $isi) {
     if (Cocok $p $lindungi) { "LINDUNGI $p" }
     elseif ($ada -cnotcontains $p) { "LEWATI   $p (tidak ada atau sudah mati)" }
     elseif ($p -eq $beranda) { "LINDUNGI $p (sedang menjadi menu utama)" }
-    elseif (($bawaan -contains $p) -and $beranda -ne 'id.serambi.tvhome') { "LINDUNGI $p (menu bawaan, beranda Serambi belum aktif)" }
+    elseif (($bawaan -contains $p) -and 'id.serambitv.azan', 'id.serambi.tvhome' -notcontains $beranda) { "LINDUNGI $p (menu bawaan, beranda Serambi belum aktif)" }
     elseif ((Cocok $p $tanya) -and ($Ikut -notcontains $p)) { "TANYA    $p (tidak dimatikan tanpa -Ikut)" }
     else { $matikan += $p; "MATIKAN  $p" }
 }

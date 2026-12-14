@@ -23,7 +23,7 @@ Buka folder ini di Claude Code lalu katakan: *"Pasang Serambi TV di TV saya"*. S
 
 ## Pasang sendiri
 
-Perlu JDK 17/21, Android SDK (`ANDROID_HOME`), dan `adb`. Di Mac/Linux pakai `./gradlew`. Skrip pasang dan debloat yang baru belum dijalankan di TV asli. Nyalakan USB/network debugging di TV, bangun APK (`gradlew assembleDebug`, lalu `gradlew assembleRelease` di folder `beranda`), kemudian:
+Perlu JDK 17/21, Android SDK (`ANDROID_HOME`), dan `adb`. Di Mac/Linux pakai `./gradlew`. Skrip pasang dan debloat yang baru belum dijalankan di TV asli. Nyalakan USB/network debugging di TV, bangun APK (`gradlew assembleDebug`), kemudian:
 
 ```
 # Windows (PowerShell)

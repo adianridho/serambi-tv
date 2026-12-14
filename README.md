@@ -23,7 +23,7 @@ Open this folder in Claude Code and say: *"Set up Serambi TV on my TV"*. The ski
 
 ## Install by hand
 
-Needs JDK 17/21, the Android SDK (`ANDROID_HOME`) and `adb`. On Mac/Linux use `./gradlew`. The new install and debloat scripts have not been run on a real TV yet. Turn on USB/network debugging on the TV, build the APKs (`gradlew assembleDebug`, then `gradlew assembleRelease` inside `beranda`), then:
+Needs JDK 17/21, the Android SDK (`ANDROID_HOME`) and `adb`. On Mac/Linux use `./gradlew`. The new install and debloat scripts have not been run on a real TV yet. Turn on USB/network debugging on the TV, build the APKs (`gradlew assembleDebug`), then:
 
 ```
 # Windows (PowerShell)

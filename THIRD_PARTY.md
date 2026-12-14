@@ -4,9 +4,9 @@
 - res/raw/adzan.mp3: CC0 1.0, https://archive.org/details/AzanZhurMasjidKlcc
 - Jadwal salat Indonesia: https://bimasislam.kemenag.go.id/jadwal-sholat (diambil saat dipakai, tidak disertakan di repo)
 - res/font/outfit.ttf: Outfit, SIL OFL 1.1 (FONT-LICENSE-OFL.txt)
-- Menu utama: aplikasi terpisah id.serambi.tvhome, turunan CleanYourTV (MIT, Copyright (c) 2026 Gathin)
+- Beranda lama (folder beranda/, id.serambi.tvhome) turunan CleanYourTV (MIT, Copyright (c) 2026 Gathin); beranda baru ada di aplikasi utama
 
-## Foto latar screensaver (app/src/main/assets/latar) - CC0, Wikimedia Commons
+## Foto latar lama (app/src/main/assets/latar/masjid/0*.jpg) - CC0, Wikimedia Commons
 
 - 01-masjidil-haram.jpg: https://commons.wikimedia.org/wiki/File:Maghrib_Prayer_in_Masjid_Al-Haram.jpg
 - 02-senja-istanbul.jpg: https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1,_Sultanahmet_2015.jpg
@@ -28,3 +28,38 @@ Diturunkan dari CleanYourTV (MIT, Copyright (c) 2026 Gathin). Lisensinya ada di 
 ## Daftar debloat
 
 tools/debloat/cyt/ disalin dari CleanYourTV (MIT, Copyright (c) 2026 Gathin). Lisensinya ada di tools/debloat/cyt/LICENSE.
+
+## Foto latar lain (app/src/main/assets/latar) - Wikimedia Commons
+
+Dipakai apa adanya selain diperkecil; lisensi tiap foto berlaku, bukan MIT. Nama pembuat juga tampil di layar.
+
+- haram.jpg: omar_chatriwala · CC BY 2.0
+- nabawi.jpg: Konevi · CC0
+- aqsa.jpg: Godot13 · CC BY-SA 4.0
+- ayasofya.jpg: emre ergen · CC0
+- quba.jpg: Indonesiagood · CC BY 4.0
+- istiqlal.jpg: P. Hughes · CC BY 4.0
+- putra.jpg: InterEdit88 · CC0
+- sultan.jpg: Ypsilon · CC0
+- brunei.jpg: Bernard Spragg · CC0
+- rajaampat.jpg: Rolandandika · CC BY-SA 4.0
+- kelingking.jpg: Chainwit. · CC BY 4.0
+- borobudur.jpg: Justine Hong · CC BY 2.0
+- komodo.jpg: Jakub Hałun · CC BY 4.0
+- bromo.jpg: Vberger · domain publik
+- cameron.jpg: Jakub Hałun · CC BY 4.0
+- redang.jpg: V. Argenberg · CC BY 4.0
+- petronas.jpg: Bruce Poon · CC BY-SA 4.0
+- harimau.jpg: Hans Stieglitz · CC BY-SA 3.0
+- gardens.jpg: Dietmar Rabich · CC BY-SA 4.0
+- marina.jpg: Bijay Chaurasia · CC BY-SA 4.0
+- kampongayer.jpg: Yu Chu Chin · CC BY-SA 4.0
+- bekantan.jpg: Charles J. Sharp · CC BY-SA 4.0
+- kinabalu.jpg: Uwe Aranas · CC BY-SA 3.0
+- fuji.jpg: Midori · CC BY 3.0
+- maldives.jpg: T. Stepanets · CC BY-SA 4.0
+
+## Suara tanda
+
+- res/raw/bel.mp3: dibuat sendiri untuk proyek ini.
+- Ucapan imsak dan berbuka: dibuat dengan ElevenLabs oleh pemilik proyek. Tidak disertakan di repo dan tidak berlisensi MIT.

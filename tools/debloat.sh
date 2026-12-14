@@ -23,7 +23,7 @@ for p in $ISI; do
   if cocok "$p" lindungi.txt; then echo "LINDUNGI $p"
   elif ! printf '%s\n' "$ADA" | grep -qxF "$p"; then echo "LEWATI   $p (tidak ada atau sudah mati)"
   elif [ "$p" = "$BERANDA" ]; then echo "LINDUNGI $p (sedang menjadi menu utama)"
-  elif [[ "$BAWAAN" == *" $p "* && "$BERANDA" != id.serambi.tvhome ]]; then echo "LINDUNGI $p (menu bawaan, beranda Serambi belum aktif)"
+  elif [[ "$BAWAAN" == *" $p "* && "$BERANDA" != id.serambitv.azan && "$BERANDA" != id.serambi.tvhome ]]; then echo "LINDUNGI $p (menu bawaan, beranda Serambi belum aktif)"
   elif cocok "$p" tanya.txt && [[ ",$IKUT," != *",$p,"* ]]; then echo "TANYA    $p (tidak dimatikan tanpa --ikut)"
   else MATIKAN="$MATIKAN $p"; N=$((N+1)); echo "MATIKAN  $p"; fi
 done
