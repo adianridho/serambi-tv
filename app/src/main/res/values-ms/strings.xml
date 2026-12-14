@@ -42,7 +42,7 @@
     <string name="menunggu_izin">Menunggu kebenaran pada TV...</string>
     <string name="tombol_diizinkan">Butang kawalan sudah dibenarkan</string>
     <string name="belum_diizinkan">Belum dibenarkan</string>
-    <string name="hari_ini">"Hari ini  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSumber: Bimas Islam Kemenag"</string>
+    <string name="hari_ini">"Hari ini  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSumber: %11$s"</string>
     <string name="pilih_lokasi">Pilih lokasi supaya azan berbunyi</string>
     <string name="jadwal_belum">Jadual belum dimuat turun. Semak internet.</string>
     <string name="gagal_bimas">Tidak dapat menghubungi Bimas Islam</string>
@@ -60,6 +60,7 @@
     <string name="mode_masjid">Masjid</string>
     <string name="baris_mode">Tukar mod</string>
     <string name="baris_bahasa">Bahasa</string>
+    <string name="baris_negara">Negara</string>
     <string name="baris_lokasi">Bandar</string>
     <string name="baris_hijriah">Tarikh Hijrah</string>
     <string name="baris_latar">Latar</string>

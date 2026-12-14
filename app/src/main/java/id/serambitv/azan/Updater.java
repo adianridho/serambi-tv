@@ -32,33 +32,51 @@ final class Updater {
     }
 
     static synchronized boolean update(Context c) {
-        String prov = prefs(c).getString("prov", "");
-        String city = prefs(c).getString("kabko", "");
-        if (prov.isEmpty() || city.isEmpty()) return false;
+        SharedPreferences p = prefs(c);
+        Negara negara = Negara.saved(p);
+        if (Negara.wilayah(p).isEmpty()) return false;
+        String tanda = Negara.tanda(p);
         try {
-            Kemenag.Item p = Kemenag.find(Kemenag.provinces(), prov);
-            Kemenag.Item k = Kemenag.find(Kemenag.cities(p.id), city);
-            LocalDate today = LocalDate.now(Kemenag.zone(prov));
-            List<String> fresh = new ArrayList<>(Kemenag.month(p.id, k.id, YearMonth.from(today)));
-            for (int i = 1; i <= 2; i++) {
-                try {
-                    fresh.addAll(Kemenag.month(p.id, k.id, YearMonth.from(today).plusMonths(i)));
-                } catch (Exception e) {
-                    Log.w(WatchService.TAG, "bulan berikutnya belum terunduh", e);
-                }
-            }
+            LocalDate today = LocalDate.now(Negara.zona(c));
+            List<String> fresh;
+            if (negara == Negara.MY) fresh = SumberJadwal.unduhMalaysia(p.getString("zona_my", ""), today);
+            else if (negara == Negara.SG) fresh = SumberJadwal.unduhSingapura();
+            else if (negara == Negara.BN) fresh = SumberJadwal.unduhBrunei(p.getString("distrik_bn", ""));
+            else fresh = indonesia(p.getString("prov", ""), p.getString("kabko", ""), today);
+            // Bulan jauh sebelum hari ini tidak perlu diperiksa.
+            String min = today.minusDays(3).toString();
+            List<String> baru = new ArrayList<>();
+            for (String baris : fresh) if (baris.compareTo(min) >= 0) baru.add(baris);
+            baru = SumberJadwal.betulkan(baru);
+            if (baru.isEmpty()) throw new IOException("sumber tidak berisi jadwal mendatang");
             // Wilayah bisa diganti selagi mengunduh; hasil lama dibuang.
-            if (!prov.equals(prefs(c).getString("prov", "")) || !city.equals(prefs(c).getString("kabko", ""))) return false;
+            if (!tanda.equals(Negara.tanda(p))) return false;
             File tmp = new File(c.getFilesDir(), "jadwal.tmp");
-            Files.write(tmp.toPath(), Kemenag.merge(read(c), fresh, today).getBytes(StandardCharsets.UTF_8));
+            // Jadwal wilayah lain tidak boleh tercampur.
+            String lama = tanda.equals(p.getString("jadwal_tanda", tanda)) ? read(c) : "";
+            Files.write(tmp.toPath(), Kemenag.merge(lama, baru, today).getBytes(StandardCharsets.UTF_8));
             if (!tmp.renameTo(file(c))) throw new IOException("gagal menyimpan jadwal");
-            prefs(c).edit().putLong("diperbarui", System.currentTimeMillis()).apply();
-            Log.i(WatchService.TAG, "jadwal diperbarui: " + city + ", " + fresh.size() + " hari");
+            p.edit().putLong("diperbarui", System.currentTimeMillis()).putString("jadwal_tanda", tanda).apply();
+            Log.i(WatchService.TAG, "jadwal diperbarui: " + tanda + ", " + baru.size() + " hari");
             return true;
         } catch (Exception e) {
             // Jadwal tersimpan tetap dipakai.
             Log.w(WatchService.TAG, "jadwal gagal diperbarui", e);
             return false;
         }
+    }
+
+    private static List<String> indonesia(String prov, String city, LocalDate today) throws Exception {
+        Kemenag.Item p = Kemenag.find(Kemenag.provinces(), prov);
+        Kemenag.Item k = Kemenag.find(Kemenag.cities(p.id), city);
+        List<String> fresh = new ArrayList<>(Kemenag.month(p.id, k.id, YearMonth.from(today)));
+        for (int i = 1; i <= 2; i++) {
+            try {
+                fresh.addAll(Kemenag.month(p.id, k.id, YearMonth.from(today).plusMonths(i)));
+            } catch (Exception e) {
+                Log.w(WatchService.TAG, "bulan berikutnya belum terunduh", e);
+            }
+        }
+        return fresh;
     }
 }

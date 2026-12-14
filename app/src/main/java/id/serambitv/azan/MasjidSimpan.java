@@ -39,7 +39,9 @@ final class MasjidSimpan implements RemoteServer.Masjid {
         } catch (IOException ignored) {
             // belum diisi
         }
-        return new MasjidData();
+        MasjidData baru = new MasjidData();
+        baru.mataUang = new String[] { "Rp", "RM", "S$", "B$" }[Negara.saved(Updater.prefs(c)).ordinal()];
+        return baru;
     }
 
     static MasjidJadwal.Atur atur(Context c) {

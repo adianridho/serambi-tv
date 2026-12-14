@@ -204,6 +204,7 @@ public class MainActivity extends Activity {
         switch (b) {
             case MODE: return getString(R.string.baris_mode);
             case BAHASA: return getString(R.string.baris_bahasa);
+            case NEGARA: return getString(R.string.baris_negara);
             case LOKASI: return getString(R.string.baris_lokasi);
             case VOLUME: return getString(R.string.volume_azan);
             case HIJRIAH: return getString(R.string.baris_hijriah);
@@ -236,8 +237,9 @@ public class MainActivity extends Activity {
                 return m == null ? getString(R.string.belum_dipilih) : namaMode(m);
             }
             case BAHASA: return panah(NAMA_BAHASA[java.util.Arrays.asList(BAHASA).indexOf(Bahasa.kode(this))]);
+            case NEGARA: return panah(Negara.saved(Updater.prefs(this)).nama);
             case LOKASI: {
-                String kota = Updater.prefs(this).getString("kabko", "");
+                String kota = Negara.wilayah(Updater.prefs(this));
                 return kota.isEmpty() ? getString(R.string.belum_dipilih) : kota;
             }
             case VOLUME: return panah(Volume.label(this, Volume.saved(this)));
@@ -270,7 +272,7 @@ public class MainActivity extends Activity {
     }
 
     private java.time.LocalDate hariIniDiKota() {
-        return java.time.LocalDate.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
+        return java.time.LocalDate.now(Negara.zona(this));
     }
 
     private void segar() {
@@ -291,6 +293,12 @@ public class MainActivity extends Activity {
             prefs.edit().putString("suara_" + p, pilihan.get(i)).apply();
             play(i == 0 ? null : new File(dir, pilihan.get(i)));
             bunyi = b;
+        } else if (b == Baris.NEGARA) {
+            Negara[] n = Negara.values();
+            Negara baru = n[Baris.geser(Negara.saved(prefs).ordinal(), arah, n.length)];
+            prefs.edit().putString("negara", baru.name()).commit();
+            muatUlang();
+            return;
         } else if (b == Baris.BAHASA) {
             int i = Baris.geser(java.util.Arrays.asList(BAHASA).indexOf(Bahasa.kode(this)), arah, BAHASA.length);
             prefs.edit().putString("bahasa", BAHASA[i]).commit();
@@ -368,7 +376,7 @@ public class MainActivity extends Activity {
     }
 
     private void tekan(Baris b) {
-        if (b == Baris.LOKASI) pickProvince();
+        if (b == Baris.LOKASI) pilihWilayah();
         else if (b == Baris.REMOTE) pickRemote();
         else if (b == Baris.MODE) pilihMode();
         else if (b == Baris.DATA_HP) dataHp();
@@ -396,16 +404,17 @@ public class MainActivity extends Activity {
     }
 
     private String todayText() {
-        String prov = Updater.prefs(this).getString("prov", "");
+        SharedPreferences p = Updater.prefs(this);
         String day = hariIniDiKota().toString();
         for (String line : Updater.read(this).split("\n")) {
             String[] f = line.split(",");
             if (f.length >= 6 && f[0].equals(day)) {
                 String[] salat = getResources().getStringArray(R.array.salat);
-                return getString(R.string.hari_ini, salat[0], f[1], salat[1], f[2], salat[2], f[3], salat[3], f[4], salat[4], f[5]);
+                return getString(R.string.hari_ini, salat[0], f[1], salat[1], f[2], salat[2], f[3], salat[3], f[4], salat[4], f[5],
+                        Negara.saved(p).sumber);
             }
         }
-        return getString(prov.isEmpty() ? R.string.pilih_lokasi : R.string.jadwal_belum);
+        return getString(Negara.wilayah(p).isEmpty() ? R.string.pilih_lokasi : R.string.jadwal_belum);
     }
 
     private String[] bulan() {
@@ -438,8 +447,53 @@ public class MainActivity extends Activity {
 
     private void save(String prov, String city) {
         Updater.prefs(this).edit().putString("prov", prov).putString("kabko", city).commit();
+        muatUlang();
+    }
+
+    private void pilihWilayah() {
+        SharedPreferences prefs = Updater.prefs(this);
+        Negara n = Negara.saved(prefs);
+        if (n == Negara.ID) pickProvince();
+        else if (n == Negara.BN) daftar(getString(R.string.kota), Negara.DISTRIK_BRUNEI, i -> {
+            prefs.edit().putString("distrik_bn", Negara.DISTRIK_BRUNEI[i]).commit();
+            muatUlang();
+        });
+        else if (n == Negara.MY) pilihZona();
+    }
+
+    // Zona JAKIM: "kode|negeri|wilayah" per baris.
+    private void pilihZona() {
+        List<String[]> zona = new java.util.ArrayList<>();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
+                getAssets().open("zon_my.txt"), java.nio.charset.StandardCharsets.UTF_8))) {
+            for (String s; (s = r.readLine()) != null; ) if (s.split("\\|").length == 3) zona.add(s.split("\\|"));
+        } catch (java.io.IOException e) {
+            return;
+        }
+        List<String> negeri = new java.util.ArrayList<>();
+        for (String[] z : zona) if (!negeri.contains(z[1])) negeri.add(z[1]);
+        daftar(getString(R.string.provinsi), negeri.toArray(new String[0]), i -> {
+            List<String[]> di = new java.util.ArrayList<>();
+            for (String[] z : zona) if (z[1].equals(negeri.get(i))) di.add(z);
+            String[] nama = new String[di.size()];
+            for (int k = 0; k < nama.length; k++) nama[k] = di.get(k)[0] + "  " + di.get(k)[2];
+            daftar(getString(R.string.kota), nama, k -> {
+                Updater.prefs(this).edit().putString("zona_my", di.get(k)[0]).putString("negeri_my", di.get(k)[1]).commit();
+                muatUlang();
+            });
+        });
+    }
+
+    private void daftar(String judul, String[] isi, java.util.function.IntConsumer pilih) {
+        if (!Baris.bolehDialog(isFinishing(), isDestroyed())) return;
+        new AlertDialog.Builder(this).setTitle(judul).setItems(isi, (d, i) -> pilih.accept(i)).show();
+    }
+
+    // Wilayah berganti: jadwal lama dibuang lalu diunduh yang baru.
+    private void muatUlang() {
         Updater.file(this).delete();
         segar();
+        if (Negara.wilayah(Updater.prefs(this)).isEmpty()) return;
         toast(getString(R.string.mengunduh));
         new Thread(() -> {
             boolean ok = Updater.update(getApplicationContext());

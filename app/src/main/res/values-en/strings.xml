@@ -42,7 +42,7 @@
     <string name="menunggu_izin">Waiting for permission on the TV...</string>
     <string name="tombol_diizinkan">Remote buttons allowed</string>
     <string name="belum_diizinkan">Not allowed yet</string>
-    <string name="hari_ini">"Today  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSource: Bimas Islam, Indonesia"</string>
+    <string name="hari_ini">"Today  %1$s %2$s  %3$s %4$s  %5$s %6$s  %7$s %8$s  %9$s %10$s\nSource: %11$s"</string>
     <string name="pilih_lokasi">Choose a location so the adhan can play</string>
     <string name="jadwal_belum">Schedule not downloaded yet. Check the internet.</string>
     <string name="gagal_bimas">Cannot reach Bimas Islam</string>
@@ -60,6 +60,7 @@
     <string name="mode_masjid">Mosque</string>
     <string name="baris_mode">Change mode</string>
     <string name="baris_bahasa">Language</string>
+    <string name="baris_negara">Country</string>
     <string name="baris_lokasi">City</string>
     <string name="baris_hijriah">Hijri date</string>
     <string name="baris_latar">Background</string>

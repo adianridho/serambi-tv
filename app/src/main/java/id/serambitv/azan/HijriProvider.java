@@ -16,7 +16,7 @@ public class HijriProvider extends ContentProvider {
 
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String order) {
         MatrixCursor c = new MatrixCursor(new String[] { "label" });
-        LocalDate today = LocalDate.now(Kemenag.zone(Updater.prefs(getContext()).getString("prov", "")));
+        LocalDate today = LocalDate.now(Negara.zona(getContext()));
         android.content.res.Resources r = Bahasa.wrap(getContext()).getResources();
         c.addRow(new Object[] { Hijri.full(today, Hijri.saved(getContext()),
                 r.getStringArray(R.array.hari_islam), r.getStringArray(R.array.bulan_hijriah)) });

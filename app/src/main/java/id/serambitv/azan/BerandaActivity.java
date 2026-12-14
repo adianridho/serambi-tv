@@ -164,7 +164,7 @@ public class BerandaActivity extends Activity {
 
     private void segar() {
         LocalDateTime now = LocalDateTime.now(muslim
-                ? Kemenag.zone(Updater.prefs(this).getString("prov", "")) : java.time.ZoneId.systemDefault());
+                ? Negara.zona(this) : java.time.ZoneId.systemDefault());
         jam.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
         sapa.setText(muslim ? "Assalamualaikum" : teks.getResources().getStringArray(R.array.sapaan)[Kategori.waktu(now.getHour())]);
         tanggal.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Bahasa.locale(this))));

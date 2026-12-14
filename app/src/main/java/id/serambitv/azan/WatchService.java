@@ -92,7 +92,7 @@ public class WatchService extends AccessibilityService {
             schedule = Schedule.parse(Updater.read(this));
         }
         SharedPreferences prefs = Updater.prefs(this);
-        LocalDateTime now = LocalDateTime.now(Kemenag.zone(prefs.getString("prov", "")));
+        LocalDateTime now = LocalDateTime.now(Negara.zona(this));
         if (mode == Mode.MASJID) bukaLayarMasjid(now);
         // Saat Ramadan, imsak ikut diingatkan (tanpa azan).
         String imsak = schedule.imsakDue(now, prefs.getString("lastImsak", ""));

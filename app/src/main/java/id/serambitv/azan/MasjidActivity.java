@@ -108,7 +108,7 @@ public class MasjidActivity extends Activity {
             jadwal = Schedule.parse(Updater.read(this));
             kunci = "";
         }
-        LocalDateTime now = LocalDateTime.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
+        LocalDateTime now = LocalDateTime.now(Negara.zona(this));
         MasjidJadwal.Keadaan s = MasjidJadwal.keadaan(jadwal, now, MasjidSimpan.atur(this));
         int layar = 0;
         if (s.fase == MasjidJadwal.Fase.BIASA) {

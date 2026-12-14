@@ -179,7 +179,7 @@ public class JadwalDream extends DreamService {
     }
 
     private void update() {
-        LocalDateTime now = LocalDateTime.now(Kemenag.zone(Updater.prefs(this).getString("prov", "")));
+        LocalDateTime now = LocalDateTime.now(Negara.zona(this));
         if (now.getMinute() != minute) {
             minute = now.getMinute();
             schedule = Schedule.parse(Updater.read(this));
@@ -223,7 +223,7 @@ public class JadwalDream extends DreamService {
             geser();
             return;
         }
-        String city = Updater.prefs(this).getString("kabko", "");
+        String city = Negara.wilayah(Updater.prefs(this));
         date.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Bahasa.locale(this)))
                 + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this), teks.getResources().getStringArray(R.array.bulan_hijriah))
                 + "  \u00b7  " + (city.isEmpty() ? teks.getString(R.string.lokasi_belum) : city));
