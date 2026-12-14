@@ -45,7 +45,7 @@ public class JadwalDream extends DreamService {
     private final List<String> photos = new ArrayList<>();
     private File ownPhotos;
     private LinearLayout page;
-    private TextView clock, date, countdown;
+    private TextView clock, date, countdown, events;
     private Typeface font;
     private Schedule schedule;
     private int minute = -1;
@@ -121,6 +121,8 @@ public class JadwalDream extends DreamService {
         shade.setBackgroundColor(Color.argb(140, 0, 0, 0));
         root.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        events = text(page, 18, Color.LTGRAY, 300);
+        events.setPadding(0, dp(12), 0, 0);
         setContentView(root);
         findPhotos();
     }
@@ -212,6 +214,7 @@ public class JadwalDream extends DreamService {
                 + "  \u00b7  " + Hijri.label(now.toLocalDate(), Hijri.saved(this))
                 + "  \u00b7  " + (city.isEmpty() ? "Lokasi belum dipilih" : city));
 
+        events.setText(Hijri.events(now.toLocalDate(), Hijri.saved(this)));
         LocalTime[] today = schedule.times(now.toLocalDate());
         LocalTime[] extra = schedule.extras(now.toLocalDate());
         Schedule.Next next = schedule.next(now);
