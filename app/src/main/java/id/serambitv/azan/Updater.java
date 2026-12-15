@@ -11,7 +11,9 @@ import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Mengunduh jadwal wilayah terpilih dan menyimpannya untuk dipakai tanpa internet. */
 final class Updater {
@@ -38,14 +40,17 @@ final class Updater {
         String tanda = Negara.tanda(p);
         // Ralat jadwal dan koreksi Hijriah dari repo, berlaku juga saat sumber resmi tidak terjangkau.
         Pembaruan repo = Pasang.tarik(c);
-        terapkanHijriah(p, repo, negara);
+        terapkanHijriah(p, repo, Hijri.lembaga(p));
         try {
             LocalDate today = LocalDate.now(Negara.zona(c));
             List<String> fresh;
-            if (negara == Negara.MY) fresh = SumberJadwal.unduhMalaysia(p.getString("zona_my", ""), today);
+            Map<LocalDate, int[]> hijriah = new HashMap<>();
+            if (negara == Negara.MY) fresh = SumberJadwal.unduhMalaysia(p.getString("zona_my", ""), today, hijriah);
             else if (negara == Negara.SG) fresh = SumberJadwal.unduhSingapura();
-            else if (negara == Negara.BN) fresh = SumberJadwal.unduhBrunei(p.getString("distrik_bn", ""));
+            else if (negara == Negara.BN) fresh = SumberJadwal.unduhBrunei(p.getString("distrik_bn", ""), hijriah);
+            else if ("MD".equals(Hijri.lembaga(p))) fresh = SumberJadwal.unduhKhgt(p.getString("kabko", ""), today);
             else fresh = indonesia(p.getString("prov", ""), p.getString("kabko", ""), today);
+            simpanHijriah(p, negara, hijriah);
             // Bulan jauh sebelum hari ini tidak perlu diperiksa.
             String min = today.minusDays(3).toString();
             List<String> baru = new ArrayList<>();
@@ -82,9 +87,19 @@ final class Updater {
         }
     }
 
+    /** Tanggal Hijriah resmi yang ikut terunduh bersama jadwal (Malaysia dan Brunei). */
+    private static void simpanHijriah(SharedPreferences p, Negara negara, Map<LocalDate, int[]> hijriah) {
+        if (hijriah.isEmpty()) return;
+        String kunci = "kal_" + negara.name();
+        Map<Integer, LocalDate> awal = Kalender.dariTeks(p.getString(kunci, ""));
+        awal.putAll(Kalender.dariHarian(hijriah));
+        String teks = Kalender.keTeks(awal);
+        if (!teks.equals(p.getString(kunci, ""))) p.edit().putString(kunci, teks).apply();
+    }
+
     // Hanya saat angka di repo berubah, supaya pilihan manual sesudahnya tidak ditimpa terus.
-    private static void terapkanHijriah(SharedPreferences p, Pembaruan repo, Negara negara) {
-        Integer geser = repo == null ? null : repo.hijriah.get(negara.name());
+    private static void terapkanHijriah(SharedPreferences p, Pembaruan repo, String lembaga) {
+        Integer geser = repo == null ? null : repo.hijriah.get(lembaga);
         if (geser == null || geser == p.getInt("hijriah_repo", 0)) return;
         p.edit().putInt("hijriah_repo", geser).putInt("hijriah", geser).apply();
     }

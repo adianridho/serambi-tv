@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Pasang Serambi TV (Mac/Linux).  tools/install.sh <ip-tv> [--beranda] [--jam24] [--cepat] [--diam MENIT]
 #   --cepat: animasi menu dua kali lebih cepat.
+#   [--daftar <berkas> [--ikut p1,p2]]  debloat sesudah aplikasi terpasang, TV menampilkan kemajuannya.
 #   [--notif ya|tidak] [--negara Indonesia]  notif pemasangan ke pembuat (tanpa --notif ditanyakan)
 set -uo pipefail
 IP="${1:?pakai: install.sh <ip-tv> [--beranda] [--jam24] [--diam MENIT]}"; shift
-BERANDA=; JAM24=; CEPAT=; DIAM=; NOTIF=; NEGARA=
+BERANDA=; JAM24=; CEPAT=; DIAM=; NOTIF=; NEGARA=; DAFTAR=; IKUT=
 while [ $# -gt 0 ]; do case "$1" in
-  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --cepat) CEPAT=1 ;; --diam) DIAM="${2:?}"; shift ;; --notif) NOTIF="${2:?}"; shift ;; --negara) NEGARA="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
+  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --cepat) CEPAT=1 ;; --diam) DIAM="${2:?}"; shift ;; --notif) NOTIF="${2:?}"; shift ;; --negara) NEGARA="${2:?}"; shift ;; --daftar) DAFTAR="${2:?}"; shift ;; --ikut) IKUT="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
 DIR="$(cd "$(dirname "$0")" && pwd)"; S="$IP:5555"
+[ -z "$DAFTAR" ] || [ -r "$DAFTAR" ] || { echo "Daftar debloat tidak ditemukan: $DAFTAR" >&2; exit 1; }
 # APK hasil bangun sendiri; bila tidak ada, unduh rilis dari repo (tanpa perlu JDK).
 if [ -z "${APK:-}" ]; then
   for a in release/app-release.apk debug/app-debug.apk; do [ -f "$DIR/../app/build/outputs/apk/$a" ] && { APK="$DIR/../app/build/outputs/apk/$a"; break; }; done
@@ -24,6 +26,9 @@ simpan() { local f="$DIR/$1-$IP.txt"; shift; [ -f "$f" ] || printf '%s\n' "$@" >
 adb connect "$S" >/dev/null
 bash "$DIR/cadangan.sh" "$IP" || exit 1
 adb -s "$S" install -r "$APK" || { bash "$DIR/notif.sh" "$IP" gagal "$NEGARA" "$NOTIF"; echo "Pemasangan gagal" >&2; exit 1; }
+# Layar "menyiapkan TV": membuka atau memajukan langkahnya (1-4).
+layar() { sh_tv am start -W -n id.serambitv.azan/.PersiapanActivity --ei langkah "$1" >/dev/null; }
+layar 2
 lama="$(sh_tv settings get secure enabled_accessibility_services)"
 simpan nilai-awal "$lama" "$(sh_tv settings get secure accessibility_enabled)"
 daftar="$( { printf '%s\n' "$lama" | tr ':' '\n' | grep -vxF -e null -e "$SVC" -e ''; echo "$SVC"; } | paste -sd: - )"
@@ -55,14 +60,18 @@ if [ -n "$BERANDA" ]; then
   esac
   if [ "$(menu)" = id.serambitv.azan ]; then echo "Beranda Serambi aktif."; else echo "Beranda belum menjadi menu utama. Menu bawaan dibiarkan hidup." >&2; fi
 fi
-# Buka aplikasi dulu agar foldernya dibuat oleh aplikasi sendiri, baru berkas disalin ke dalamnya.
-sh_tv am start -W -n id.serambitv.azan/.MainActivity >/dev/null
-sleep 3
+# Folder aplikasi sudah dibuat oleh layar persiapan, jadi berkas bisa disalin ke dalamnya.
 # Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
 if [ -d "$DIR/../suara-azan" ] && ! sh_tv ls /sdcard/Android/data/id.serambitv.azan/files/adzan 2>/dev/null | grep -q '\.mp3'; then
   bash "$DIR/suara.sh" "$IP" "$DIR/../suara-azan" subuh
 fi
+if [ -n "$DAFTAR" ]; then
+  layar 3
+  bash "$DIR/debloat.sh" "$IP" "$DAFTAR" --terapkan ${IKUT:+--ikut "$IKUT"} || echo "Debloat tidak selesai." >&2
+fi
 bash "$DIR/catat.sh" "$IP"
+layar 4
+sleep 5
 # Tampilkan beranda: layanan Serambi membuka berandanya di atas beranda bawaan.
 sh_tv input keyevent 3 >/dev/null
 echo "Serambi TV terpasang."

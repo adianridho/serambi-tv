@@ -12,10 +12,8 @@ import java.nio.file.StandardCopyOption;
 
 /** Berkas data masjid di TV, foto QRIS, album pengurus, dan setelan waktunya. */
 final class MasjidSimpan implements RemoteServer.Masjid {
-    static final int[] MENIT_AZAN = { 0, 3, 5, 10 };
-    static final int[] MENIT_IQOMAH = { 3, 5, 7, 8, 10, 12, 15, 20 };
-    static final int[] MENIT_SALAT = { 5, 10, 15, 20, 30 };
-    static final int[] MENIT_JUMAT = { 30, 45, 60, 75 };
+    /** Batas bawah dan atas, dalam menit; diatur satu per satu. */
+    static final int[] BATAS_AZAN = { 0, 30 }, BATAS_IQOMAH = { 1, 30 }, BATAS_SALAT = { 1, 60 }, BATAS_JUMAT = { 1, 120 };
     static final int MAKS_FOTO = 30, MAKS_POSTER = 12;
     /** Pilihan menit untuk jarak tayang konten dan redup malam, diisi dari HP. */
     static final String[] ANGKA_HP = { "jedaSebelum", "jedaSesudah", "redupMulai", "redupSelesai" };

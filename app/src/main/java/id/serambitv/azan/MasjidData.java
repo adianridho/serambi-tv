@@ -35,10 +35,18 @@ final class MasjidData {
     }
 
     final List<Kutipan> kutipan = new ArrayList<>();
+    boolean bawaan = true; // tayangkan ayat dan hadis bawaan
 
     List<Kutipan> kutipanAktif() {
         List<Kutipan> out = new ArrayList<>();
         for (Kutipan k : kutipan) if (k.aktif) out.add(k);
+        return out;
+    }
+
+    /** Isian pengurus, ditambah satu bawaan yang berganti tiap menit. */
+    List<Kutipan> kutipanTayang(List<Kutipan> daftar, long detik) {
+        List<Kutipan> out = kutipanAktif();
+        if (bawaan && !daftar.isEmpty()) out.add(daftar.get((int) (detik / 60 % daftar.size())));
         return out;
     }
 
@@ -73,6 +81,7 @@ final class MasjidData {
                     d.transaksi.add(new Transaksi(rapikan(x.optString("ket"), 60), angka(x, "jumlah")));
                 }
             }
+            d.bawaan = o.optBoolean("bawaan", true);
             JSONArray q = o.optJSONArray("kutipan");
             if (q != null) {
                 if (q.length() > MAKS_KUTIPAN) return null;
@@ -108,7 +117,7 @@ final class MasjidData {
             for (Transaksi x : transaksi) t.put(new JSONObject().put("ket", x.ket).put("jumlah", x.jumlah));
             JSONArray q = new JSONArray();
             for (Kutipan k : kutipan) q.put(new JSONObject().put("sumber", k.sumber).put("isi", k.isi).put("aktif", k.aktif));
-            return new JSONObject().put("kutipan", q).put("nama", nama).put("alamat", alamat).put("teks", teks).put("periode", periode)
+            return new JSONObject().put("kutipan", q).put("bawaan", bawaan).put("nama", nama).put("alamat", alamat).put("teks", teks).put("periode", periode)
                     .put("mataUang", mataUang).put("bank", bank).put("rekening", rekening).put("atasNama", atasNama)
                     .put("khatib", khatib).put("imam", imam).put("muazin", muazin).put("saldoAwal", saldoAwal)
                     .put("transaksi", t).toString();

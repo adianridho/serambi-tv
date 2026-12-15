@@ -10,7 +10,7 @@ import java.util.List;
 /** Latar screensaver dan beranda: foto menurut kategori, album pemilik, atau video di files/video. */
 final class Latar {
     static final String[] IDS = { "masjid", "pemandangan", "album", "api", "air", "akuarium" };
-    static final int[] DETIK = { 15, 30, 60, 300 };
+    static final int DETIK_MIN = 10, DETIK_MAKS = 300;
 
     /** Pilihan yang berlaku untuk mode itu, yang pertama adalah bawaannya. */
     static List<String> pilihan(Mode m) {

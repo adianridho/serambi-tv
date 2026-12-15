@@ -16,7 +16,9 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.TreeMap;
 
@@ -27,10 +29,16 @@ final class SumberJadwal {
             + "?resource_id=d_a6a206cba471fe04b62dd886ef5eaf22&limit=800&sort=Date%20desc";
     private static final String MORA = "https://www.mora.gov.bn/wp-admin/admin-ajax.php"
             + "?action=ninja_tables_dt_public&table_id=1249&draw=1&start=0&length=8000";
+    private static final String KHGT = "https://api-khgt.muhammadiyah.or.id/api/sholat/";
     private static final String[][] BULAN = { { "Jan" }, { "Feb" }, { "Mac", "Mar" }, { "Apr" }, { "Mei", "May" }, { "Jun" },
             { "Jul" }, { "Ogo", "Aug" }, { "Sep" }, { "Okt", "Oct" }, { "Nov" }, { "Dis", "Dec" } };
 
     static List<String> jakim(String json) throws JSONException {
+        return jakim(json, new HashMap<>());
+    }
+
+    /** Juga mengisi {@code hijriah} dengan tanggal Hijriah resmi tiap hari. */
+    static List<String> jakim(String json, Map<LocalDate, int[]> hijriah) throws JSONException {
         TreeMap<String, String> hari = new TreeMap<>();
         // Tahun yang belum terbit dibalas dengan objek, bukan daftar.
         JSONArray a = new JSONObject(json).optJSONArray("prayerTime");
@@ -43,6 +51,9 @@ final class SumberJadwal {
             for (String k : new String[] { "fajr", "dhuhr", "asr", "maghrib", "isha", "imsak", "syuruk", "dhuha" })
                 b.append(',').append(o.getString(k).substring(0, 5));
             hari.put(tgl, b.toString());
+            String[] h = o.optString("hijri").split("-");
+            if (h.length == 3 && (h[0] + h[1] + h[2]).matches("\\d{8}"))
+                hijriah.put(LocalDate.parse(tgl), new int[] { Integer.parseInt(h[0]), Integer.parseInt(h[1]), Integer.parseInt(h[2]) });
         }
         return new ArrayList<>(hari.values());
     }
@@ -75,6 +86,10 @@ final class SumberJadwal {
     }
 
     static List<String> brunei(String json, int selisih) throws JSONException {
+        return brunei(json, selisih, new HashMap<>());
+    }
+
+    static List<String> brunei(String json, int selisih, Map<LocalDate, int[]> hijriah) throws JSONException {
         TreeMap<String, String> hari = new TreeMap<>();
         JSONArray a = new JSONObject(json).getJSONArray("data");
         // Urutan CSV: lima waktu azan, lalu imsak, terbit, dhuha.
@@ -83,6 +98,8 @@ final class SumberJadwal {
             JSONObject o = a.getJSONObject(i);
             String tgl = o.optString("date");
             if (!tgl.matches("\\d{4}-\\d{2}-\\d{2}")) continue;
+            int[] h = Kalender.baca(o.optString("tarikh"));
+            if (h != null) hijriah.put(LocalDate.parse(tgl), h);
             StringBuilder b = new StringBuilder(tgl);
             boolean sah = true;
             for (int k = 0; k < kolom.length; k++) {
@@ -145,14 +162,64 @@ final class SumberJadwal {
                 && menit(f[8]) < menit(f[2]);
     }
 
-    static List<String> unduhMalaysia(String zona, LocalDate today) throws IOException, JSONException {
+    /** Jadwal Muhammadiyah dari API KHGT, format CSV yang sama. */
+    static List<String> khgt(String json) throws JSONException {
+        TreeMap<String, String> hari = new TreeMap<>();
+        JSONArray a = new JSONObject(json).getJSONObject("data").getJSONArray("schedules");
+        String[] kolom = { "subuh", "dzuhur", "ashar", "maghrib", "isya", "imsak", "terbit", "dhuha" };
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.getJSONObject(i);
+            String tgl = o.getString("date");
+            if (!tgl.matches("\\d{4}-\\d{2}-\\d{2}")) continue;
+            StringBuilder b = new StringBuilder(tgl);
+            boolean sah = true;
+            for (String k : kolom) {
+                String t = o.optString(k);
+                if (!t.matches("\\d\\d:\\d\\d")) sah = false;
+                else b.append(',').append(t);
+            }
+            if (sah) hari.put(tgl, b.toString());
+        }
+        return new ArrayList<>(hari.values());
+    }
+
+    /** { lintang, bujur } hasil pencarian wilayah pertama yang berada di Indonesia. */
+    static double[] titikKhgt(String json) throws JSONException {
+        JSONArray a = new JSONObject(json).getJSONArray("data");
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.getJSONObject(i);
+            if (o.getString("name").endsWith("Indonesia")) return new double[] { o.getDouble("lat"), o.getDouble("lng") };
+        }
+        throw new JSONException("wilayah tidak ditemukan di KHGT");
+    }
+
+    static List<String> unduhKhgt(String kota, LocalDate today) throws IOException, JSONException {
+        String cari = kota.replaceFirst("^(KOTA|KAB\\.)\\s+", "");
+        double[] titik = titikKhgt(ambil(KHGT + "search", new JSONObject().put("q", cari + ", Indonesia").toString()));
+        List<String> hasil = new ArrayList<>();
+        for (int i = 0; i <= 2; i++) {
+            JSONObject minta = new JSONObject().put("lat", titik[0]).put("lng", titik[1])
+                    .put("mode", "monthly_masehi").put("date", today.withDayOfMonth(1).plusMonths(i).toString())
+                    .put("engine", "default");
+            try {
+                hasil.addAll(khgt(ambil(KHGT + "schedule", minta.toString())));
+            } catch (IOException | JSONException belum) {
+                if (i == 0) throw belum;
+                android.util.Log.w(WatchService.TAG, "bulan berikutnya belum terunduh", belum);
+            }
+        }
+        return hasil;
+    }
+
+    static List<String> unduhMalaysia(String zona, LocalDate today, Map<LocalDate, int[]> hijriah)
+            throws IOException, JSONException {
         String z = "&zone=" + URLEncoder.encode(zona, "UTF-8");
-        List<String> hasil = jakim(ambil(JAKIM + "&period=year" + z, null));
+        List<String> hasil = jakim(ambil(JAKIM + "&period=year" + z, null), hijriah);
         // Menjelang akhir tahun, ikut ambil awal tahun depan bila sudah terbit.
         if (today.getMonthValue() >= 11) {
             int t = today.getYear() + 1;
             try {
-                hasil.addAll(jakim(ambil(JAKIM + "&period=duration" + z, "datestart=" + t + "-01-01&dateend=" + t + "-03-31")));
+                hasil.addAll(jakim(ambil(JAKIM + "&period=duration" + z, "datestart=" + t + "-01-01&dateend=" + t + "-03-31"), hijriah));
             } catch (IOException | JSONException belum) {
                 android.util.Log.w(WatchService.TAG, "tahun depan belum terunduh", belum);
             }
@@ -164,8 +231,8 @@ final class SumberJadwal {
         return muis(ambil(MUIS, null));
     }
 
-    static List<String> unduhBrunei(String distrik) throws IOException, JSONException {
-        return brunei(ambil(MORA, null), Negara.selisihBrunei(distrik));
+    static List<String> unduhBrunei(String distrik, Map<LocalDate, int[]> hijriah) throws IOException, JSONException {
+        return brunei(ambil(MORA, null), Negara.selisihBrunei(distrik), hijriah);
     }
 
     private static String ambil(String url, String post) throws IOException {
@@ -175,6 +242,7 @@ final class SumberJadwal {
         c.setRequestProperty("Accept", "application/json");
         try {
             if (post != null) {
+                if (post.startsWith("{")) c.setRequestProperty("Content-Type", "application/json");
                 c.setDoOutput(true);
                 c.getOutputStream().write(post.getBytes(StandardCharsets.UTF_8));
             }

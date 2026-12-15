@@ -82,6 +82,10 @@
     <string name="baris_bahasa">Bahasa</string>
     <string name="baris_negara">Negara</string>
     <string name="baris_lokasi">Bandar</string>
+    <string name="baris_lembaga">Penetapan Hijrah</string>
+    <string name="lembaga_pemerintah">Kerajaan (Kemenag)</string>
+    <string name="lembaga_nu">Nahdlatul Ulama</string>
+    <string name="lembaga_md">Muhammadiyah</string>
     <string name="baris_hijriah">Tarikh Hijrah</string>
     <string name="baris_latar">Latar</string>
     <string name="belum_dipilih">Belum dipilih</string>
@@ -214,9 +218,9 @@
     <plurals name="pengingat_lagi">
         <item quantity="other">%1$s %2$d minit lagi</item>
     </plurals>
-    <string name="baris_sapaan">Ucapan alu-aluan</string>
+    <string name="baris_sapaan">Nama pada ucapan</string>
     <string name="sapaan_otomatis">Automatik</string>
-    <string name="sapaan_petunjuk">Contohnya: Selamat datang</string>
+    <string name="sapaan_petunjuk">Nama atau panggilan selepas ucapan, contohnya: Encik Ali</string>
     <string name="simpan_sapaan">Simpan</string>
     <string name="azan_mati">Mati (tanpa azan)</string>
     <string name="mundur_azan_nama">Kiraan detik azan %1$s</string>
@@ -230,4 +234,13 @@
     <string name="tema_terang">Terang</string>
     <string name="poster_penuh">Poster sudah penuh (12). Padam yang lama dahulu.</string>
     <string name="tutup_kembali">Tekan Kembali untuk tutup</string>
+    <string name="siap_judul">Sedang menyediakan TV anda</string>
+    <string name="siap_selesai">TV anda sudah sedia</string>
+    <string name="siap_jangan">Jangan matikan TV</string>
+    <string-array name="siap_langkah">
+        <item>Sandaran disimpan</item>
+        <item>Serambi TV dipasang</item>
+        <item>Mengemas aplikasi</item>
+        <item>Selesai</item>
+    </string-array>
 </resources>

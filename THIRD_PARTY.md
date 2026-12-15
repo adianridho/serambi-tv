@@ -15,6 +15,13 @@
 - 05-blue-mosque-dalam.jpg: https://commons.wikimedia.org/wiki/File:Interior_of_the_Blue_Mosque,_Istanbul_(53820561620).jpg
 - 06-baitul-hikmah.jpg: https://commons.wikimedia.org/wiki/File:Masjid_agung_baitul_hikmah.jpg
 
+## Ayat dan hadis bawaan (app/src/main/assets/kutipan.json, dibuat tools/kutipan.ps1)
+
+Disalin tanpa diubah. Nomor versi terjemahan tampil di layar; jalankan ulang skrip untuk memperbarui. Bukan bagian lisensi MIT.
+
+- Al-Qur'an: https://quranenc.com (indonesian_affairs, english_rwwad)
+- Hadis Bukhari/Muslim: https://hadeethenc.com (Indonesia, Melayu, Inggris)
+
 ## Video latar (diunduh tools/video.ps1) - CC0, Wikimedia Commons
 
 - api: https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_05.ogv

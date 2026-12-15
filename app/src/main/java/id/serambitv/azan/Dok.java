@@ -28,9 +28,9 @@ final class Dok {
         return DEPAN.length;
     }
 
-    /** Sapaan buatan pemilik TV; kosong berarti memakai sapaan otomatis. */
-    static String sapaan(String buatan, String otomatis) {
-        return buatan == null || buatan.trim().isEmpty() ? otomatis : buatan.trim();
+    /** Kata sapaan mengikuti jam dan bahasa; pemilik TV hanya mengisi kata sesudahnya (nama atau sebutan). */
+    static String sapaan(String nama, String otomatis) {
+        return nama == null || nama.trim().isEmpty() ? otomatis : otomatis + " " + nama.trim();
     }
 
     /** Sapaan: 0 pagi, 1 siang, 2 sore, 3 malam. */

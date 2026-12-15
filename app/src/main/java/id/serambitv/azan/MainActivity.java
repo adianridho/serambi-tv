@@ -23,7 +23,8 @@ public class MainActivity extends Activity {
     private static final int LATAR_LAYAR = Color.rgb(15, 42, 34);
     private static final int ISI_BARIS = Color.rgb(22, 56, 46);
     private static final int EMAS = Color.rgb(218, 180, 106);
-    private static final int TEKS = Color.rgb(246, 241, 228);
+    private static final int TEKS = Color.rgb(246, 241, 228);
+    private static final String[] LEMBAGA = { "ID", "NU", "MD" };
     private static final String[] BAHASA = { "id", "ms", "en" };
     private static final String[] NAMA_BAHASA = { "Indonesia", "Melayu", "English" };
 
@@ -44,10 +45,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         root = soundRoot(this);
-        // Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya.
-        new File(root, "subuh").mkdirs();
-        new File(getExternalFilesDir(null), "album").mkdirs();
-        new File(getExternalFilesDir(null), "video").mkdirs();
+        siapkanFolder(this);
         if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
         draw();
     }
@@ -59,6 +57,13 @@ public class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         if (fokus != null) state.putString("fokus", fokus.name());
+    }
+
+    /** Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya. */
+    static void siapkanFolder(android.content.Context c) {
+        new File(soundRoot(c), "subuh").mkdirs();
+        new File(c.getExternalFilesDir(null), "album").mkdirs();
+        new File(c.getExternalFilesDir(null), "video").mkdirs();
     }
 
     static File soundRoot(android.content.Context c) {
@@ -105,7 +110,7 @@ public class MainActivity extends Activity {
             peringatan = fix;
         }
 
-        List<Baris> daftar = Baris.untuk(mode);
+        List<Baris> daftar = Baris.untuk(mode, Negara.saved(Updater.prefs(this)));
         // Satu kolom: kiri dan kanan hanya untuk mengganti nilai, bukan pindah kolom.
         LinearLayout kolom = new LinearLayout(this);
         kolom.setOrientation(LinearLayout.VERTICAL);
@@ -229,6 +234,7 @@ public class MainActivity extends Activity {
             case NEGARA: return getString(R.string.baris_negara);
             case LOKASI: return getString(R.string.baris_lokasi);
             case VOLUME: return getString(R.string.volume_azan);
+            case LEMBAGA: return getString(R.string.baris_lembaga);
             case HIJRIAH: return getString(R.string.baris_hijriah);
             case PENGINGAT: return getString(R.string.baris_pengingat);
             case TANDA: return getString(R.string.baris_tanda);
@@ -273,10 +279,12 @@ public class MainActivity extends Activity {
                 return kota.isEmpty() ? getString(R.string.belum_dipilih) : kota;
             }
             case VOLUME: return panah(Volume.label(this, Volume.saved(this)));
+            case LEMBAGA: return panah(getString(new int[] { R.string.lembaga_pemerintah, R.string.lembaga_nu, R.string.lembaga_md }[
+                    java.util.Arrays.asList(LEMBAGA).indexOf(Hijri.lembaga(Updater.prefs(this)))]));
             case HIJRIAH: return panah(Hijri.label(hariIniDiKota(), Hijri.saved(this), bulan()));
             case LATAR: return panah(Latar.label(this, Latar.saved(this)));
             case PENGINGAT: {
-                int n = Updater.prefs(this).getInt("pengingat", 5);
+                int n = Updater.prefs(this).getInt("pengingat", Pengingat.BAWAAN);
                 return panah(n == 0 ? getString(R.string.padam) : getString(R.string.menit, n));
             }
             case TANDA: return panah(getString(Updater.prefs(this).getBoolean("tanda", true) ? R.string.bel : R.string.senyap));
@@ -290,8 +298,7 @@ public class MainActivity extends Activity {
             case TAMPIL_INFAK: return saklar("tampil_infak");
             case DATA_HP: return getString(R.string.buka_petunjuk);
             case GANTI_FOTO: {
-                int d = Latar.detik(this);
-                return panah(d < 60 ? getString(R.string.detik, d) : getString(R.string.menit, d / 60));
+                return panah(getString(R.string.detik, Latar.detik(this)));
             }
             case PEMBARUAN: {
                 Pembaruan u = Pasang.tersimpan(this);
@@ -337,7 +344,10 @@ public class MainActivity extends Activity {
         } else if (b == Baris.NEGARA) {
             Negara[] n = Negara.values();
             Negara baru = n[Baris.geser(Negara.saved(prefs).ordinal(), arah, n.length)];
-            prefs.edit().putString("negara", baru.name()).commit();
+            // Koreksi manual milik kalender lama tidak ikut pindah.
+            prefs.edit().putString("negara", baru.name()).remove("hijriah").remove("hijriah_repo").commit();
+            fokus = b;
+            draw();
             muatUlang();
             return;
         } else if (b == Baris.BAHASA) {
@@ -346,16 +356,22 @@ public class MainActivity extends Activity {
             recreate();
             return;
         } else if (b == Baris.VOLUME) {
-            int i = 0;
-            while (i < Volume.CHOICES.length - 1 && Volume.CHOICES[i] != Volume.saved(this)) i++;
-            int baru = Volume.CHOICES[Baris.geser(i, arah, Volume.CHOICES.length)];
+            int baru = Volume.geser(Volume.saved(this), arah);
             prefs.edit().putInt("volume", baru).apply();
             // Contoh bunyi pada volume yang dipilih.
             play(null);
             restoreVolume = Volume.apply(this, baru);
             bunyi = b;
+        } else if (b == Baris.LEMBAGA) {
+            boolean dariMd = "MD".equals(Hijri.lembaga(prefs));
+            int i = Baris.geser(java.util.Arrays.asList(LEMBAGA).indexOf(Hijri.lembaga(prefs)), arah, LEMBAGA.length);
+            prefs.edit().putString("lembaga", LEMBAGA[i]).remove("hijriah").remove("hijriah_repo").commit();
+            segar();
+            // Hanya Muhammadiyah yang jadwal salatnya berbeda. Jadwal lama dipertahankan sampai yang baru tiba.
+            if (dariMd || "MD".equals(LEMBAGA[i])) unduhUlang();
+            return;
         } else if (b == Baris.HIJRIAH) {
-            int i = Baris.geser(Hijri.saved(this) + 2, arah, Hijri.CORRECTIONS.length);
+            int i = Baris.geser(Hijri.saved(this).koreksi + 2, arah, Hijri.CORRECTIONS.length);
             prefs.edit().putInt("hijriah", Hijri.CORRECTIONS[i]).apply();
         } else if (b == Baris.LATAR) {
             // Video hanya ditawarkan bila berkasnya ada di TV.
@@ -366,24 +382,26 @@ public class MainActivity extends Activity {
             prefs.edit().putString("latar", baru).apply();
             if ("album".equals(baru)) toast(getString(R.string.album_petunjuk));
         } else if (b == Baris.PENGINGAT) {
-            prefs.edit().putInt("pengingat", berikut(Pengingat.MENIT, prefs.getInt("pengingat", 5), arah)).apply();
+            int kini = prefs.getInt("pengingat", Pengingat.BAWAAN);
+            prefs.edit().putInt("pengingat", Baris.langkah(kini, arah, 0, Pengingat.MAKS)).apply();
         } else if (waktu(b) != null) {
             Schedule.Prayer w = waktu(b);
             String[] kunci = { "hitung_azan_", "iqomah_", "salat_" };
-            int[][] pilihan = { MasjidSimpan.MENIT_AZAN, MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.MENIT_SALAT };
-            putar(kunci[jenisWaktu(b)] + w, pilihan[jenisWaktu(b)], menitWaktu(b), arah);
+            int[][] batas = { MasjidSimpan.BATAS_AZAN, MasjidSimpan.BATAS_IQOMAH, MasjidSimpan.BATAS_SALAT };
+            putar(kunci[jenisWaktu(b)] + w, batas[jenisWaktu(b)], menitWaktu(b), arah);
         } else if (b == Baris.SAPAAN) {
             return;
         } else if (b == Baris.TATA_LETAK || b == Baris.TEMA) {
             String kunci = b == Baris.TATA_LETAK ? "kolom" : "terang";
             prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, false)).apply();
         } else if (b == Baris.JUMAT_MENIT) {
-            putar("jumat_menit", MasjidSimpan.MENIT_JUMAT, MasjidSimpan.atur(this).jumat, arah);
+            putar("jumat_menit", MasjidSimpan.BATAS_JUMAT, MasjidSimpan.atur(this).jumat, arah);
         } else if (b == Baris.TAMPIL_KAS || b == Baris.TAMPIL_INFAK) {
             String kunci = b == Baris.TAMPIL_KAS ? "tampil_kas" : "tampil_infak";
             prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, false)).apply();
         } else if (b == Baris.GANTI_FOTO) {
-            prefs.edit().putInt("ganti_foto", berikut(Latar.DETIK, Latar.detik(this), arah)).apply();
+            int detik = Baris.langkah(Latar.detik(this), arah, Latar.DETIK_MIN, Latar.DETIK_MAKS);
+            prefs.edit().putInt("ganti_foto", detik).apply();
         } else if (b == Baris.BERANDA) {
             prefs.edit().putBoolean("beranda", !prefs.getBoolean("beranda", true)).apply();
         } else if (b == Baris.TANDA || b == Baris.UCAPAN) {
@@ -404,8 +422,8 @@ public class MainActivity extends Activity {
         return panah(getString(Updater.prefs(this).getBoolean(kunci, false) ? R.string.nyala : R.string.padam));
     }
 
-    private void putar(String kunci, int[] pilihan, int kini, int arah) {
-        Updater.prefs(this).edit().putInt(kunci, berikut(pilihan, kini, arah)).apply();
+    private void putar(String kunci, int[] batas, int kini, int arah) {
+        Updater.prefs(this).edit().putInt(kunci, Baris.langkah(kini, arah, batas[0], batas[1])).apply();
     }
 
     private void dataHp() {
@@ -476,12 +494,6 @@ public class MainActivity extends Activity {
         }).start();
     }
 
-    private static int berikut(int[] pilihan, int kini, int arah) {
-        int i = 0;
-        while (i < pilihan.length - 1 && pilihan[i] != kini) i++;
-        return pilihan[Baris.geser(i, arah, pilihan.length)];
-    }
-
     private void tekan(Baris b) {
         if (b == Baris.LOKASI) pilihWilayah();
         else if (b == Baris.REMOTE) pickRemote();
@@ -525,7 +537,7 @@ public class MainActivity extends Activity {
             if (f.length >= 6 && f[0].equals(day)) {
                 String[] salat = getResources().getStringArray(R.array.salat);
                 return getString(R.string.hari_ini, salat[0], f[1], salat[1], f[2], salat[2], f[3], salat[3], f[4], salat[4], f[5],
-                        Negara.saved(p).sumber);
+                        "MD".equals(Hijri.lembaga(p)) ? "KHGT Muhammadiyah" : Negara.saved(p).sumber);
             }
         }
         return getString(Negara.wilayah(p).isEmpty() ? R.string.pilih_lokasi : R.string.jadwal_belum);
@@ -606,6 +618,10 @@ public class MainActivity extends Activity {
     // Wilayah berganti: jadwal lama dibuang lalu diunduh yang baru.
     private void muatUlang() {
         Updater.file(this).delete();
+        unduhUlang();
+    }
+
+    private void unduhUlang() {
         segar();
         if (Negara.wilayah(Updater.prefs(this)).isEmpty()) return;
         toast(getString(R.string.mengunduh));

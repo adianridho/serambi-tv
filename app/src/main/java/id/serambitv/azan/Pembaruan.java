@@ -6,6 +6,8 @@ import org.json.JSONObject;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -21,6 +23,7 @@ final class Pembaruan {
     String sha256;
     final Map<String, Integer> hijriah = new HashMap<>();
     private JSONObject jadwal = new JSONObject();
+    private JSONObject bulan = new JSONObject();
 
     static String alamat(String repo) {
         return "https://raw.githubusercontent.com/" + repo + "/main/pembaruan/pembaruan.json";
@@ -45,10 +48,35 @@ final class Pembaruan {
             }
             JSONObject j = o.optJSONObject("jadwal");
             if (j != null) p.jadwal = j;
+            JSONObject b = o.optJSONObject("bulan");
+            if (b != null) p.bulan = b;
             return p;
         } catch (JSONException e) {
             return null;
         }
+    }
+
+    /**
+     * Awal bulan Hijriah yang diumumkan (sidang isbat, ikhbar NU) untuk satu lembaga.
+     * Yang meleset lebih dari 3 hari dari perkiraan dianggap salah ketik.
+     */
+    Map<Integer, LocalDate> bulan(String lembaga) {
+        Map<Integer, LocalDate> baik = new HashMap<>();
+        JSONObject o = bulan.optJSONObject(lembaga);
+        if (o == null) return baik;
+        Kalender dasar = Kalender.dasar(lembaga);
+        for (Iterator<String> i = o.keys(); i.hasNext(); ) {
+            String nama = i.next();
+            Integer kunci = Kalender.bacaKunci(nama);
+            if (kunci == null) continue;
+            try {
+                LocalDate t = LocalDate.parse(o.optString(nama));
+                if (Math.abs(ChronoUnit.DAYS.between(dasar.perkiraan(kunci), t)) <= 3) baik.put(kunci, t);
+            } catch (java.time.DateTimeException rusak) {
+                // tanggal mustahil
+            }
+        }
+        return baik;
     }
 
     /** Baris jadwal ralat untuk satu wilayah (tanda "NEGARA|wilayah"); baris kacau dibuang. */

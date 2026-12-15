@@ -82,6 +82,10 @@
     <string name="baris_bahasa">Language</string>
     <string name="baris_negara">Country</string>
     <string name="baris_lokasi">City</string>
+    <string name="baris_lembaga">Hijri authority</string>
+    <string name="lembaga_pemerintah">Government (Kemenag)</string>
+    <string name="lembaga_nu">Nahdlatul Ulama</string>
+    <string name="lembaga_md">Muhammadiyah</string>
     <string name="baris_hijriah">Hijri date</string>
     <string name="baris_latar">Background</string>
     <string name="belum_dipilih">Not selected</string>
@@ -217,9 +221,9 @@
         <item quantity="one">%1$s in %2$d minute</item>
         <item quantity="other">%1$s in %2$d minutes</item>
     </plurals>
-    <string name="baris_sapaan">Greeting</string>
+    <string name="baris_sapaan">Name in greeting</string>
     <string name="sapaan_otomatis">Automatic</string>
-    <string name="sapaan_petunjuk">For example: Welcome</string>
+    <string name="sapaan_petunjuk">Name or title after the greeting, for example: Mr. Smith</string>
     <string name="simpan_sapaan">Save</string>
     <string name="azan_mati">Off (no adhan)</string>
     <string name="mundur_azan_nama">%1$s adhan countdown</string>
@@ -233,4 +237,13 @@
     <string name="tema_terang">Light</string>
     <string name="poster_penuh">Posters are full (12). Delete an old one first.</string>
     <string name="tutup_kembali">Press Back to close</string>
+    <string name="siap_judul">Setting up your TV</string>
+    <string name="siap_selesai">Your TV is ready</string>
+    <string name="siap_jangan">Keep the TV on</string>
+    <string-array name="siap_langkah">
+        <item>Backup saved</item>
+        <item>Serambi TV installed</item>
+        <item>Tidying apps</item>
+        <item>Done</item>
+    </string-array>
 </resources>

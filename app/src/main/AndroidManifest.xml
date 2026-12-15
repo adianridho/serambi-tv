@@ -16,7 +16,7 @@
     </queries>
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <application android:allowBackup="false" android:label="Serambi TV" android:banner="@drawable/banner">
+    <application android:allowBackup="false" android:label="Serambi TV" android:icon="@mipmap/ic_launcher" android:banner="@drawable/banner">
 
         <activity
             android:name=".MainActivity"
@@ -53,6 +53,14 @@
             android:name=".PilihModeActivity"
             android:exported="false"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <!-- Layar selama pemasangan; hanya shell adb (izin DUMP) yang boleh membukanya. -->
+        <activity
+            android:name=".PersiapanActivity"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
 
         <activity
             android:name=".AdzanActivity"

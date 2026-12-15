@@ -11,27 +11,27 @@ public class PengingatTest {
 
     private static LocalDateTime jam(String t) { return LocalDateTime.parse("2027-02-10T" + t); }
 
-    @Test public void limaMenitSebelumSalat() {
-        Pengingat.Kejadian k = Pengingat.due(s, jam("12:05:00"), 5, false, "");
-        assertEquals("DZUHUR", k.nama);
-        assertEquals("2027-02-10:REM:DZUHUR", k.kunci);
+    @Test public void kartuTampilPenuhTigaMenit() {
+        assertEquals(3, Pengingat.BAWAAN);
+        assertEquals("DZUHUR", Pengingat.aktif(s, jam("12:07:00"), 3, false).nama);
+        // TV baru dinyalakan atau layanan baru hidup di tengah jendela: kartu tetap muncul.
+        assertEquals("DZUHUR", Pengingat.aktif(s, jam("12:08:40"), 3, false).nama);
+        assertEquals("DZUHUR", Pengingat.aktif(s, jam("12:09:59"), 3, false).nama);
     }
-
-    @Test public void tidakDiulang() { assertNull(Pengingat.due(s, jam("12:05:30"), 5, false, "2027-02-10:REM:DZUHUR")); }
 
     @Test public void diLuarMenitnya() {
-        assertNull(Pengingat.due(s, jam("12:04:59"), 5, false, ""));
-        assertNull(Pengingat.due(s, jam("12:06:00"), 5, false, ""));
+        assertNull(Pengingat.aktif(s, jam("12:06:59"), 3, false));
+        assertNull(Pengingat.aktif(s, jam("12:10:00"), 3, false));
     }
 
-    @Test public void dimatikan() { assertNull(Pengingat.due(s, jam("12:05:00"), 0, false, "")); }
+    @Test public void dimatikan() { assertNull(Pengingat.aktif(s, jam("12:09:00"), 0, false)); }
 
     @Test public void imsakHanyaSaatRamadan() {
-        assertNull(Pengingat.due(s, jam("04:25:00"), 5, false, ""));
-        assertEquals("IMSAK", Pengingat.due(s, jam("04:25:00"), 5, true, "").nama);
+        assertNull(Pengingat.aktif(s, jam("04:28:00"), 3, false));
+        assertEquals("IMSAK", Pengingat.aktif(s, jam("04:28:00"), 3, true).nama);
     }
 
-    @Test public void jadwalKosong() { assertNull(Pengingat.due(Schedule.parse(""), jam("12:05:00"), 5, false, "")); }
+    @Test public void jadwalKosong() { assertNull(Pengingat.aktif(Schedule.parse(""), jam("12:09:00"), 3, false)); }
 
     // Kartu pengingat tetap tampil sampai azan; angkanya ikut berkurang.
     @Test public void sisaMenitSampaiAzan() {

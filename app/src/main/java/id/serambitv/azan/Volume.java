@@ -6,7 +6,12 @@ import android.media.AudioManager;
 /** Volume azan: ikut volume TV, atau tingkat tetap yang dikembalikan setelah azan. */
 final class Volume {
     static final int FOLLOW_TV = -1;
-    static final int[] CHOICES = { FOLLOW_TV, 25, 50, 75, 100 };
+
+    /** Naik turun satu persen; "ikut volume TV" berada sebelum 1 dan sesudah 100. */
+    static int geser(int percent, int arah) {
+        int baru = Baris.langkah(percent == FOLLOW_TV ? 0 : percent, arah, 0, 100);
+        return baru == 0 ? FOLLOW_TV : baru;
+    }
 
     static int level(int percent, int max) {
         return Math.max(1, Math.min(max, Math.round(max * percent / 100f)));

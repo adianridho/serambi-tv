@@ -33,6 +33,8 @@ public class WatchService extends AccessibilityService {
             remote = null;
         }
         if ("remote".equals(key) || "mode".equals(key) || "bahasa".equals(key)) remote = Remote.sync(this, remote);
+        // Kartu disusun ulang pada detik berikutnya bila setelannya masih meminta.
+        if ("pengingat".equals(key) || "mode".equals(key) || "bahasa".equals(key)) hapusSpanduk();
     };
 
     private final Runnable tick = new Runnable() {
@@ -58,7 +60,6 @@ public class WatchService extends AccessibilityService {
     };
 
     // Di bawah Android 13 tidak ada bendera exported; penerima ini sudah dibatasi izin DUMP.
-    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     private final Runnable keBeranda = () -> {
         Log.i(TAG, "tombol Home: beranda dibuka");
         bukaBeranda();
@@ -74,6 +75,8 @@ public class WatchService extends AccessibilityService {
         }
     };
 
+    // Cabang tanpa penanda hanya berjalan di bawah Android 13, yang belum mengenalnya.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     @Override protected void onServiceConnected() {
         IntentFilter tutup = new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
         if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(home, tutup, Context.RECEIVER_EXPORTED);
@@ -120,6 +123,7 @@ public class WatchService extends AccessibilityService {
         if (modified != loaded) {
             loaded = modified;
             schedule = Schedule.parse(Updater.read(this));
+            hapusSpanduk(); // jadwal berganti: kartu lama tidak berlaku
         }
         SharedPreferences prefs = Updater.prefs(this);
         LocalDateTime now = LocalDateTime.now(Negara.zona(this));
@@ -131,14 +135,12 @@ public class WatchService extends AccessibilityService {
             show("IMSAK", false);
             return;
         }
-        int menit = prefs.getInt("pengingat", 5);
-        Pengingat.Kejadian ingat = Pengingat.due(schedule, now, menit,
-                Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)), prefs.getString("lastIngat", ""));
-        if (ingat != null) {
-            prefs.edit().putString("lastIngat", ingat.kunci).commit();
-            // Layar masjid sudah menghitung mundur sendiri.
-            if (!MasjidActivity.tampak) spanduk(ingat.nama, ingat.pada);
-        }
+        // Dihitung ulang tiap detik, jadi kartu tetap muncul walau TV baru dinyalakan di tengah jendelanya.
+        Pengingat.Kejadian ingat = Pengingat.aktif(schedule, now, prefs.getInt("pengingat", Pengingat.BAWAAN),
+                Hijri.isRamadan(now.toLocalDate(), Hijri.saved(this)));
+        // Layar masjid sudah menghitung mundur sendiri.
+        if (MasjidActivity.tampak) hapusSpanduk();
+        else if (ingat != null && (pil == null || !pilPada.equals(ingat.pada))) spanduk(ingat.nama, ingat.pada);
         Schedule.Due due = schedule.due(now, prefs.getString("lastKey", ""));
         if (due == null) return;
         // Disimpan lebih dulu agar tidak dobel kalau layanan dimulai ulang.

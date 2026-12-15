@@ -10,10 +10,17 @@ public class BarisTest {
         assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.SAPAAN, Baris.LATAR, Baris.GANTI_FOTO, Baris.BERANDA, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
     }
 
-    @Test public void muslimLengkap() { assertEquals(21, Baris.untuk(Mode.MUSLIM).size()); }
+    @Test public void muslimLengkap() { assertEquals(22, Baris.untuk(Mode.MUSLIM).size()); }
+
+    @Test public void penetapanHijriahHanyaDiIndonesia() {
+        assertEquals(false, Baris.untuk(Mode.MUSLIM, Negara.ID).contains(Baris.LEMBAGA));
+        assertEquals(false, Baris.untuk(Mode.MASJID, Negara.ID).contains(Baris.LEMBAGA));
+        assertEquals(false, Baris.untuk(Mode.MUSLIM, Negara.MY).contains(Baris.LEMBAGA));
+        assertEquals(false, Baris.untuk(Mode.UMUM, Negara.ID).contains(Baris.LEMBAGA));
+    }
 
     // Pemasangan baru harus bisa memilih kota.
-    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(21, Baris.untuk(null).size()); }
+    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(22, Baris.untuk(null).size()); }
 
     @Test public void geserMelingkar() {
         assertEquals(3, Baris.geser(0, -1, 4));
@@ -45,5 +52,14 @@ public class BarisTest {
         assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.TEMA));
         // Layar masjid tidak memakai sapaan.
         assertEquals(false, m.contains(Baris.SAPAAN));
+    }
+
+    @Test public void angkaNaikTurunPerSatu() {
+        assertEquals(4, Baris.langkah(3, 1, 0, 30));
+        assertEquals(2, Baris.langkah(3, -1, 0, 30));
+        assertEquals(30, Baris.langkah(0, -1, 0, 30));
+        assertEquals(0, Baris.langkah(30, 1, 0, 30));
+        // Nilai lama di luar rentang dirapikan dulu.
+        assertEquals(59, Baris.langkah(75, -1, 1, 60));
     }
 }

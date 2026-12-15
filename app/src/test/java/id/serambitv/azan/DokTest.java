@@ -22,7 +22,8 @@ public class DokTest {
     }
 
     @Test public void sapaanBuatanSendiri() {
-        assertEquals("Selamat Pagi JAKARTAAA!!!", Dok.sapaan("  Selamat Pagi JAKARTAAA!!!  ", "Selamat pagi"));
+        assertEquals("Selamat pagi Jakarta", Dok.sapaan("  Jakarta  ", "Selamat pagi"));
+        assertEquals("Good evening Team", Dok.sapaan("Team", "Good evening"));
         assertEquals("Selamat pagi", Dok.sapaan("   ", "Selamat pagi"));
         assertEquals("Selamat pagi", Dok.sapaan(null, "Selamat pagi"));
     }

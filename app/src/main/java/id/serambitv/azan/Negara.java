@@ -62,7 +62,9 @@ enum Negara {
 
     /** Kunci wilayah: unduhan lama dibuang bila kunci ini berubah. */
     static String tanda(SharedPreferences p) {
-        return saved(p) + "|" + wilayah(p) + (saved(p) == ID ? "|" + p.getString("prov", "") : "");
+        return saved(p) + "|" + wilayah(p) + (saved(p) == ID ? "|" + p.getString("prov", "") : "")
+                // Jadwal Muhammadiyah berbeda, jadi jadwal Kemenag lama tidak boleh tercampur.
+                + ("MD".equals(Hijri.lembaga(p)) ? "|MD" : "");
     }
 
     static int selisihBrunei(String distrik) {

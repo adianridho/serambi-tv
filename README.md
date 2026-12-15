@@ -1,3 +1,5 @@
+<p><img src="docs/gambar/logo.png" alt="Serambi TV" width="360"></p>
+
 # Serambi TV
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Melayu (Malaysia)](README.ms-MY.md) · [Melayu (Brunei)](README.ms-BN.md) · [Melayu (Singapura)](README.ms-SG.md)

@@ -47,6 +47,7 @@ public class MasjidActivity extends Activity {
     private float k;
     private Context teks;
     private MasjidData data;
+    private List<MasjidData.Kutipan> bawaan = new ArrayList<>();
     private Schedule jadwal;
     private Slide slide;
     private ImageView latar;
@@ -115,6 +116,7 @@ public class MasjidActivity extends Activity {
         if (ubah != dibaca) {
             dibaca = ubah;
             data = MasjidSimpan.baca(this);
+            bawaan = KutipanBawaan.muat(this);
             jadwal = Schedule.parse(Updater.read(this));
             poster = MasjidSimpan.posters(this);
             kunci = "";
@@ -130,7 +132,7 @@ public class MasjidActivity extends Activity {
         if (s.fase == MasjidJadwal.Fase.BIASA && !redup
                 && Tayang.boleh(jadwal, now, MasjidSimpan.angkaHp(this, 0), MasjidSimpan.angkaHp(this, 1))) {
             boolean kas = p.getBoolean("tampil_kas", false), infak = p.getBoolean("tampil_infak", false);
-            int kutipan = data.kutipanAktif().size();
+            int kutipan = data.kutipanTayang(bawaan, System.currentTimeMillis() / 1000).size();
             // Pada tata letak kolom, poster dan kutipan tampil di area besar, bukan selayar penuh.
             layar = Tayang.layar(Tayang.giliran(kas, infak, kolom ? Collections.<String>emptyList() : poster, kolom ? 0 : kutipan), detik);
             if (kolom) {
@@ -143,7 +145,7 @@ public class MasjidActivity extends Activity {
         // Digambar ulang saat layar berganti; di antaranya cukup angka yang diperbarui.
         boolean hitungMundur = s.fase == MasjidJadwal.Fase.AZAN || s.fase == MasjidJadwal.Fase.IQOMAH;
         String baru = s.fase + "/" + s.salat + "/" + layar + "/" + area + "/" + now.toLocalDate()
-                + "/" + (redup ? now.getMinute() + 1 : 0) + "/" + (hitungMundur ? detik / Tayang.DETIK : 0);
+                + "/" + (redup ? now.getMinute() + 1 : 0) + "/" + (hitungMundur ? detik / Tayang.DETIK : 0) + "/" + (data.bawaan ? detik / 60 : 0);
         if (!baru.equals(kunci)) {
             kunci = baru;
             warna(p.getBoolean("terang", false));
@@ -258,10 +260,10 @@ public class MasjidActivity extends Activity {
     }
 
     private void kutipan(int i, int left, int top, int lebar, int tinggi, int ukuran) {
-        List<MasjidData.Kutipan> aktif = data.kutipanAktif();
+        List<MasjidData.Kutipan> aktif = data.kutipanTayang(bawaan, System.currentTimeMillis() / 1000);
         if (i >= aktif.size()) return;
         MasjidData.Kutipan q = aktif.get(i);
-        TextView t = tulis(q.isi, left, top, lebar, tinggi - 60, ukuran, teksW, 300, Gravity.CENTER_HORIZONTAL);
+        TextView t = tulis(KutipanBawaan.satukanArab(q.isi), left, top, lebar, tinggi - 60, ukuran, teksW, 300, Gravity.CENTER_HORIZONTAL);
         t.setSingleLine(false);
         t.setEllipsize(null);
         // Kutipan panjang mengecil sampai muat.
@@ -377,6 +379,9 @@ public class MasjidActivity extends Activity {
     /** Teks panjang ("jadwal belum terunduh") dikecilkan, bukan dipotong. */
     private void muatSatuBaris(TextView v) {
         int besar = Math.round(v.getTextSize());
+        // Ukuran otomatis tidak bekerja pada setSingleLine; batasi satu baris dengan cara ini.
+        v.setSingleLine(false);
+        v.setMaxLines(1);
         v.setAutoSizeTextTypeUniformWithConfiguration(Math.max(1, besar / 2), Math.max(2, besar), 1,
                 TypedValue.COMPLEX_UNIT_PX);
     }
@@ -403,9 +408,12 @@ public class MasjidActivity extends Activity {
         letak(new IkonSenyap(this, teksW), kiri, 478, 56, 56);
         ((FrameLayout.LayoutParams) ajakan.getLayoutParams()).leftMargin = Math.round((kiri + 74) * k);
         kotak(120, 556, 1040, 2, aksen, 0, 0);
-        List<MasjidData.Kutipan> aktif = data.kutipanAktif();
-        if (aktif.isEmpty()) tulis(pesan, 40, 590, 1200, 46, 28, aksen, 400, Gravity.CENTER_HORIZONTAL);
-        else kutipan((int) (System.currentTimeMillis() / 1000 / Tayang.DETIK % aktif.size()), 140, 568, 1000, 140, 28);
+        List<MasjidData.Kutipan> aktif = data.kutipanTayang(bawaan, System.currentTimeMillis() / 1000);
+        // Bidang bawah hanya dua baris lebih: kutipan panjang dilewati agar tidak terpotong.
+        List<Integer> muat = new ArrayList<>();
+        for (int i = 0; i < aktif.size(); i++) if (aktif.get(i).isi.length() <= 250) muat.add(i);
+        if (muat.isEmpty()) tulis(pesan, 40, 590, 1200, 46, 28, aksen, 400, Gravity.CENTER_HORIZONTAL);
+        else kutipan(muat.get((int) (System.currentTimeMillis() / 1000 / Tayang.DETIK % muat.size())), 140, 568, 1000, 140, 28);
         jam = tulis("", 1060, 30, 180, 48, 32, redupTeks, 400, Gravity.END);
     }
 

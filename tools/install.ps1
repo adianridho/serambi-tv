@@ -1,7 +1,9 @@
 # Pasang Serambi TV. Contoh: .\tools\install.ps1 -Ip 192.168.1.50 -Beranda -Jam24 -LayarDiamMenit 5
 # -Cepat : animasi menu dua kali lebih cepat.
+# -Daftar <berkas> [-Ikut paket] : debloat sesudah aplikasi terpasang, sehingga TV menampilkan kemajuannya.
 # -Notif ya|tidak : kirim notif pemasangan ke pembuat (tanpa ini ditanyakan). -Negara untuk notif.
-param([Parameter(Mandatory)][string]$Ip, [string]$Apk, [switch]$Beranda, [switch]$Jam24, [switch]$Cepat, [int]$LayarDiamMenit = 0, [string]$Negara, [string]$Notif)
+param([Parameter(Mandatory)][string]$Ip, [string]$Apk, [switch]$Beranda, [switch]$Jam24, [switch]$Cepat, [int]$LayarDiamMenit = 0, [string]$Negara, [string]$Notif, [string]$Daftar, [string[]]$Ikut = @())
+if ($Daftar -and -not (Test-Path $Daftar)) { throw "Daftar debloat tidak ditemukan: $Daftar" }
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 # APK hasil bangun sendiri; bila tidak ada, unduh rilis dari repo (tanpa perlu JDK).
 if (-not $Apk) {
@@ -21,12 +23,15 @@ adb -s $s install -r $Apk
 if ($LASTEXITCODE -ne 0) { & "$PSScriptRoot\notif.ps1" -Ip $Ip -Status gagal -Negara $Negara -Notif $Notif; throw "Pemasangan gagal" }
 
 function Simpan($nama, $nilai) { $f = "$PSScriptRoot\$nama-$Ip.txt"; if (-not (Test-Path $f)) { Set-Content $f $nilai -Encoding ascii } }
+# Layar "menyiapkan TV": membuka atau memajukan langkahnya (1-4).
+function Layar($n) { adb -s $s shell am start -W -n id.serambitv.azan/.PersiapanActivity --ei langkah $n | Out-Null }
+Layar 2
 $lama = "$(adb -s $s shell settings get secure enabled_accessibility_services)".Trim()
 $on = "$(adb -s $s shell settings get secure accessibility_enabled)".Trim()
 Simpan 'nilai-awal' @($lama, $on)
 # layanan lain yang sudah aktif tetap dipertahankan
-$daftar = @($lama -split ':' | Where-Object { $_ -and $_ -ne 'null' -and $_ -ne $svc }) + $svc
-adb -s $s shell settings put secure enabled_accessibility_services ($daftar -join ':')
+$layanan = @($lama -split ':' | Where-Object { $_ -and $_ -ne 'null' -and $_ -ne $svc }) + $svc
+adb -s $s shell settings put secure enabled_accessibility_services ($layanan -join ':')
 adb -s $s shell settings put secure accessibility_enabled 1
 Simpan 'screensaver' "$(adb -s $s shell settings get secure screensaver_components)".Trim()
 adb -s $s shell settings put secure screensaver_components id.serambitv.azan/.JadwalDream
@@ -59,14 +64,19 @@ if ($Beranda) {
     }
     if ((Menu) -eq 'id.serambitv.azan') { Write-Host "Beranda Serambi aktif." } else { Write-Warning "Beranda belum menjadi menu utama. Menu bawaan dibiarkan hidup." }
 }
-# Buka aplikasi dulu agar foldernya dibuat oleh aplikasi sendiri, baru berkas disalin ke dalamnya.
-adb -s $s shell am start -W -n id.serambitv.azan/.MainActivity | Out-Null
-Start-Sleep 3
+# Folder aplikasi sudah dibuat oleh layar persiapan, jadi berkas bisa disalin ke dalamnya.
 # Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
 $suara = Join-Path $PSScriptRoot '..\suara-azan'
 $adzan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
 if ((Test-Path $suara) -and -not (adb -s $s shell ls $adzan 2>$null | Select-String '\.mp3')) { & "$PSScriptRoot\suara.ps1" -Ip $Ip -Folder $suara -Subuh subuh }
+if ($Daftar) {
+    Layar 3
+    try { & "$PSScriptRoot\debloat.ps1" -Ip $Ip -Daftar $Daftar -Ikut $Ikut -Terapkan }
+    catch { Write-Warning "Debloat tidak selesai: $_" }
+}
 & "$PSScriptRoot\catat.ps1" -Ip $Ip
+Layar 4
+Start-Sleep 5
 # Tampilkan beranda: layanan Serambi membuka berandanya di atas beranda bawaan.
 adb -s $s shell input keyevent 3 | Out-Null
 Write-Host "Serambi TV terpasang."
