@@ -6,9 +6,28 @@
 
 Serambi TV mengubah Android TV atau Google TV menjadi beranda yang tenang dengan azan tepat waktu, untuk Indonesia, Malaysia, Singapura, dan Brunei. Gratis.
 
-![Home](docs/gambar/beranda-id.jpg)
-![Azan](docs/gambar/saver-id.jpg)
-![Mode Masjid](docs/gambar/masjid.jpg)
+![Beranda mode Muslim](docs/gambar/tv/muslim-beranda-id.jpg)
+![Screensaver dengan jadwal salat](docs/gambar/tv/muslim-screensaver-id.jpg)
+![Mode Masjid](docs/gambar/tv/masjid-layar-id.jpg)
+
+## Tampilan
+
+Tangkapan layar dari TV sungguhan (Xiaomi MiTV-AXSO2, 1920x1080). Tampilan Muslim dan Masjid di sini berbahasa Indonesia; aplikasi juga tersedia dalam bahasa Melayu dan Inggris.
+
+**Pilih mode dan mode Umum** (jam, tanggal, foto latar, tanpa azan)
+
+<p><img src="docs/gambar/tv/pilih-mode-id.jpg" width="49%" alt="Pilih mode"> <img src="docs/gambar/tv/umum-beranda-id.jpg" width="49%" alt="Beranda mode Umum"></p>
+<p><img src="docs/gambar/tv/umum-screensaver-id.jpg" width="49%" alt="Screensaver mode Umum"> <img src="docs/gambar/tv/umum-pengaturan-id.jpg" width="49%" alt="Pengaturan mode Umum"></p>
+
+**Mode Muslim** (jadwal salat, azan, pengingat, imsak dan berbuka)
+
+<p><img src="docs/gambar/tv/muslim-screensaver-id.jpg" width="49%" alt="Screensaver dengan jadwal"> <img src="docs/gambar/tv/muslim-pengingat-id.jpg" width="49%" alt="Pengingat 3 menit sebelum azan"></p>
+
+**Mode Masjid** (hitung mundur azan dan iqomah, layar salat, ayat dan hadis)
+
+<p><img src="docs/gambar/tv/masjid-kolom-id.jpg" width="49%" alt="Tata letak kolom, tema gelap"> <img src="docs/gambar/tv/masjid-terang-kolom-id.jpg" width="49%" alt="Tata letak kolom, tema terang"></p>
+<p><img src="docs/gambar/tv/masjid-hitung-mundur-id.jpg" width="49%" alt="Hitung mundur azan"> <img src="docs/gambar/tv/masjid-iqomah-id.jpg" width="49%" alt="Hitung mundur iqomah"></p>
+<p><img src="docs/gambar/tv/masjid-salat-id.jpg" width="49%" alt="Layar saat salat"> <img src="docs/gambar/tv/masjid-ayat-id.jpg" width="49%" alt="Ayat bawaan"></p>
 
 ## Fitur
 
@@ -53,7 +72,7 @@ Aplikasi tidak mengirim apa pun tentang Anda. Pemasang bisa menawarkan memberi t
 
 Debugging membuat komputer yang diizinkan di jaringan yang sama bisa mengendalikan TV. Matikan setelah selesai; remote web berhenti bila dimatikan. Remote web tidak terenkripsi, pakai hanya di jaringan yang Anda percaya.
 
-Versi awal sudah diuji di Xiaomi MiTV-AXSO2 (Android 11); mode Masjid dan fitur terbaru sejauh ini baru diuji di emulator.
+Diuji di Xiaomi MiTV-AXSO2 (Android 11): tiga mode, azan, iqomah, dan pemasangan dari awal; versi awal juga diuji di Xiaomi MiTV-MOSR4. Merek TV lain belum diuji.
 
 ## Kredit dan lisensi
 

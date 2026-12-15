@@ -6,9 +6,28 @@
 
 Serambi TV turns an Android TV or Google TV into a calm home screen that plays the azan on time, in Indonesia, Malaysia, Singapore and Brunei. It is free.
 
-![Home](docs/gambar/beranda-en.jpg)
-![Azan](docs/gambar/iqomah.jpg)
-![Mosque mode](docs/gambar/masjid.jpg)
+![Home screen](docs/gambar/tv/umum-beranda-en.jpg)
+![Screensaver with prayer times](docs/gambar/tv/muslim-screensaver-id.jpg)
+![Mosque mode](docs/gambar/tv/masjid-layar-id.jpg)
+
+## Screenshots
+
+Photos of a real TV (Xiaomi MiTV-AXSO2, 1920x1080). The Muslim and Mosque screens here are in Indonesian; the app also runs in Malay and English.
+
+**Choose a mode, and General mode** (clock, date, background photos, no azan)
+
+<p><img src="docs/gambar/tv/pilih-mode-en.jpg" width="49%" alt="Choose a mode"> <img src="docs/gambar/tv/umum-beranda-en.jpg" width="49%" alt="General mode home screen"></p>
+<p><img src="docs/gambar/tv/umum-screensaver-en.jpg" width="49%" alt="General mode screensaver"> <img src="docs/gambar/tv/umum-beranda-ms.jpg" width="49%" alt="General mode in Malay"></p>
+
+**Muslim mode** (prayer times, azan, reminders, imsak and iftar)
+
+<p><img src="docs/gambar/tv/muslim-screensaver-id.jpg" width="49%" alt="Screensaver with prayer times"> <img src="docs/gambar/tv/muslim-pengingat-id.jpg" width="49%" alt="Reminder 3 minutes before the azan"></p>
+
+**Mosque mode** (azan and iqomah countdowns, prayer screen, verses and hadith)
+
+<p><img src="docs/gambar/tv/masjid-kolom-id.jpg" width="49%" alt="Column layout, dark theme"> <img src="docs/gambar/tv/masjid-terang-kolom-id.jpg" width="49%" alt="Column layout, light theme"></p>
+<p><img src="docs/gambar/tv/masjid-hitung-mundur-id.jpg" width="49%" alt="Azan countdown"> <img src="docs/gambar/tv/masjid-iqomah-id.jpg" width="49%" alt="Iqomah countdown"></p>
+<p><img src="docs/gambar/tv/masjid-salat-id.jpg" width="49%" alt="Prayer screen"> <img src="docs/gambar/tv/masjid-ayat-id.jpg" width="49%" alt="Built-in verse"></p>
 
 ## What it does
 
@@ -53,7 +72,7 @@ The app sends nothing about you. The installer may ask to tell the author about 
 
 Debugging lets an authorised computer on the same network control the TV. Switch it off when you are done; the web remote stops working if you do. The web remote is not encrypted, so use it only on a network you trust.
 
-Tested on a Xiaomi MiTV-AXSO2 (Android 11) with an earlier version; Mosque mode and the newest features have so far been tested on an emulator only.
+Tested on a Xiaomi MiTV-AXSO2 (Android 11): all three modes, the azan, the iqomah countdown and a clean install; an earlier version was also tested on a Xiaomi MiTV-MOSR4. Other TV brands have not been tested.
 
 ## Credits and licence
 

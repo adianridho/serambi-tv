@@ -77,4 +77,4 @@ Dari https://islamiques.net/download-mp3-adzan-merdu/, tanpa tujuan komersial, *
 
 ## Tangkapan layar (docs/gambar)
 
-Menampilkan foto latar yang tercantum di atas, dengan lisensinya masing-masing.
+Menampilkan foto latar yang tercantum di atas, dengan lisensinya masing-masing; nama pembuat foto tampil di layar. Foto beranda di docs/gambar/tv juga memperlihatkan ikon aplikasi pihak ketiga (YouTube, Netflix, Prime Video, Vidio, dan lainnya) bawaan TV pengujinya; merek dagang itu milik pemiliknya masing-masing dan tidak berarti dukungan.
