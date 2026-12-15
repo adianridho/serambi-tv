@@ -26,7 +26,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Beranda mode Umum dan Muslim: jam, tanggal, latar, dan lima ubin aplikasi. */
+/** Beranda mode Umum dan Muslim: jam, tanggal, latar, dan deretan logo aplikasi. */
 public class BerandaActivity extends Activity {
     private static final int EMAS = Color.rgb(218, 180, 106);
     private static final int KUNING = Color.rgb(242, 180, 87);
@@ -38,6 +38,10 @@ public class BerandaActivity extends Activity {
     private TextView sapa, jam, tanggal, hijriah, ramadan, kredit;
     private Context teks;
     private boolean muslim;
+    private GarisLangit garis;
+    private Schedule jadwal;
+    private String fokusPaket = "";
+    private android.widget.PopupWindow terbuka;
 
     private static final class Context2 {
         int dasar, ubin, teks, redup, garis;
@@ -63,6 +67,8 @@ public class BerandaActivity extends Activity {
 
     @Override protected void onPause() {
         handler.removeCallbacks(tick);
+        // Tanpa ini popup tertinggal di layar saat tombol Home ditekan.
+        if (terbuka != null) terbuka.dismiss();
         super.onPause();
     }
 
@@ -93,7 +99,6 @@ public class BerandaActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(48), dp(32), dp(48), dp(20));
-        page.setClipChildren(false);
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout atas = new LinearLayout(this);
@@ -120,36 +125,21 @@ public class BerandaActivity extends Activity {
         hari.addView(tanggal);
         hari.addView(hijriah);
         baris.addView(hari, new LinearLayout.LayoutParams(0, -2, 1));
-        baris.addView(tombol(R.string.tombol_input, v -> masukan()));
-        baris.addView(tombol(R.string.tombol_wifi, v -> buka(new Intent(Settings.ACTION_WIFI_SETTINGS))));
-        baris.addView(tombol(R.string.tombol_setelan, v -> buka(new Intent(this, MainActivity.class))));
+        baris.addView(tombol(R.string.tombol_input, this::masukan));
+        baris.addView(tombol(R.string.tombol_wifi, this::jaringan));
+        baris.addView(tombol(R.string.tombol_setelan, v -> buka(new Intent(Settings.ACTION_SETTINGS))));
         page.addView(baris);
 
         page.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
-        LinearLayout ubin = new LinearLayout(this);
-        ubin.setGravity(Gravity.BOTTOM);
-        ubin.setClipChildren(false);
-        String[] nama = teks.getResources().getStringArray(R.array.kategori);
-        for (Kategori k : Kategori.values()) {
-            TextView t = tulisan(20, gaya.teks);
-            t.setText(nama[k.ordinal()]);
-            t.setGravity(Gravity.CENTER);
-            t.setFocusable(true);
-            t.setClickable(true);
-            sorot(t, false);
-            t.setOnFocusChangeListener((v, ada) -> sorot(t, ada));
-            t.setOnClickListener(v -> pilih(k, nama[k.ordinal()]));
-            // Muslim: lengkung serambi; Umum: kartu di bawah garis.
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(muslim ? 180 : 96), 1);
-            lp.setMargins(dp(8), 0, dp(8), 0);
-            ubin.addView(t, lp);
-            if (k == Kategori.VIDEO) t.requestFocus();
-        }
-        page.addView(ubin);
-        View garis = new View(this);
-        garis.setBackgroundColor(gaya.garis);
-        LinearLayout.LayoutParams lg = new LinearLayout.LayoutParams(-1, dp(3));
-        lg.setMargins(0, muslim ? 0 : dp(16), 0, 0);
+        TextView nama = tulisan(30, gaya.teks);
+        nama.setPadding(dp(8), 0, 0, dp(4));
+        nama.setSingleLine(true);
+        page.addView(nama);
+        View pertama = deretan(page, nama);
+        garis = new GarisLangit(this);
+        jadwal = muslim ? Schedule.parse(Updater.read(this)) : null;
+        LinearLayout.LayoutParams lg = new LinearLayout.LayoutParams(-1, dp(24));
+        lg.setMargins(0, dp(2), 0, 0);
         page.addView(garis, lg);
         kredit = tulisan(11, gaya.redup);
         kredit.setGravity(Gravity.END);
@@ -157,7 +147,7 @@ public class BerandaActivity extends Activity {
         page.addView(kredit, new LinearLayout.LayoutParams(-1, -2));
 
         setContentView(root);
-        ubin.getChildAt(0).requestFocus();
+        if (pertama != null) pertama.requestFocus();
         slide = new Slide(this);
         segar();
     }
@@ -166,7 +156,8 @@ public class BerandaActivity extends Activity {
         LocalDateTime now = LocalDateTime.now(muslim
                 ? Negara.zona(this) : java.time.ZoneId.systemDefault());
         jam.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
-        sapa.setText(muslim ? "Assalamualaikum" : teks.getResources().getStringArray(R.array.sapaan)[Kategori.waktu(now.getHour())]);
+        sapa.setText(Dok.sapaan(Updater.prefs(this).getString("sapaan", ""),
+                muslim ? "Assalamualaikum" : teks.getResources().getStringArray(R.array.sapaan)[Dok.waktu(now.getHour())]));
         tanggal.setText(now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Bahasa.locale(this))));
         hijriah.setVisibility(muslim ? View.VISIBLE : View.GONE);
         int sisa = muslim ? Hijri.hariKeRamadan(now.toLocalDate(), Hijri.saved(this)) : -1;
@@ -174,35 +165,178 @@ public class BerandaActivity extends Activity {
         if (muslim) hijriah.setText(Hijri.label(now.toLocalDate(), Hijri.saved(this),
                 teks.getResources().getStringArray(R.array.bulan_hijriah)));
         if (sisa > 0) ramadan.setText(teks.getResources().getQuantityString(R.plurals.ramadan_lagi, sisa, sisa));
+        // Muslim memakai terbit dan Maghrib dari jadwal resmi; selain itu jam 6 pagi dan 6 sore.
+        java.time.LocalTime terbit = java.time.LocalTime.of(6, 0), tenggelam = java.time.LocalTime.of(18, 0);
+        if (jadwal != null) {
+            java.time.LocalTime[] salat = jadwal.times(now.toLocalDate()), lain = jadwal.extras(now.toLocalDate());
+            if (salat != null) tenggelam = salat[Schedule.Prayer.MAGHRIB.ordinal()];
+            if (lain != null) terbit = lain[1];
+        }
+        garis.atur(WaktuLangit.siang(now.toLocalTime(), terbit, tenggelam),
+                WaktuLangit.posisi(now.toLocalTime(), terbit, tenggelam), gaya.garis);
         slide.tampil(latar, kredit);
     }
 
-    private void pilih(Kategori k, String judul) {
+    /**
+     * Semua aplikasi TV sebagai banner berlogo, lima per baris; baris berikutnya terlihat sebagian.
+     * Mengembalikan kartu yang perlu difokus.
+     */
+    private View deretan(LinearLayout page, TextView nama) {
         PackageManager pm = getPackageManager();
-        List<ResolveInfo> semua = pm.queryIntentActivities(
-                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0);
-        List<String> paket = new ArrayList<>(), nama = new ArrayList<>();
-        for (ResolveInfo r : semua) {
+        java.util.Map<String, ResolveInfo> info = new java.util.HashMap<>();
+        List<String[]> daftar = new ArrayList<>();
+        for (ResolveInfo r : pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)) {
             String p = r.activityInfo.packageName;
-            if (p.equals(getPackageName()) || !k.memuat(p) || paket.contains(p)) continue;
-            paket.add(p);
-            nama.add(r.loadLabel(pm).toString());
+            info.put(p, r);
+            daftar.add(new String[] { p, r.loadLabel(pm).toString() });
         }
-        if (paket.isEmpty()) {
-            android.widget.Toast.makeText(this, teks.getString(R.string.belum_ada_aplikasi), android.widget.Toast.LENGTH_LONG).show();
-        } else if (paket.size() == 1) {
-            buka(pm.getLeanbackLaunchIntentForPackage(paket.get(0)));
-        } else {
-            new AlertDialog.Builder(this).setTitle(judul)
-                    .setItems(nama.toArray(new String[0]), (d, i) -> buka(pm.getLeanbackLaunchIntentForPackage(paket.get(i))))
-                    .show();
+        if (daftar.isEmpty()) nama.setText(teks.getString(R.string.belum_ada_aplikasi));
+
+        LinearLayout semua = new LinearLayout(this);
+        semua.setOrientation(LinearLayout.VERTICAL);
+        semua.setClipChildren(false);
+        semua.setPadding(0, dp(8), 0, dp(8));
+        LinearLayout baris = null;
+        View pertama = null, terpilih = null;
+        List<String> urutan = Dok.urut(daftar);
+        for (int i = 0; i < urutan.size(); i++) {
+            if (i % 5 == 0) {
+                baris = new LinearLayout(this);
+                baris.setClipChildren(false);
+                semua.addView(baris, new LinearLayout.LayoutParams(-1, -2));
+            }
+            String p = urutan.get(i);
+            ResolveInfo r = info.get(p);
+            String judul = r.loadLabel(pm).toString();
+            View kartu = kartu(pm, r, judul);
+            kartu.setOnFocusChangeListener((v, ada) -> {
+                v.setScaleX(ada ? 1.1f : 1f);
+                v.setScaleY(ada ? 1.1f : 1f);
+                v.setForeground(ada ? bulat(Color.TRANSPARENT, muslim ? EMAS : Color.WHITE, 12, 3) : null);
+                if (ada) {
+                    fokusPaket = p;
+                    nama.setText(judul);
+                }
+            });
+            kartu.setOnClickListener(v -> buka(pm.getLeanbackLaunchIntentForPackage(p)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(152), dp(86));
+            lp.setMargins(dp(9), dp(8), dp(9), dp(8));
+            baris.addView(kartu, lp);
+            if (pertama == null) pertama = kartu;
+            if (p.equals(fokusPaket)) terpilih = kartu;
         }
+        android.widget.ScrollView gulir = new android.widget.ScrollView(this);
+        gulir.setVerticalScrollBarEnabled(false);
+        gulir.addView(semua);
+        page.addView(gulir, new LinearLayout.LayoutParams(-1, dp(156)));
+        return terpilih != null ? terpilih : pertama;
     }
 
-    // Daftar sumber (HDMI, siaran) milik sistem TV.
-    private void masukan() {
-        buka(new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUri(0).buildUpon().path("passthrough").build()),
-                new Intent("android.settings.TV_INPUT_SETTINGS"), new Intent(Settings.ACTION_SETTINGS));
+    /** Banner milik aplikasi itu sendiri; bila tidak punya, ikon dan namanya. */
+    private View kartu(PackageManager pm, ResolveInfo r, String judul) {
+        android.graphics.drawable.Drawable banner = r.activityInfo.loadBanner(pm);
+        if (banner == null) banner = r.activityInfo.applicationInfo.loadBanner(pm);
+        FrameLayout k = new FrameLayout(this);
+        k.setBackground(bulat(gaya.ubin, Color.TRANSPARENT, 12, 0));
+        k.setClipToOutline(true);
+        k.setFocusable(true);
+        k.setClickable(true);
+        k.setDefaultFocusHighlightEnabled(false);
+        k.setContentDescription(judul);
+        if (banner != null) {
+            ImageView g = new ImageView(this);
+            g.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            g.setImageDrawable(banner);
+            k.addView(g, new FrameLayout.LayoutParams(-1, -1));
+        } else {
+            LinearLayout isi = new LinearLayout(this);
+            isi.setGravity(Gravity.CENTER);
+            isi.setPadding(dp(8), 0, dp(8), 0);
+            ImageView g = new ImageView(this);
+            g.setImageDrawable(r.loadIcon(pm));
+            isi.addView(g, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            TextView t = tulisan(14, gaya.teks);
+            t.setText(judul);
+            t.setMaxLines(2);
+            t.setPadding(dp(8), 0, 0, 0);
+            isi.addView(t, new LinearLayout.LayoutParams(-2, -2));
+            k.addView(isi, new FrameLayout.LayoutParams(-1, -1));
+        }
+        return k;
+    }
+
+    // Sumber gambar TV (HDMI, AV, siaran) sebagai popup di bawah tombolnya.
+    private void masukan(View di) {
+        List<String> nama = new ArrayList<>();
+        List<Runnable> aksi = new ArrayList<>();
+        android.media.tv.TvInputManager tim = (android.media.tv.TvInputManager) getSystemService(TV_INPUT_SERVICE);
+        if (tim != null) {
+            List<android.media.tv.TvInputInfo> sumber = new ArrayList<>(tim.getTvInputList());
+            sumber.removeIf(x -> !x.isPassthroughInput() || x.isHidden(this));
+            sumber.sort((x, y) -> String.valueOf(x.loadLabel(this)).compareToIgnoreCase(String.valueOf(y.loadLabel(this))));
+            for (android.media.tv.TvInputInfo x : sumber) {
+                nama.add(String.valueOf(x.loadLabel(this)));
+                aksi.add(() -> buka(new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(x.getId()))));
+            }
+        }
+        Intent siaran = getPackageManager().getLeanbackLaunchIntentForPackage("com.mitv.livetv");
+        if (siaran != null) {
+            nama.add(teks.getString(R.string.siaran_tv));
+            aksi.add(() -> buka(siaran));
+        }
+        // TV yang tidak melaporkan sumbernya: pakai pengaturan milik TV.
+        if (nama.isEmpty()) {
+            buka(new Intent("android.settings.TV_INPUT_SETTINGS"), new Intent(Settings.ACTION_SETTINGS));
+            return;
+        }
+        popup(di, null, nama, aksi);
+    }
+
+    // Status jaringan; menyambungkan Wi-Fi hanya bisa lewat layar milik TV.
+    private void jaringan(View di) {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        android.net.NetworkCapabilities c = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        String status = teks.getString(c == null ? R.string.jaringan_putus
+                : c.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) ? R.string.jaringan_kabel
+                : R.string.jaringan_wifi);
+        if (c != null) status += "\nIP " + Remote.address();
+        popup(di, status, java.util.Collections.singletonList(teks.getString(R.string.pilih_jaringan)),
+                java.util.Collections.singletonList(() -> buka(new Intent(Settings.ACTION_WIFI_SETTINGS))));
+    }
+
+    private void popup(View di, String judul, List<String> nama, List<Runnable> aksi) {
+        LinearLayout isi = new LinearLayout(this);
+        isi.setOrientation(LinearLayout.VERTICAL);
+        isi.setPadding(dp(8), dp(8), dp(8), dp(8));
+        isi.setBackground(bulat(gaya.dasar, gaya.garis, 14));
+        android.widget.PopupWindow p = new android.widget.PopupWindow(isi, dp(220), -2, true);
+        if (judul != null) {
+            TextView t = tulisan(14, gaya.redup);
+            t.setText(judul);
+            t.setPadding(dp(14), dp(6), dp(14), dp(10));
+            isi.addView(t);
+        }
+        for (int i = 0; i < nama.size(); i++) {
+            Runnable jalankan = aksi.get(i);
+            TextView t = tulisan(17, gaya.teks);
+            t.setText(nama.get(i));
+            t.setFocusable(true);
+            t.setClickable(true);
+            t.setPadding(dp(14), dp(10), dp(14), dp(10));
+            t.setOnFocusChangeListener((v, ada) -> {
+                v.setBackground(ada ? bulat(gaya.teks, gaya.teks, 10) : null);
+                t.setTextColor(ada ? gaya.dasar : gaya.teks);
+            });
+            t.setOnClickListener(v -> {
+                p.dismiss();
+                jalankan.run();
+            });
+            isi.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        }
+        terbuka = p;
+        p.setElevation(dp(12));
+        p.showAsDropDown(di, di.getWidth() - dp(220), dp(8));
     }
 
     /** Buka yang pertama bisa dibuka. */
@@ -237,23 +371,14 @@ public class BerandaActivity extends Activity {
         return t;
     }
 
-    private void sorot(TextView t, boolean ada) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(ada ? gaya.teks : gaya.ubin);
-        if (muslim) {
-            float a = dp(90);
-            g.setCornerRadii(new float[] { a, a, a, a, 0, 0, 0, 0 });
-            g.setStroke(dp(2), EMAS);
-        } else g.setCornerRadius(dp(10));
-        t.setBackground(g);
-        t.setTextColor(ada ? gaya.dasar : gaya.teks);
-        t.setTranslationY(ada && muslim ? -dp(14) : 0);
+    private GradientDrawable bulat(int isi, int garis, int sudut) {
+        return bulat(isi, garis, sudut, 1);
     }
 
-    private GradientDrawable bulat(int isi, int garis, int sudut) {
+    private GradientDrawable bulat(int isi, int garis, int sudut, int tebal) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(isi);
-        g.setStroke(dp(1), garis);
+        g.setStroke(dp(tebal), garis);
         g.setCornerRadius(dp(sudut));
         return g;
     }

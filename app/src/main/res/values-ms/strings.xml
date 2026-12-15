@@ -14,9 +14,15 @@
     <string name="pulihkan_selesai">Selesai. Perubahan dikembalikan: %1$d</string>
     <string name="pulihkan_gagal">Perubahan gagal dikembalikan: %1$d. Cuba lagi.</string>
     <string name="pulihkan_izin">TV belum membenarkan. Hidupkan nyahpepijat USB atau rangkaian, kemudian cuba lagi.</string>
+    <string name="baris_beranda">Skrin utama Serambi</string>
+    <string name="siaran_tv">Siaran TV</string>
+    <string name="jaringan_wifi">Disambung melalui Wi-Fi</string>
+    <string name="jaringan_kabel">Disambung melalui kabel</string>
+    <string name="jaringan_putus">Tidak disambung</string>
+    <string name="pilih_jaringan">Pilih rangkaian</string>
     <string name="baris_pengingat">Peringatan sebelum solat</string>
-    <string name="baris_tanda">Isyarat imsak dan berbuka</string>
-    <string name="baris_ucapan">Ucapan imsak dan berbuka</string>
+    <string name="baris_tanda">Isyarat imsak dan berbuka (OK: dengar)</string>
+    <string name="baris_ucapan">Ucapan imsak dan berbuka (OK: dengar)</string>
     <string name="baris_ganti_foto">Tukar foto setiap</string>
     <string name="menit">%1$d minit</string>
     <string name="detik">%1$d saat</string>
@@ -126,9 +132,6 @@
     <string name="transfer_rekening">Pindahan ke akaun</string>
     <string name="atas_nama">a.n. %1$s</string>
     <string name="amal_jariyah">Semoga menjadi amal jariah</string>
-    <string name="baris_hitung_azan">Kiraan detik azan</string>
-    <string name="baris_iqomah">Kiraan detik iqamah</string>
-    <string name="baris_iqomah_maghrib">Iqamah Maghrib</string>
     <string name="baris_salat_menit">Tempoh mod solat</string>
     <string name="baris_jumat_menit">Tempoh mod Jumaat</string>
     <string name="baris_tampil_kas">Papar laporan kewangan</string>
@@ -174,13 +177,6 @@
         <item>Air terjun</item>
         <item>Akuarium</item>
     </string-array>
-    <string-array name="kategori">
-        <item>Video</item>
-        <item>Filem</item>
-        <item>Siaran TV</item>
-        <item>Muzik</item>
-        <item>Aplikasi</item>
-    </string-array>
     <string-array name="sapaan">
         <item>Selamat pagi</item>
         <item>Selamat tengah hari</item>
@@ -219,4 +215,11 @@
     <plurals name="pengingat_lagi">
         <item quantity="other">%1$s %2$d minit lagi</item>
     </plurals>
+    <string name="baris_sapaan">Ucapan alu-aluan</string>
+    <string name="sapaan_otomatis">Automatik</string>
+    <string name="sapaan_petunjuk">Contohnya: Selamat datang</string>
+    <string name="simpan_sapaan">Simpan</string>
+    <string name="azan_mati">Mati (tanpa azan)</string>
+    <string name="mundur_azan_nama">Kiraan detik azan %1$s</string>
+    <string name="iqomah_nama">Iqamah %1$s</string>
 </resources>

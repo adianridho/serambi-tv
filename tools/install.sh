@@ -21,6 +21,7 @@ SVC=id.serambitv.azan/id.serambitv.azan.WatchService
 sh_tv() { adb -s "$S" shell "$@" </dev/null | tr -d '\r'; }
 simpan() { local f="$DIR/$1-$IP.txt"; shift; [ -f "$f" ] || printf '%s\n' "$@" > "$f"; }
 adb connect "$S" >/dev/null
+bash "$DIR/cadangan.sh" "$IP" || exit 1
 adb -s "$S" install -r "$APK" || { bash "$DIR/notif.sh" "$IP" gagal "$NEGARA" "$NOTIF"; echo "Pemasangan gagal" >&2; exit 1; }
 lama="$(sh_tv settings get secure enabled_accessibility_services)"
 simpan nilai-awal "$lama" "$(sh_tv settings get secure accessibility_enabled)"
@@ -31,6 +32,11 @@ simpan screensaver "$(sh_tv settings get secure screensaver_components)"
 sh_tv settings put secure screensaver_components id.serambitv.azan/.JadwalDream
 [ -z "$JAM24" ] || { simpan jam "$(sh_tv settings get system time_12_24)"; sh_tv settings put system time_12_24 24; }
 [ -z "$DIAM" ] || { simpan diam "$(sh_tv settings get system screen_off_timeout)"; sh_tv settings put system screen_off_timeout $((DIAM*60000)); }
+# Bila setupwraith ikut menjawab tombol Home, mematikan beranda bawaan bisa berujung reset pabrik.
+if [ -n "$BERANDA" ] && sh_tv cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -q setupwraith; then
+  echo "TV ini tidak aman untuk mengganti beranda bawaan. Beranda bawaan dibiarkan hidup; Serambi tetap tampil saat Home ditekan." >&2
+  BERANDA=
+fi
 if [ -n "$BERANDA" ]; then
   menu() { sh_tv cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -n 1 | cut -d/ -f1; }
   awal="$(sh_tv cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -n 1)"
@@ -51,5 +57,7 @@ if [ -d "$DIR/../suara-azan" ] && ! sh_tv ls /sdcard/Android/data/id.serambitv.a
   bash "$DIR/suara.sh" "$IP" "$DIR/../suara-azan" subuh
 fi
 bash "$DIR/catat.sh" "$IP"
+# Tampilkan beranda: layanan Serambi membuka berandanya di atas beranda bawaan.
+sh_tv input keyevent 3 >/dev/null
 echo "Serambi TV terpasang."
 bash "$DIR/notif.sh" "$IP" berhasil "$NEGARA" "$NOTIF"

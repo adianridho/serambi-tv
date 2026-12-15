@@ -222,12 +222,8 @@ public class MasjidActivity extends Activity {
                         Gravity.CENTER_HORIZONTAL);
         }
         kotak(0, 662, 1280, 58, EMAS, 0, 0);
-        TextView jalan = tulis(data.teks.isEmpty() ? teks.getString(R.string.teks_jalan_bawaan) : data.teks,
-                24, 662, 1232, 58, 24, HIJAU, 500, Gravity.START);
-        jalan.setEllipsize(TextUtils.TruncateAt.MARQUEE);
-        jalan.setMarqueeRepeatLimit(-1);
-        jalan.setHorizontallyScrolling(true);
-        jalan.setSelected(true);
+        letak(new TeksJalan(this, data.teks.isEmpty() ? teks.getString(R.string.teks_jalan_bawaan) : data.teks,
+                24 * k, HIJAU, getResources().getFont(R.font.outfit), 90 * k), 0, 662, 1280, 58);
     }
 
     private void momen(int left, String nama, int hari) {

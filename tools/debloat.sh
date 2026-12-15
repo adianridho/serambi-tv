@@ -28,8 +28,10 @@ for p in $ISI; do
   else MATIKAN="$MATIKAN $p"; N=$((N+1)); echo "MATIKAN  $p"; fi
 done
 [ -n "$TERAPKAN" ] || { echo "Rencana saja: $N paket akan dimatikan. Belum ada yang diubah."; exit 0; }
+bash "$DIR/cadangan.sh" "$IP" || exit 1
 for p in $MATIKAN; do
   hasil="$(adb -s "$S" shell pm disable-user --user 0 "$p" </dev/null 2>&1)"
   if [[ "$hasil" == *disabled* ]]; then echo "$p" >> "$DIR/dimatikan-$IP.txt"; echo "mati    $p"; else echo "GAGAL   $p : $hasil"; fi
 done
 bash "$DIR/catat.sh" "$IP"
+bash "$DIR/cadangan.sh" "$IP"

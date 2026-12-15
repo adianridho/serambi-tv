@@ -28,6 +28,15 @@ public class MasjidJadwalTest {
 
     @Test public void maghribIqomahSendiri() { assertEquals("IQOMAH MAGHRIB 420", fase("2027-02-10T18:18:00")); }
 
+    @Test public void tiapWaktuPunyaHitunganSendiri() {
+        MasjidJadwal.Atur b = new MasjidJadwal.Atur(new int[] { 10, 3, 5, 0, 5 }, new int[] { 15, 8, 12, 5, 7 }, 15, 45);
+        assertEquals(MasjidJadwal.Fase.AZAN, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T04:31:00"), b).fase);
+        assertEquals(MasjidJadwal.Fase.BIASA, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T12:05:00"), b).fase);
+        assertEquals(480, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T12:10:00"), b).sisa);
+        assertEquals(720, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T15:25:00"), b).sisa);
+        assertEquals(300, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T18:18:00"), b).sisa);
+    }
+
     @Test public void jumatTanpaIqomah() {
         assertEquals("AZAN DZUHUR 60", fase("2027-02-12T12:09:00"));
         assertEquals("JUMAT DZUHUR 2700", fase("2027-02-12T12:10:00"));

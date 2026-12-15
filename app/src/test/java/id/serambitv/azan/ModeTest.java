@@ -7,7 +7,7 @@ import org.junit.Test;
 public class ModeTest {
     @Test public void naikDariVersiLamaTetapMuslim() { assertEquals(Mode.MUSLIM, Mode.dari("", true)); }
 
-    @Test public void pemasanganBaruBelumMemilih() { assertNull(Mode.dari("", false)); }
+    @Test public void pemasanganBaruLangsungUmum() { assertEquals(Mode.UMUM, Mode.dari("", false)); }
 
     @Test public void nilaiTakDikenalTidakCrash() { assertEquals(Mode.MUSLIM, Mode.dari("xyz", true)); }
 

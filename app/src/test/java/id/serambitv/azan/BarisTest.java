@@ -7,13 +7,13 @@ import org.junit.Test;
 
 public class BarisTest {
     @Test public void umumTanpaBarisIbadah() {
-        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.LATAR, Baris.GANTI_FOTO, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
+        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.SAPAAN, Baris.LATAR, Baris.GANTI_FOTO, Baris.BERANDA, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
     }
 
-    @Test public void muslimLengkap() { assertEquals(19, Baris.untuk(Mode.MUSLIM).size()); }
+    @Test public void muslimLengkap() { assertEquals(21, Baris.untuk(Mode.MUSLIM).size()); }
 
     // Pemasangan baru harus bisa memilih kota.
-    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(19, Baris.untuk(null).size()); }
+    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(21, Baris.untuk(null).size()); }
 
     @Test public void geserMelingkar() {
         assertEquals(3, Baris.geser(0, -1, 4));
@@ -38,9 +38,11 @@ public class BarisTest {
 
     @Test public void masjidPunyaWaktuDanData() {
         java.util.List<Baris> m = Baris.untuk(Mode.MASJID);
-        for (Baris b : new Baris[] { Baris.HITUNG_AZAN, Baris.IQOMAH, Baris.IQOMAH_MAGHRIB, Baris.SALAT_MENIT,
+        for (Baris b : new Baris[] { Baris.MUNDUR_SUBUH, Baris.IQOMAH_SUBUH, Baris.MUNDUR_ISYA, Baris.IQOMAH_ISYA, Baris.SALAT_MENIT,
                 Baris.JUMAT_MENIT, Baris.TAMPIL_KAS, Baris.TAMPIL_INFAK, Baris.DATA_HP })
             assertEquals(b.name(), true, m.contains(b));
-        assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.IQOMAH));
+        assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.IQOMAH_SUBUH));
+        // Layar masjid tidak memakai sapaan.
+        assertEquals(false, m.contains(Baris.SAPAAN));
     }
 }

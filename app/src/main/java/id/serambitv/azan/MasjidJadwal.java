@@ -12,18 +12,29 @@ final class MasjidJadwal {
 
     /** Semua dalam menit. */
     static final class Atur {
-        final int azan, iqomah, iqomahMaghrib, salat, jumat;
+        final int salat, jumat;
+        // Urut Subuh sampai Isya.
+        private final int[] azan, iqomah;
 
-        Atur(int azan, int iqomah, int iqomahMaghrib, int salat, int jumat) {
+        Atur(int[] azan, int[] iqomah, int salat, int jumat) {
             this.azan = azan;
             this.iqomah = iqomah;
-            this.iqomahMaghrib = iqomahMaghrib;
             this.salat = salat;
             this.jumat = jumat;
         }
 
+        /** Sama untuk semua waktu, kecuali iqomah Maghrib. */
+        Atur(int azan, int iqomah, int iqomahMaghrib, int salat, int jumat) {
+            this(new int[] { azan, azan, azan, azan, azan },
+                    new int[] { iqomah, iqomah, iqomah, iqomahMaghrib, iqomah }, salat, jumat);
+        }
+
+        int azan(Schedule.Prayer p) {
+            return azan[p.ordinal()];
+        }
+
         int iqomah(Schedule.Prayer p) {
-            return p == Schedule.Prayer.MAGHRIB ? iqomahMaghrib : iqomah;
+            return iqomah[p.ordinal()];
         }
     }
 
@@ -50,9 +61,9 @@ final class MasjidJadwal {
             if (t == null) continue;
             for (Schedule.Prayer p : Schedule.Prayer.values()) {
                 LocalDateTime pada = hari.atTime(t[p.ordinal()]);
-                LocalDateTime mulai = pada.minusMinutes(a.azan);
+                LocalDateTime mulai = pada.minusMinutes(a.azan(p));
                 if (now.isBefore(mulai)) continue;
-                if (now.isBefore(pada)) return fase(Fase.AZAN, p, now, pada, a.azan, pada);
+                if (now.isBefore(pada)) return fase(Fase.AZAN, p, now, pada, a.azan(p), pada);
                 if (p == Schedule.Prayer.DZUHUR && hari.getDayOfWeek() == DayOfWeek.FRIDAY) {
                     LocalDateTime usai = pada.plusMinutes(a.jumat);
                     if (now.isBefore(usai)) return fase(Fase.JUMAT, p, now, usai, a.jumat, pada);

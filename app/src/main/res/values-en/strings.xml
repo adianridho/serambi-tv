@@ -14,9 +14,15 @@
     <string name="pulihkan_selesai">Done. Changes restored: %1$d</string>
     <string name="pulihkan_gagal">Changes not restored: %1$d. Try again.</string>
     <string name="pulihkan_izin">The TV did not allow it. Turn on USB or network debugging and try again.</string>
+    <string name="baris_beranda">Serambi home screen</string>
+    <string name="siaran_tv">Live TV</string>
+    <string name="jaringan_wifi">Connected over Wi-Fi</string>
+    <string name="jaringan_kabel">Connected by cable</string>
+    <string name="jaringan_putus">Not connected</string>
+    <string name="pilih_jaringan">Choose network</string>
     <string name="baris_pengingat">Reminder before prayer</string>
-    <string name="baris_tanda">Imsak and iftar signal</string>
-    <string name="baris_ucapan">Spoken imsak and iftar</string>
+    <string name="baris_tanda">Imsak and iftar signal (OK: listen)</string>
+    <string name="baris_ucapan">Spoken imsak and iftar (OK: listen)</string>
     <string name="baris_ganti_foto">Change photo every</string>
     <string name="menit">%1$d min</string>
     <string name="detik">%1$d s</string>
@@ -126,9 +132,6 @@
     <string name="transfer_rekening">Bank transfer</string>
     <string name="atas_nama">Account name: %1$s</string>
     <string name="amal_jariyah">May it be an ongoing charity</string>
-    <string name="baris_hitung_azan">Adhan countdown</string>
-    <string name="baris_iqomah">Iqamah countdown</string>
-    <string name="baris_iqomah_maghrib">Maghrib iqamah</string>
     <string name="baris_salat_menit">Prayer mode length</string>
     <string name="baris_jumat_menit">Friday mode length</string>
     <string name="baris_tampil_kas">Show cash report</string>
@@ -174,13 +177,6 @@
         <item>Waterfall</item>
         <item>Aquarium</item>
     </string-array>
-    <string-array name="kategori">
-        <item>Video</item>
-        <item>Movies</item>
-        <item>Live TV</item>
-        <item>Music</item>
-        <item>Apps</item>
-    </string-array>
     <string-array name="sapaan">
         <item>Good morning</item>
         <item>Good afternoon</item>
@@ -222,4 +218,11 @@
         <item quantity="one">%1$s in %2$d minute</item>
         <item quantity="other">%1$s in %2$d minutes</item>
     </plurals>
+    <string name="baris_sapaan">Greeting</string>
+    <string name="sapaan_otomatis">Automatic</string>
+    <string name="sapaan_petunjuk">For example: Welcome</string>
+    <string name="simpan_sapaan">Save</string>
+    <string name="azan_mati">Off (no adhan)</string>
+    <string name="mundur_azan_nama">%1$s adhan countdown</string>
+    <string name="iqomah_nama">%1$s iqamah</string>
 </resources>

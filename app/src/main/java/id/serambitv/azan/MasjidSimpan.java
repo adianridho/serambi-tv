@@ -46,8 +46,15 @@ final class MasjidSimpan implements RemoteServer.Masjid {
 
     static MasjidJadwal.Atur atur(Context c) {
         SharedPreferences p = Updater.prefs(c);
-        return new MasjidJadwal.Atur(p.getInt("hitung_azan", 5), p.getInt("iqomah", 10), p.getInt("iqomah_maghrib", 7),
-                p.getInt("salat_menit", 15), p.getInt("jumat_menit", 45));
+        // Kunci lama (satu nilai untuk semua) menjadi nilai awal tiap waktu.
+        int azan = p.getInt("hitung_azan", 5), iqomah = p.getInt("iqomah", 10);
+        int[] a = new int[5], i = new int[5];
+        for (Schedule.Prayer s : Schedule.Prayer.values()) {
+            a[s.ordinal()] = p.getInt("hitung_azan_" + s, azan);
+            i[s.ordinal()] = p.getInt("iqomah_" + s,
+                    s == Schedule.Prayer.MAGHRIB ? p.getInt("iqomah_maghrib", 7) : iqomah);
+        }
+        return new MasjidJadwal.Atur(a, i, p.getInt("salat_menit", 15), p.getInt("jumat_menit", 45));
     }
 
     // Ganti berkas sekaligus, agar TV tidak membaca tulisan setengah jadi.

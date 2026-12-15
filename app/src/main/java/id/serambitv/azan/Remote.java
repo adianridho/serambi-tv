@@ -228,6 +228,8 @@ final class Remote implements RemoteServer.Actions {
         if (id.equals("input")) {
             // Daftar sumber (HDMI, AV) milik sistem TV.
             for (Intent x : new Intent[] {
+                    // Dipakai TV MediaTek/Xiaomi; dua yang lain tidak dikenal di sana.
+                    new Intent("com.android.tv.action.VIEW_INPUTS"),
                     new Intent(Intent.ACTION_VIEW, android.media.tv.TvContract.buildChannelUri(0).buildUpon().path("passthrough").build()),
                     new Intent("android.settings.TV_INPUT_SETTINGS") }) {
                 try {

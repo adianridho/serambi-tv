@@ -47,7 +47,7 @@ public class WatchService extends AccessibilityService {
             String p = i.getStringExtra("prayer");
             String ingat = i.getStringExtra("pengingat");
             if (ingat != null) {
-                if (ingat.matches("SUBUH|DZUHUR|ASHAR|MAGHRIB|ISYA|IMSAK")) spanduk(ingat, 5);
+                if (ingat.matches("SUBUH|DZUHUR|ASHAR|MAGHRIB|ISYA|IMSAK")) spanduk(ingat, LocalDateTime.now(Negara.zona(c)).plusMinutes(5));
                 return;
             }
             // "ramadan" untuk mencoba tampilan Ramadan di luar bulannya.
@@ -59,7 +59,25 @@ public class WatchService extends AccessibilityService {
 
     // Di bawah Android 13 tidak ada bendera exported; penerima ini sudah dibatasi izin DUMP.
     @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private final Runnable keBeranda = () -> {
+        Log.i(TAG, "tombol Home: beranda dibuka");
+        bukaBeranda();
+    };
+
+    // Terkirim setiap kali Home ditekan, juga saat beranda bawaan sudah di depan.
+    private final BroadcastReceiver home = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (!BerandaGanti.tombolHome(berandaAktif(), intent.getStringExtra("reason"))) return;
+            // Beri jeda supaya beranda bawaan tampil lebih dulu; tekanan beruntun digabung jadi satu.
+            handler.removeCallbacks(keBeranda);
+            handler.postDelayed(keBeranda, 300);
+        }
+    };
+
     @Override protected void onServiceConnected() {
+        IntentFilter tutup = new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
+        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(home, tutup, Context.RECEIVER_EXPORTED);
+        else registerReceiver(home, tutup);
         // Perbarui jadwal setiap kali TV tersambung ke internet.
         network = new android.net.ConnectivityManager.NetworkCallback() {
             @Override public void onAvailable(android.net.Network n) { handler.post(WatchService.this::refresh); }
@@ -77,9 +95,21 @@ public class WatchService extends AccessibilityService {
         handler.removeCallbacks(tick);
         handler.post(tick);
         Log.i(TAG, "layanan aktif");
+        // Baru menyala: beranda bawaan sudah tampil sebelum layanan ini hidup.
+        if (android.os.SystemClock.elapsedRealtime() < 3 * 60_000L && berandaAktif()) bukaBeranda();
+    }
+
+    private boolean berandaAktif() {
+        return Updater.prefs(this).getBoolean("beranda", true);
+    }
+
+    private void bukaBeranda() {
+        startActivity(new Intent(this, BerandaActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
     }
 
     private void check() {
+        segarkanSpanduk();
         // Hanya saat TV menyala; TV tidak dibangunkan.
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
         Mode mode = Mode.saved(this);
@@ -107,7 +137,7 @@ public class WatchService extends AccessibilityService {
         if (ingat != null) {
             prefs.edit().putString("lastIngat", ingat.kunci).commit();
             // Layar masjid sudah menghitung mundur sendiri.
-            if (!MasjidActivity.tampak) spanduk(ingat.nama, menit);
+            if (!MasjidActivity.tampak) spanduk(ingat.nama, ingat.pada);
         }
         Schedule.Due due = schedule.due(now, prefs.getString("lastKey", ""));
         if (due == null) return;
@@ -129,21 +159,23 @@ public class WatchService extends AccessibilityService {
         startActivity(new Intent(this, MasjidActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
-    /** Pil kecil di pojok kanan atas, di atas tayangan, hilang sendiri. */
-    private void spanduk(String nama, int menit) {
+    private android.widget.TextView pil;
+    private String pilNama = "";
+    private LocalDateTime pilPada;
+
+    /** Pil kecil di pojok kanan atas, di atas tayangan, sampai waktunya tiba. */
+    private void spanduk(String nama, LocalDateTime pada) {
+        hapusSpanduk();
         Context teks = Bahasa.wrap(this);
-        String salat = "IMSAK".equals(nama) ? teks.getString(R.string.imsak)
-                : teks.getResources().getStringArray(R.array.salat)[Schedule.Prayer.valueOf(nama).ordinal()];
         android.widget.TextView v = new android.widget.TextView(this);
-        v.setText(teks.getResources().getQuantityString(R.plurals.pengingat_lagi, menit, salat, menit));
         v.setTextSize(20);
         v.setTextColor(android.graphics.Color.rgb(16, 42, 34));
         int d = Math.round(getResources().getDisplayMetrics().density * 12);
         v.setPadding(2 * d, d, 2 * d, d);
-        android.graphics.drawable.GradientDrawable pil = new android.graphics.drawable.GradientDrawable();
-        pil.setColor(android.graphics.Color.rgb(218, 180, 106));
-        pil.setCornerRadius(3 * d);
-        v.setBackground(pil);
+        android.graphics.drawable.GradientDrawable latar = new android.graphics.drawable.GradientDrawable();
+        latar.setColor(android.graphics.Color.rgb(218, 180, 106));
+        latar.setCornerRadius(3 * d);
+        v.setBackground(latar);
         android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams(-2, -2,
                 android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
@@ -153,13 +185,40 @@ public class WatchService extends AccessibilityService {
         lp.y = 2 * d;
         android.view.WindowManager wm = (android.view.WindowManager) getSystemService(WINDOW_SERVICE);
         wm.addView(v, lp);
-        handler.postDelayed(() -> wm.removeView(v), 30_000);
+        pil = v;
+        pilNama = nama;
+        pilPada = pada;
+        segarkanSpanduk();
         Log.i(TAG, "pengingat " + nama);
+    }
+
+    private void segarkanSpanduk() {
+        if (pil == null) return;
+        int menit = Pengingat.menitTersisa(pilPada, LocalDateTime.now(Negara.zona(this)));
+        if (menit == 0) {
+            hapusSpanduk();
+            return;
+        }
+        Context teks = Bahasa.wrap(this);
+        String salat = "IMSAK".equals(pilNama) ? teks.getString(R.string.imsak)
+                : teks.getResources().getStringArray(R.array.salat)[Schedule.Prayer.valueOf(pilNama).ordinal()];
+        pil.setText(teks.getResources().getQuantityString(R.plurals.pengingat_lagi, menit, salat, menit));
+    }
+
+    private void hapusSpanduk() {
+        if (pil == null) return;
+        ((android.view.WindowManager) getSystemService(WINDOW_SERVICE)).removeView(pil);
+        pil = null;
     }
 
     private void show(String prayer, boolean ramadan) {
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
+        if (!Sounds.tampil(Updater.prefs(this).getString("suara_" + prayer, ""), ramadan && "MAGHRIB".equals(prayer))) {
+            Log.i(TAG, "azan " + prayer + " dimatikan");
+            return;
+        }
         Log.i(TAG, "azan " + prayer);
+        hapusSpanduk();
         wakeFromScreensaver();
         Intent adzan = new Intent(this, AdzanActivity.class)
                 .putExtra("prayer", prayer)
@@ -191,12 +250,21 @@ public class WatchService extends AccessibilityService {
         if (remote != null) remote.stop();
         remote = null;
         handler.removeCallbacks(tick);
+        hapusSpanduk();
         if (network != null) ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(network);
         try { unregisterReceiver(test); } catch (IllegalArgumentException ignored) { }
+        handler.removeCallbacks(keBeranda);
+        try { unregisterReceiver(home); } catch (IllegalArgumentException ignored) { }
         super.onDestroy();
     }
 
-    @Override public void onAccessibilityEvent(AccessibilityEvent event) { }
+    // Tombol Home memunculkan beranda bawaan; beranda Serambi dibuka di atasnya.
+    @Override public void onAccessibilityEvent(AccessibilityEvent event) {
+        if (BerandaGanti.ambilAlih(berandaAktif(), event.getPackageName(), event.getClassName())) {
+            Log.i(TAG, "beranda diambil alih");
+            bukaBeranda();
+        }
+    }
 
     @Override public void onInterrupt() { }
 }

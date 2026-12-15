@@ -9,6 +9,13 @@ import java.util.Locale;
 /** Rekaman azan milik pemilik TV: adzan/*.mp3 dan adzan/subuh/*.mp3. */
 final class Sounds {
     static final String BUILT_IN = "bawaan";
+    /** Pilihan "tanpa azan" untuk satu waktu salat. */
+    static final String OFF = "mati";
+
+    /** Layar azan tetap tampil saat berbuka, walau azan Maghrib dimatikan. */
+    static boolean tampil(String saved, boolean berbuka) {
+        return berbuka || !OFF.equals(saved);
+    }
 
     static File dir(File root, Schedule.Prayer p) {
         return p == Schedule.Prayer.SUBUH ? new File(root, "subuh") : root;
@@ -28,7 +35,7 @@ final class Sounds {
 
     /** Berkas yang diputar, atau null untuk rekaman bawaan. */
     static File choose(File root, Schedule.Prayer p, String saved) {
-        if (BUILT_IN.equals(saved)) return null;
+        if (BUILT_IN.equals(saved) || OFF.equals(saved)) return null;
         File dir = dir(root, p);
         List<String> files = list(dir);
         if (files.contains(saved)) return new File(dir, saved);

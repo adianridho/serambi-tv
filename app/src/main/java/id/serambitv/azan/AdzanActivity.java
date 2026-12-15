@@ -50,6 +50,14 @@ public class AdzanActivity extends Activity {
             return;
         }
 
+        // Azan Maghrib dimatikan, tetapi tanda berbuka tetap dibunyikan.
+        if (name != null && Sounds.OFF.equals(getSharedPreferences("azan", MODE_PRIVATE).getString("suara_" + name, ""))) {
+            restoreVolume = Volume.apply(this, Volume.saved(this));
+            suara.tanda(this, "berbuka", () -> { });
+            v.postDelayed(this::finish, 30_000);
+            return;
+        }
+
         AudioAttributes attrs = new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();

@@ -14,6 +14,12 @@ final class Pengingat {
         Kejadian(String nama, String kunci, LocalDateTime pada) { this.nama = nama; this.kunci = kunci; this.pada = pada; }
     }
 
+    /** Menit yang tersisa sampai waktunya, dibulatkan ke atas; 0 bila sudah lewat. */
+    static int menitTersisa(LocalDateTime pada, LocalDateTime now) {
+        long detik = Duration.between(now, pada).getSeconds();
+        return detik <= 0 ? 0 : (int) ((detik + 59) / 60);
+    }
+
     static Kejadian due(Schedule s, LocalDateTime now, int menit, boolean ramadan, String lastKey) {
         if (menit <= 0) return null;
         LocalTime[] t = s.times(now.toLocalDate()), x = s.extras(now.toLocalDate());

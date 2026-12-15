@@ -32,4 +32,14 @@ public class PengingatTest {
     }
 
     @Test public void jadwalKosong() { assertNull(Pengingat.due(Schedule.parse(""), jam("12:05:00"), 5, false, "")); }
+
+    // Kartu pengingat tetap tampil sampai azan; angkanya ikut berkurang.
+    @Test public void sisaMenitSampaiAzan() {
+        assertEquals(5, Pengingat.menitTersisa(jam("12:10:00"), jam("12:05:00")));
+        assertEquals(5, Pengingat.menitTersisa(jam("12:10:00"), jam("12:05:59")));
+        assertEquals(4, Pengingat.menitTersisa(jam("12:10:00"), jam("12:06:00")));
+        assertEquals(1, Pengingat.menitTersisa(jam("12:10:00"), jam("12:09:59")));
+        assertEquals(0, Pengingat.menitTersisa(jam("12:10:00"), jam("12:10:00")));
+        assertEquals(0, Pengingat.menitTersisa(jam("12:10:00"), jam("12:11:00")));
+    }
 }

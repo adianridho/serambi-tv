@@ -34,9 +34,11 @@ foreach ($p in $isi) {
     else { $matikan += $p; "MATIKAN  $p" }
 }
 if (-not $Terapkan) { "Rencana saja: $($matikan.Count) paket akan dimatikan. Belum ada yang diubah."; return }
+& "$PSScriptRoot\cadangan.ps1" -Ip $Ip
 $catatan = Join-Path $PSScriptRoot "dimatikan-$Ip.txt"
 foreach ($p in $matikan) {
     $hasil = "$(adb -s $s shell pm disable-user --user 0 $p 2>&1)"
     if ($hasil -match 'disabled') { Add-Content $catatan $p -Encoding ascii; "mati    $p" } else { "GAGAL   $p : $hasil" }
 }
 & "$PSScriptRoot\catat.ps1" -Ip $Ip
+& "$PSScriptRoot\cadangan.ps1" -Ip $Ip

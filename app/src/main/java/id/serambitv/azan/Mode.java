@@ -7,10 +7,10 @@ import android.content.SharedPreferences;
 enum Mode {
     UMUM, MUSLIM, MASJID;
 
-    /** null bila belum pernah memilih. Pemasangan lama yang sudah punya kota dianggap Muslim. */
+    /** Pemasangan baru langsung Umum. Pemasangan lama yang sudah punya kota dianggap Muslim. */
     static Mode dari(String simpanan, boolean adaKota) {
         for (Mode m : values()) if (m.name().equals(simpanan)) return m;
-        return adaKota ? MUSLIM : null;
+        return adaKota ? MUSLIM : UMUM;
     }
 
     /** Mode yang bisa dipilih di layar. */

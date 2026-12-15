@@ -15,6 +15,11 @@ final class Suara {
         putar(c, bel ? R.raw.bel : 0, () -> putar(c, ucap, selesai));
     }
 
+    /** Bel saja, untuk contoh di pengaturan. */
+    void bel(Context c) {
+        putar(c, R.raw.bel, () -> { });
+    }
+
     private void putar(Context c, int res, Runnable lalu) {
         stop();
         if (res != 0) player = MediaPlayer.create(c, res);

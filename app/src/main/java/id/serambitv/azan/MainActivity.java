@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
     private MediaPlayer preview;
     private Baris bunyi;
     private Runnable restoreVolume;
+    private final Suara suara = new Suara();
     private File root;
     private final java.util.Map<Baris, TextView> nilai = new java.util.EnumMap<>(Baris.class);
     private final java.util.Map<Baris, View> kotak = new java.util.EnumMap<>(Baris.class);
@@ -49,8 +50,6 @@ public class MainActivity extends Activity {
         new File(getExternalFilesDir(null), "video").mkdirs();
         if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
         draw();
-        // Pemasangan baru: pilih mode dulu (sekali, tidak saat layar digambar ulang).
-        if (state == null && Mode.saved(this) == null) pilihMode();
     }
 
     private void pilihMode() {
@@ -201,12 +200,25 @@ public class MainActivity extends Activity {
                 ? null : Schedule.Prayer.values()[b.ordinal() - Baris.AZAN_SUBUH.ordinal()];
     }
 
+    private static Schedule.Prayer waktu(Baris b) {
+        return b.compareTo(Baris.MUNDUR_SUBUH) < 0 || b.compareTo(Baris.IQOMAH_ISYA) > 0
+                ? null : Schedule.Prayer.values()[(b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) / 2];
+    }
+
+    private static boolean azanHitung(Baris b) {
+        return (b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) % 2 == 0;
+    }
+
     private String label(Baris b) {
         Schedule.Prayer p = salat(b);
         if (p != null) return getString(R.string.azan_nama, getResources().getStringArray(R.array.salat)[p.ordinal()]);
+        Schedule.Prayer w = waktu(b);
+        if (w != null) return getString(azanHitung(b) ? R.string.mundur_azan_nama : R.string.iqomah_nama,
+                getResources().getStringArray(R.array.salat)[w.ordinal()]);
         switch (b) {
             case MODE: return getString(R.string.baris_mode);
             case BAHASA: return getString(R.string.baris_bahasa);
+            case SAPAAN: return getString(R.string.baris_sapaan);
             case NEGARA: return getString(R.string.baris_negara);
             case LOKASI: return getString(R.string.baris_lokasi);
             case VOLUME: return getString(R.string.volume_azan);
@@ -215,14 +227,12 @@ public class MainActivity extends Activity {
             case TANDA: return getString(R.string.baris_tanda);
             case UCAPAN: return getString(R.string.baris_ucapan);
             case GANTI_FOTO: return getString(R.string.baris_ganti_foto);
-            case HITUNG_AZAN: return getString(R.string.baris_hitung_azan);
-            case IQOMAH: return getString(R.string.baris_iqomah);
-            case IQOMAH_MAGHRIB: return getString(R.string.baris_iqomah_maghrib);
             case SALAT_MENIT: return getString(R.string.baris_salat_menit);
             case JUMAT_MENIT: return getString(R.string.baris_jumat_menit);
             case TAMPIL_KAS: return getString(R.string.baris_tampil_kas);
             case TAMPIL_INFAK: return getString(R.string.baris_tampil_infak);
             case DATA_HP: return getString(R.string.baris_data_hp);
+            case BERANDA: return getString(R.string.baris_beranda);
             case LATAR: return getString(R.string.baris_latar);
             case PEMBARUAN: return getString(R.string.baris_pembaruan);
             case PULIHKAN: return getString(R.string.baris_pulihkan);
@@ -233,10 +243,17 @@ public class MainActivity extends Activity {
     private String isi(Baris b) {
         Schedule.Prayer p = salat(b);
         if (p != null) {
+            if (Sounds.OFF.equals(Updater.prefs(this).getString("suara_" + p, ""))) return panah(getString(R.string.azan_mati));
             File f = Sounds.choose(root, p, Updater.prefs(this).getString("suara_" + p, ""));
             return panah(f == null ? getString(R.string.bawaan) : Sounds.label(f.getName()));
         }
+        Schedule.Prayer w = waktu(b);
+        if (w != null) return menit(azanHitung(b) ? MasjidSimpan.atur(this).azan(w) : MasjidSimpan.atur(this).iqomah(w));
         switch (b) {
+            case SAPAAN: {
+                String s = Updater.prefs(this).getString("sapaan", "").trim();
+                return s.isEmpty() ? getString(R.string.sapaan_otomatis) : s;
+            }
             case MODE: {
                 Mode m = Mode.saved(this);
                 return m == null ? getString(R.string.belum_dipilih) : namaMode(m);
@@ -256,11 +273,9 @@ public class MainActivity extends Activity {
             }
             case TANDA: return panah(getString(Updater.prefs(this).getBoolean("tanda", true) ? R.string.bel : R.string.senyap));
             case UCAPAN: return panah(getString(Updater.prefs(this).getBoolean("ucapan", true) ? R.string.nyala : R.string.padam));
-            case HITUNG_AZAN: return menit(MasjidSimpan.atur(this).azan);
-            case IQOMAH: return menit(MasjidSimpan.atur(this).iqomah);
-            case IQOMAH_MAGHRIB: return menit(MasjidSimpan.atur(this).iqomahMaghrib);
             case SALAT_MENIT: return menit(MasjidSimpan.atur(this).salat);
             case JUMAT_MENIT: return menit(MasjidSimpan.atur(this).jumat);
+            case BERANDA: return panah(getString(Updater.prefs(this).getBoolean("beranda", true) ? R.string.nyala : R.string.padam));
             case TAMPIL_KAS: return saklar("tampil_kas");
             case TAMPIL_INFAK: return saklar("tampil_infak");
             case DATA_HP: return getString(R.string.buka_petunjuk);
@@ -298,11 +313,17 @@ public class MainActivity extends Activity {
             List<String> pilihan = new java.util.ArrayList<>();
             pilihan.add(Sounds.BUILT_IN);
             pilihan.addAll(Sounds.list(dir));
-            File kini = Sounds.choose(root, p, prefs.getString("suara_" + p, ""));
-            int i = Baris.geser(kini == null ? 0 : pilihan.indexOf(kini.getName()), arah, pilihan.size());
+            pilihan.add(Sounds.OFF);
+            String simpan = prefs.getString("suara_" + p, "");
+            File kini = Sounds.choose(root, p, simpan);
+            int letak = Sounds.OFF.equals(simpan) ? pilihan.size() - 1 : kini == null ? 0 : pilihan.indexOf(kini.getName());
+            int i = Baris.geser(letak, arah, pilihan.size());
             prefs.edit().putString("suara_" + p, pilihan.get(i)).apply();
-            play(i == 0 ? null : new File(dir, pilihan.get(i)));
-            bunyi = b;
+            if (Sounds.OFF.equals(pilihan.get(i))) stop();
+            else {
+                play(i == 0 ? null : new File(dir, pilihan.get(i)));
+                bunyi = b;
+            }
         } else if (b == Baris.NEGARA) {
             Negara[] n = Negara.values();
             Negara baru = n[Baris.geser(Negara.saved(prefs).ordinal(), arah, n.length)];
@@ -336,12 +357,12 @@ public class MainActivity extends Activity {
             if ("album".equals(baru)) toast(getString(R.string.album_petunjuk));
         } else if (b == Baris.PENGINGAT) {
             prefs.edit().putInt("pengingat", berikut(Pengingat.MENIT, prefs.getInt("pengingat", 5), arah)).apply();
-        } else if (b == Baris.HITUNG_AZAN) {
-            putar("hitung_azan", MasjidSimpan.MENIT_AZAN, MasjidSimpan.atur(this).azan, arah);
-        } else if (b == Baris.IQOMAH) {
-            putar("iqomah", MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomah, arah);
-        } else if (b == Baris.IQOMAH_MAGHRIB) {
-            putar("iqomah_maghrib", MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomahMaghrib, arah);
+        } else if (waktu(b) != null) {
+            Schedule.Prayer w = waktu(b);
+            if (azanHitung(b)) putar("hitung_azan_" + w, MasjidSimpan.MENIT_AZAN, MasjidSimpan.atur(this).azan(w), arah);
+            else putar("iqomah_" + w, MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomah(w), arah);
+        } else if (b == Baris.SAPAAN) {
+            return;
         } else if (b == Baris.SALAT_MENIT) {
             putar("salat_menit", MasjidSimpan.MENIT_SALAT, MasjidSimpan.atur(this).salat, arah);
         } else if (b == Baris.JUMAT_MENIT) {
@@ -351,9 +372,14 @@ public class MainActivity extends Activity {
             prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, false)).apply();
         } else if (b == Baris.GANTI_FOTO) {
             prefs.edit().putInt("ganti_foto", berikut(Latar.DETIK, Latar.detik(this), arah)).apply();
+        } else if (b == Baris.BERANDA) {
+            prefs.edit().putBoolean("beranda", !prefs.getBoolean("beranda", true)).apply();
         } else if (b == Baris.TANDA || b == Baris.UCAPAN) {
             String kunci = b == Baris.TANDA ? "tanda" : "ucapan";
             prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, true)).apply();
+            segar();
+            contoh(b);
+            return;
         }
         segar();
     }
@@ -451,10 +477,15 @@ public class MainActivity extends Activity {
         else if (b == Baris.DATA_HP) dataHp();
         else if (b == Baris.PEMBARUAN) cekPembaruan();
         else if (b == Baris.PULIHKAN) tanyaPulihkan();
+        else if (b == Baris.SAPAAN) tulisSapaan();
+        else if (b == Baris.TANDA || b == Baris.UCAPAN) {
+            if (bunyi == b) stop();
+            else contoh(b);
+        }
         else if (salat(b) != null) {
             // OK: dengarkan contoh, tekan lagi untuk berhenti.
             if (bunyi == b) stop();
-            else {
+            else if (!Sounds.OFF.equals(Updater.prefs(this).getString("suara_" + salat(b), ""))) {
                 Schedule.Prayer p = salat(b);
                 play(Sounds.choose(root, p, Updater.prefs(this).getString("suara_" + p, "")));
                 bunyi = b;
@@ -612,7 +643,35 @@ public class MainActivity extends Activity {
         if (preview != null) preview.start();
     }
 
+    /** Contoh bel, atau bel dan ucapan imsak lalu berbuka, sesuai setelan. */
+    private void contoh(Baris b) {
+        stop();
+        // Bel dimatikan: tidak ada yang perlu diputar.
+        if (b == Baris.TANDA && !Updater.prefs(this).getBoolean("tanda", true)) return;
+        restoreVolume = Volume.apply(this, Volume.saved(this));
+        if (b == Baris.TANDA) suara.bel(this);
+        else suara.tanda(this, "imsak", () -> suara.tanda(this, "berbuka", () -> { }));
+        bunyi = b;
+    }
+
+    private void tulisSapaan() {
+        if (!Baris.bolehDialog(isFinishing(), isDestroyed())) return;
+        android.widget.EditText isian = new android.widget.EditText(this);
+        isian.setSingleLine(true);
+        isian.setFilters(new android.text.InputFilter[] { new android.text.InputFilter.LengthFilter(48) });
+        isian.setText(Updater.prefs(this).getString("sapaan", ""));
+        isian.setHint(R.string.sapaan_petunjuk);
+        new AlertDialog.Builder(this).setTitle(R.string.baris_sapaan).setView(isian)
+                .setPositiveButton(R.string.simpan_sapaan, (d, i) -> {
+                    Updater.prefs(this).edit().putString("sapaan", isian.getText().toString().trim()).apply();
+                    segar();
+                })
+                .setNegativeButton(R.string.tutup, null).show();
+        isian.requestFocus();
+    }
+
     private void stop() {
+        suara.stop();
         if (preview != null) preview.release();
         preview = null;
         bunyi = null;

@@ -15,6 +15,7 @@ if (-not $Apk) {
 $s = "${Ip}:5555"
 $svc = "id.serambitv.azan/id.serambitv.azan.WatchService"
 adb connect $s | Out-Null
+& "$PSScriptRoot\cadangan.ps1" -Ip $Ip
 adb -s $s install -r $Apk
 if ($LASTEXITCODE -ne 0) { & "$PSScriptRoot\notif.ps1" -Ip $Ip -Status gagal -Negara $Negara -Notif $Notif; throw "Pemasangan gagal" }
 
@@ -31,6 +32,11 @@ adb -s $s shell settings put secure screensaver_components id.serambitv.azan/.Ja
 if ($Jam24) { Simpan 'jam' "$(adb -s $s shell settings get system time_12_24)".Trim(); adb -s $s shell settings put system time_12_24 24 }
 if ($LayarDiamMenit -gt 0) { Simpan 'diam' "$(adb -s $s shell settings get system screen_off_timeout)".Trim(); adb -s $s shell settings put system screen_off_timeout ($LayarDiamMenit * 60000) }
 
+# Bila setupwraith ikut menjawab tombol Home, mematikan beranda bawaan bisa berujung reset pabrik.
+if ($Beranda -and "$(adb -s $s shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME)" -match 'setupwraith') {
+    Write-Warning "TV ini tidak aman untuk mengganti beranda bawaan. Beranda bawaan dibiarkan hidup; Serambi tetap tampil saat Home ditekan."
+    $Beranda = $false
+}
 if ($Beranda) {
     $awal = "$(@(adb -s $s shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME)[-1])".Trim()
     if ($awal -match '/' -and $awal -notlike 'id.serambi*') { Simpan 'beranda' $awal }
@@ -55,5 +61,7 @@ $suara = Join-Path $PSScriptRoot '..\suara-azan'
 $adzan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
 if ((Test-Path $suara) -and -not (adb -s $s shell ls $adzan 2>$null | Select-String '\.mp3')) { & "$PSScriptRoot\suara.ps1" -Ip $Ip -Folder $suara -Subuh subuh }
 & "$PSScriptRoot\catat.ps1" -Ip $Ip
+# Tampilkan beranda: layanan Serambi membuka berandanya di atas beranda bawaan.
+adb -s $s shell input keyevent 3 | Out-Null
 Write-Host "Serambi TV terpasang."
 & "$PSScriptRoot\notif.ps1" -Ip $Ip -Negara $Negara -Notif $Notif
