@@ -1,9 +1,15 @@
-{
-  "versiKode": 3,
-  "versiNama": "1.1",
-  "apk": "",
-  "sha256": "",
-  "hijriah": {},
-  "bulan": {},
-  "jadwal": {}
+﻿{
+    "versiKode":  3,
+    "versiNama":  "1.1",
+    "apk":  "https://github.com/adianridho/serambi-tv/releases/download/v1.1/serambi-tv.apk",
+    "sha256":  "08cf204afe0bf7fb0edf803a58c1c766186e34f9e2aaa027f2fbbdc853515703",
+    "hijriah":  {
+
+                },
+    "bulan":  {
+
+              },
+    "jadwal":  {
+
+               }
 }
