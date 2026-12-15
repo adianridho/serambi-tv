@@ -12,11 +12,11 @@ final class MasjidJadwal {
 
     /** Semua dalam menit. */
     static final class Atur {
-        final int salat, jumat;
+        final int jumat;
         // Urut Subuh sampai Isya.
-        private final int[] azan, iqomah;
+        private final int[] azan, iqomah, salat;
 
-        Atur(int[] azan, int[] iqomah, int salat, int jumat) {
+        Atur(int[] azan, int[] iqomah, int[] salat, int jumat) {
             this.azan = azan;
             this.iqomah = iqomah;
             this.salat = salat;
@@ -26,7 +26,8 @@ final class MasjidJadwal {
         /** Sama untuk semua waktu, kecuali iqomah Maghrib. */
         Atur(int azan, int iqomah, int iqomahMaghrib, int salat, int jumat) {
             this(new int[] { azan, azan, azan, azan, azan },
-                    new int[] { iqomah, iqomah, iqomah, iqomahMaghrib, iqomah }, salat, jumat);
+                    new int[] { iqomah, iqomah, iqomah, iqomahMaghrib, iqomah },
+                    new int[] { salat, salat, salat, salat, salat }, jumat);
         }
 
         int azan(Schedule.Prayer p) {
@@ -35,6 +36,10 @@ final class MasjidJadwal {
 
         int iqomah(Schedule.Prayer p) {
             return iqomah[p.ordinal()];
+        }
+
+        int salat(Schedule.Prayer p) {
+            return salat[p.ordinal()];
         }
     }
 
@@ -71,8 +76,8 @@ final class MasjidJadwal {
                 }
                 LocalDateTime iqomah = pada.plusMinutes(a.iqomah(p));
                 if (now.isBefore(iqomah)) return fase(Fase.IQOMAH, p, now, iqomah, a.iqomah(p), pada);
-                LocalDateTime usai = iqomah.plusMinutes(a.salat);
-                if (now.isBefore(usai)) return fase(Fase.SALAT, p, now, usai, a.salat, pada);
+                LocalDateTime usai = iqomah.plusMinutes(a.salat(p));
+                if (now.isBefore(usai)) return fase(Fase.SALAT, p, now, usai, a.salat(p), pada);
             }
         }
         return new Keadaan(Fase.BIASA, null, 0, 0, null);
@@ -80,13 +85,5 @@ final class MasjidJadwal {
 
     private static Keadaan fase(Fase f, Schedule.Prayer p, LocalDateTime now, LocalDateTime usai, int menit, LocalDateTime pada) {
         return new Keadaan(f, p, Duration.between(now, usai).getSeconds(), menit * 60L, pada);
-    }
-
-    /** Di luar waktu salat: 0 layar utama, 1 kas, 2 infak, bergantian tiap 20 detik. */
-    static int layar(long detik, boolean kas, boolean infak) {
-        int jumlah = 1 + (kas ? 1 : 0) + (infak ? 1 : 0);
-        int i = (int) (detik / 20 % jumlah);
-        if (i == 1 && !kas) return 2;
-        return i;
     }
 }

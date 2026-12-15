@@ -14,6 +14,9 @@ foreach ($x in @(@('screensaver', 'secure screensaver_components'), @('jam', 'sy
     $v = "$(Isi $x[0])"; if (-not $v) { $v = 'null' }
     if ($v -notlike 'id.serambitv*') { $baris += "atur $($x[1]) $v" }
 }
+$n = @(Isi 'animasi')
+$animasi = 'window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'
+if ($n.Count -eq 3) { 0..2 | ForEach-Object { $baris += "atur global $($animasi[$_]) $($n[$_])" } }
 # Aksesibilitas paling akhir: mengembalikannya mematikan layanan azan.
 $a = @(Isi 'nilai-awal')
 if ($a.Count -eq 2) { $baris += "atur secure enabled_accessibility_services $($a[0])"; $baris += "atur secure accessibility_enabled $($a[1])" }

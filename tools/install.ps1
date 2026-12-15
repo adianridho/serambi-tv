@@ -1,6 +1,7 @@
 # Pasang Serambi TV. Contoh: .\tools\install.ps1 -Ip 192.168.1.50 -Beranda -Jam24 -LayarDiamMenit 5
+# -Cepat : animasi menu dua kali lebih cepat.
 # -Notif ya|tidak : kirim notif pemasangan ke pembuat (tanpa ini ditanyakan). -Negara untuk notif.
-param([Parameter(Mandatory)][string]$Ip, [string]$Apk, [switch]$Beranda, [switch]$Jam24, [int]$LayarDiamMenit = 0, [string]$Negara, [string]$Notif)
+param([Parameter(Mandatory)][string]$Ip, [string]$Apk, [switch]$Beranda, [switch]$Jam24, [switch]$Cepat, [int]$LayarDiamMenit = 0, [string]$Negara, [string]$Notif)
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 # APK hasil bangun sendiri; bila tidak ada, unduh rilis dari repo (tanpa perlu JDK).
 if (-not $Apk) {
@@ -29,6 +30,11 @@ adb -s $s shell settings put secure enabled_accessibility_services ($daftar -joi
 adb -s $s shell settings put secure accessibility_enabled 1
 Simpan 'screensaver' "$(adb -s $s shell settings get secure screensaver_components)".Trim()
 adb -s $s shell settings put secure screensaver_components id.serambitv.azan/.JadwalDream
+$animasi = 'window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'
+if ($Cepat) {
+    Simpan 'animasi' @($animasi | ForEach-Object { "$(adb -s $s shell settings get global $_)".Trim() })
+    $animasi | ForEach-Object { adb -s $s shell settings put global $_ 0.5 }
+}
 if ($Jam24) { Simpan 'jam' "$(adb -s $s shell settings get system time_12_24)".Trim(); adb -s $s shell settings put system time_12_24 24 }
 if ($LayarDiamMenit -gt 0) { Simpan 'diam' "$(adb -s $s shell settings get system screen_off_timeout)".Trim(); adb -s $s shell settings put system screen_off_timeout ($LayarDiamMenit * 60000) }
 

@@ -13,7 +13,7 @@ Serambi TV mengubah Android TV atau Google TV menjadi beranda yang tenang dengan
 - **Tiga mode:** Umum (tanpa azan), Muslim, dan Masjid
 - **Jadwal resmi:** Bimas Islam (Indonesia), JAKIM (Malaysia), MUIS (Singapura), KHEU (Brunei), tersimpan untuk dipakai tanpa internet
 - Azan otomatis selama TV hidup, suara per waktu salat dengan azan Subuh tersendiri, pengingat, imsak dan berbuka (MUIS tidak menerbitkan waktu imsak)
-- **Mode Masjid:** hitung mundur azan dan iqomah, layar salat dan Jumat, laporan kas dan QR infak, semuanya diisi dari HP
+- **Mode Masjid:** hitung mundur azan dan iqomah, layar salat dan Jumat, laporan kas dan QR infak, poster pengumuman, ayat dan hadis, konten yang berhenti di sekitar waktu salat, redup malam, dua tata letak dan tema terang atau gelap; isinya diisi dari HP, tata letak dan tema diatur di TV
 - Remote lewat browser HP, untuk saat remote TV hilang
 - Debloat dengan rencana ditampilkan dulu; aplikasi bawaan hanya dimatikan, tidak dihapus
 - **Kembalikan seperti semula** langsung dari TV

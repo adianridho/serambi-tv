@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Pasang Serambi TV (Mac/Linux).  tools/install.sh <ip-tv> [--beranda] [--jam24] [--diam MENIT]
+# Pasang Serambi TV (Mac/Linux).  tools/install.sh <ip-tv> [--beranda] [--jam24] [--cepat] [--diam MENIT]
+#   --cepat: animasi menu dua kali lebih cepat.
 #   [--notif ya|tidak] [--negara Indonesia]  notif pemasangan ke pembuat (tanpa --notif ditanyakan)
 set -uo pipefail
 IP="${1:?pakai: install.sh <ip-tv> [--beranda] [--jam24] [--diam MENIT]}"; shift
-BERANDA=; JAM24=; DIAM=; NOTIF=; NEGARA=
+BERANDA=; JAM24=; CEPAT=; DIAM=; NOTIF=; NEGARA=
 while [ $# -gt 0 ]; do case "$1" in
-  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --diam) DIAM="${2:?}"; shift ;; --notif) NOTIF="${2:?}"; shift ;; --negara) NEGARA="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
+  --beranda) BERANDA=1 ;; --jam24) JAM24=1 ;; --cepat) CEPAT=1 ;; --diam) DIAM="${2:?}"; shift ;; --notif) NOTIF="${2:?}"; shift ;; --negara) NEGARA="${2:?}"; shift ;; *) echo "opsi tidak dikenal: $1" >&2; exit 2 ;; esac; shift; done
 DIR="$(cd "$(dirname "$0")" && pwd)"; S="$IP:5555"
 # APK hasil bangun sendiri; bila tidak ada, unduh rilis dari repo (tanpa perlu JDK).
 if [ -z "${APK:-}" ]; then
@@ -30,6 +31,11 @@ sh_tv settings put secure enabled_accessibility_services "$daftar"
 sh_tv settings put secure accessibility_enabled 1
 simpan screensaver "$(sh_tv settings get secure screensaver_components)"
 sh_tv settings put secure screensaver_components id.serambitv.azan/.JadwalDream
+ANIMASI="window_animation_scale transition_animation_scale animator_duration_scale"
+if [ -n "$CEPAT" ]; then
+  simpan animasi $(for k in $ANIMASI; do sh_tv settings get global "$k"; done)
+  for k in $ANIMASI; do sh_tv settings put global "$k" 0.5; done
+fi
 [ -z "$JAM24" ] || { simpan jam "$(sh_tv settings get system time_12_24)"; sh_tv settings put system time_12_24 24; }
 [ -z "$DIAM" ] || { simpan diam "$(sh_tv settings get system screen_off_timeout)"; sh_tv settings put system screen_off_timeout $((DIAM*60000)); }
 # Bila setupwraith ikut menjawab tombol Home, mematikan beranda bawaan bisa berujung reset pabrik.

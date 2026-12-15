@@ -21,7 +21,7 @@ if (-not (Test-Path $awal)) {
     Set-Content $awal $isi -Encoding ascii
 }
 # Catatan perubahan disalin juga, karena skrip pemulihan menghapus aslinya.
-foreach ($n in 'dimatikan', 'nilai-awal', 'screensaver', 'jam', 'diam', 'beranda') {
+foreach ($n in 'dimatikan', 'nilai-awal', 'screensaver', 'jam', 'diam', 'beranda', 'animasi') {
     $f = Join-Path $PSScriptRoot "$n-$Ip.txt"
     if (Test-Path $f) { Copy-Item $f $dir -Force }
 }

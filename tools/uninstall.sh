@@ -21,7 +21,12 @@ for x in jam:time_12_24 diam:screen_off_timeout; do
   v="$(baris "${x%:*}" 1)"
   if [ "$v" = null ]; then sh_tv settings delete system "${x#*:}"; elif [ -n "$v" ]; then sh_tv settings put system "${x#*:}" "$v"; fi
 done
-rm -f "$DIR/nilai-awal-$IP.txt" "$DIR/screensaver-$IP.txt" "$DIR/jam-$IP.txt" "$DIR/diam-$IP.txt" "$DIR/beranda-$IP.txt"
+i=1
+for k in window_animation_scale transition_animation_scale animator_duration_scale; do
+  v="$(baris animasi $i)"; i=$((i+1))
+  if [ "$v" = null ]; then sh_tv settings delete global "$k"; elif [ -n "$v" ]; then sh_tv settings put global "$k" "$v"; fi
+done
+rm -f "$DIR/animasi-$IP.txt" "$DIR/nilai-awal-$IP.txt" "$DIR/screensaver-$IP.txt" "$DIR/jam-$IP.txt" "$DIR/diam-$IP.txt" "$DIR/beranda-$IP.txt"
 adb -s "$S" uninstall id.serambi.tvhome
 adb -s "$S" uninstall id.serambitv.azan
 echo "Selesai. Untuk menghidupkan aplikasi yang didebloat: tools/restore.sh $IP"

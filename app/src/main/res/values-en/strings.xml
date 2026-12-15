@@ -132,7 +132,6 @@
     <string name="transfer_rekening">Bank transfer</string>
     <string name="atas_nama">Account name: %1$s</string>
     <string name="amal_jariyah">May it be an ongoing charity</string>
-    <string name="baris_salat_menit">Prayer mode length</string>
     <string name="baris_jumat_menit">Friday mode length</string>
     <string name="baris_tampil_kas">Show cash report</string>
     <string name="baris_tampil_infak">Show donation details</string>
@@ -225,4 +224,13 @@
     <string name="azan_mati">Off (no adhan)</string>
     <string name="mundur_azan_nama">%1$s adhan countdown</string>
     <string name="iqomah_nama">%1$s iqamah</string>
+    <string name="salat_nama">Prayer length %1$s</string>
+    <string name="baris_tata_letak">Mosque layout</string>
+    <string name="baris_tema">Mosque theme</string>
+    <string name="letak_klasik">Classic</string>
+    <string name="letak_kolom">Columns</string>
+    <string name="tema_gelap">Dark</string>
+    <string name="tema_terang">Light</string>
+    <string name="poster_penuh">Posters are full (12). Delete an old one first.</string>
+    <string name="tutup_kembali">Press Back to close</string>
 </resources>

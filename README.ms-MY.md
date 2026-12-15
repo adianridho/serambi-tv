@@ -13,7 +13,7 @@ Serambi TV menjadikan Android TV atau Google TV sebagai skrin utama yang tenang 
 - **Tiga mod:** Umum (tanpa azan), Muslim dan Masjid
 - **Waktu solat rasmi:** JAKIM (e-Solat) mengikut zon; turut menyokong negara jiran (Indonesia, Malaysia, Singapura, Brunei), disimpan untuk kegunaan tanpa internet
 - Azan automatik semasa TV dihidupkan, suara bagi setiap waktu solat dengan azan Subuh tersendiri, peringatan, imsak dan berbuka (MUIS tidak menerbitkan waktu imsak)
-- **Mod Masjid:** kiraan detik azan dan iqamah, paparan solat dan Jumaat, laporan kewangan dan QR infak, semuanya diisi dari telefon
+- **Mod Masjid:** kiraan detik azan dan iqamah, paparan solat dan Jumaat, laporan kewangan dan QR infak, poster pengumuman, ayat dan hadis, kandungan yang berhenti sekitar waktu solat, pemalapan malam, dua susun atur dan tema cerah atau gelap; kandungan diisi dari telefon, susun atur dan tema ditetapkan pada TV
 - Alat kawalan jauh melalui pelayar telefon, jika alat kawalan TV hilang
 - Nyahkembung (debloat) dengan rancangan dipaparkan dahulu; aplikasi asal hanya dimatikan, tidak dibuang
 - **Kembalikan seperti asal** terus dari TV

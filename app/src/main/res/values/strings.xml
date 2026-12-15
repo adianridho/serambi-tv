@@ -132,7 +132,6 @@
     <string name="transfer_rekening">Transfer ke rekening</string>
     <string name="atas_nama">a.n. %1$s</string>
     <string name="amal_jariyah">Semoga menjadi amal jariyah</string>
-    <string name="baris_salat_menit">Lama mode salat</string>
     <string name="baris_jumat_menit">Lama mode Jumat</string>
     <string name="baris_tampil_kas">Tayangkan laporan kas</string>
     <string name="baris_tampil_infak">Tayangkan QRIS dan rekening</string>
@@ -222,4 +221,13 @@
     <string name="azan_mati">Mati (tanpa azan)</string>
     <string name="mundur_azan_nama">Hitung mundur azan %1$s</string>
     <string name="iqomah_nama">Iqomah %1$s</string>
+    <string name="salat_nama">Lama salat %1$s</string>
+    <string name="baris_tata_letak">Tata letak masjid</string>
+    <string name="baris_tema">Tema masjid</string>
+    <string name="letak_klasik">Klasik</string>
+    <string name="letak_kolom">Kolom</string>
+    <string name="tema_gelap">Gelap</string>
+    <string name="tema_terang">Terang</string>
+    <string name="poster_penuh">Poster sudah penuh (12). Hapus yang lama dulu.</string>
+    <string name="tutup_kembali">Tekan Kembali untuk menutup</string>
 </resources>

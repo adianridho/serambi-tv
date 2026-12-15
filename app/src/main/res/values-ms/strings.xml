@@ -132,7 +132,6 @@
     <string name="transfer_rekening">Pindahan ke akaun</string>
     <string name="atas_nama">a.n. %1$s</string>
     <string name="amal_jariyah">Semoga menjadi amal jariah</string>
-    <string name="baris_salat_menit">Tempoh mod solat</string>
     <string name="baris_jumat_menit">Tempoh mod Jumaat</string>
     <string name="baris_tampil_kas">Papar laporan kewangan</string>
     <string name="baris_tampil_infak">Papar kod QR dan akaun</string>
@@ -222,4 +221,13 @@
     <string name="azan_mati">Mati (tanpa azan)</string>
     <string name="mundur_azan_nama">Kiraan detik azan %1$s</string>
     <string name="iqomah_nama">Iqamah %1$s</string>
+    <string name="salat_nama">Tempoh solat %1$s</string>
+    <string name="baris_tata_letak">Susun atur masjid</string>
+    <string name="baris_tema">Tema masjid</string>
+    <string name="letak_klasik">Klasik</string>
+    <string name="letak_kolom">Lajur</string>
+    <string name="tema_gelap">Gelap</string>
+    <string name="tema_terang">Terang</string>
+    <string name="poster_penuh">Poster sudah penuh (12). Padam yang lama dahulu.</string>
+    <string name="tutup_kembali">Tekan Kembali untuk tutup</string>
 </resources>

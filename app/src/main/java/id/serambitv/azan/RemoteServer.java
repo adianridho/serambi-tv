@@ -25,11 +25,15 @@ final class RemoteServer {
         String data();
         /** Null bila berhasil, selain itu pesan untuk ditampilkan. */
         String simpan(String json);
-        /** jenis: "qris", "foto", atau "foto-hapus". */
+        /** jenis: "qris", "foto", "foto-hapus", "poster", atau "poster-hapus" (isi: nama berkas). */
         String unggah(String jenis, byte[] isi);
+        /** Daftar nama poster sebagai larik JSON. */
+        String daftarPoster();
+        /** Gambar poster, atau null bila tidak ada. */
+        byte[] poster(String nama);
     }
 
-    static final int MAKS_DATA = 16_384, MAKS_GAMBAR = 3 * 1024 * 1024;
+    static final int MAKS_DATA = 32_768, MAKS_GAMBAR = 3 * 1024 * 1024;
 
     private final Masjid masjid;
     private final RemoteAuth auth;
@@ -151,8 +155,14 @@ final class RemoteServer {
             write(out, 200, "application/json", masjid.data().getBytes(StandardCharsets.UTF_8));
         } else if (method.equals("POST") && path.equals("/masjid/data")) {
             balas(out, masjid.simpan(new String(isi, StandardCharsets.UTF_8)));
+        } else if (method.equals("GET") && path.equals("/masjid/poster")) {
+            write(out, 200, "application/json", masjid.daftarPoster().getBytes(StandardCharsets.UTF_8));
+        } else if (method.equals("GET") && path.startsWith("/masjid/poster/")) {
+            byte[] gambar = masjid.poster(path.substring("/masjid/poster/".length()));
+            if (gambar == null) text(out, 404, "tidak ada");
+            else write(out, 200, "image/jpeg", gambar);
         } else if (method.equals("POST") && (path.equals("/masjid/qris") || path.equals("/masjid/foto")
-                || path.equals("/masjid/foto-hapus"))) {
+                || path.equals("/masjid/foto-hapus") || path.equals("/masjid/poster") || path.equals("/masjid/poster-hapus"))) {
             balas(out, masjid.unggah(path.substring("/masjid/".length()), isi));
         } else {
             text(out, 404, "tidak ada");

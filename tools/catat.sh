@@ -16,6 +16,10 @@ TMP="$(mktemp)"
     # Kosong berarti setelannya memang belum pernah diisi.
     v="$(isi "$1")"; case "$v" in id.serambitv*) continue ;; esac; echo "atur $2 $3 ${v:-null}"
   done
+  i=1
+  for k in window_animation_scale transition_animation_scale animator_duration_scale; do
+    v="$(isi animasi | sed -n ${i}p)"; i=$((i+1)); [ -z "$v" ] || echo "atur global $k $v"
+  done
   # Aksesibilitas paling akhir: mengembalikannya mematikan layanan azan.
   lama="$(isi nilai-awal | sed -n 1p)"; on="$(isi nilai-awal | sed -n 2p)"
   [ -z "$on" ] || { echo "atur secure enabled_accessibility_services $lama"; echo "atur secure accessibility_enabled $on"; }

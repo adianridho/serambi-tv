@@ -13,7 +13,7 @@ Serambi TV turns an Android TV or Google TV into a calm home screen that plays t
 - **Three modes:** General (no azan), Muslim, and Mosque
 - **Official schedules:** Bimas Islam (Indonesia), JAKIM (Malaysia), MUIS (Singapore), KHEU (Brunei), saved for offline use
 - Automatic azan while the TV is on, a sound per prayer with its own Fajr azan, reminders, imsak and iftar (MUIS publishes no imsak time)
-- **Mosque mode:** azan and iqamah countdowns, prayer and Friday screens, cash report and donation QR, all entered from a phone
+- **Mosque mode:** azan and iqamah countdowns, prayer and Friday screens, cash report and donation QR, posters and announcements, verses and hadith, content that pauses around prayer times, night dimming, two layouts and a light or dark theme; content is entered from a phone, layout and theme on the TV
 - Phone web remote, for when the TV remote is lost
 - Debloat with the plan shown first; system apps are disabled, never removed
 - **Restore** everything from the TV itself

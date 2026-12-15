@@ -20,6 +20,12 @@ foreach ($x in @(@('jam', 'time_12_24'), @('diam', 'screen_off_timeout'))) {
     $v = "$(Baca $x[0])".Trim()
     if ($v -eq 'null') { adb -s $s shell settings delete system $x[1] } elseif ($v) { adb -s $s shell settings put system $x[1] $v }
 }
+$a = @(Baca 'animasi')
+$animasi = 'window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'
+for ($i = 0; $i -lt $a.Count; $i++) {
+    $v = "$($a[$i])".Trim()
+    if ($v -eq 'null') { adb -s $s shell settings delete global $animasi[$i] } elseif ($v) { adb -s $s shell settings put global $animasi[$i] $v }
+}
 Baca 'beranda' | Out-Null
 adb -s $s uninstall id.serambi.tvhome
 adb -s $s uninstall id.serambitv.azan

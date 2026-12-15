@@ -38,10 +38,11 @@ public class BarisTest {
 
     @Test public void masjidPunyaWaktuDanData() {
         java.util.List<Baris> m = Baris.untuk(Mode.MASJID);
-        for (Baris b : new Baris[] { Baris.MUNDUR_SUBUH, Baris.IQOMAH_SUBUH, Baris.MUNDUR_ISYA, Baris.IQOMAH_ISYA, Baris.SALAT_MENIT,
-                Baris.JUMAT_MENIT, Baris.TAMPIL_KAS, Baris.TAMPIL_INFAK, Baris.DATA_HP })
+        for (Baris b : new Baris[] { Baris.MUNDUR_SUBUH, Baris.IQOMAH_SUBUH, Baris.MUNDUR_ISYA, Baris.IQOMAH_ISYA, Baris.SALAT_SUBUH,
+                Baris.SALAT_ISYA, Baris.JUMAT_MENIT, Baris.TATA_LETAK, Baris.TEMA, Baris.TAMPIL_KAS, Baris.TAMPIL_INFAK, Baris.DATA_HP })
             assertEquals(b.name(), true, m.contains(b));
         assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.IQOMAH_SUBUH));
+        assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.TEMA));
         // Layar masjid tidak memakai sapaan.
         assertEquals(false, m.contains(Baris.SAPAAN));
     }

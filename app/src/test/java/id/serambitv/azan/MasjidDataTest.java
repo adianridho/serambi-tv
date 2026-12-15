@@ -51,4 +51,20 @@ public class MasjidDataTest {
         assertEquals(false, MasjidData.gambar("<html>".getBytes()));
         assertEquals(false, MasjidData.gambar(new byte[0]));
     }
+
+    @Test public void kutipanDibacaDanDibatasi() {
+        MasjidData d = MasjidData.baca("{\"kutipan\":[{\"sumber\":\"QS 2:183\",\"isi\":\"a\\nb\"},"
+                + "{\"sumber\":\"x\",\"isi\":\"mati\",\"aktif\":false},{\"sumber\":\"y\",\"isi\":\"  \"}]}");
+        // Isi kosong dibuang; aktif bila tidak disebut.
+        assertEquals(2, d.kutipan.size());
+        assertEquals("a b", d.kutipan.get(0).isi);
+        assertEquals(1, d.kutipanAktif().size());
+        assertEquals(false, MasjidData.baca(d.json()).kutipan.get(1).aktif);
+    }
+
+    @Test public void terlaluBanyakKutipanDitolak() {
+        StringBuilder s = new StringBuilder("{\"kutipan\":[");
+        for (int i = 0; i < 21; i++) s.append(i == 0 ? "" : ",").append("{\"isi\":\"a\"}");
+        assertNull(MasjidData.baca(s.append("]}").toString()));
+    }
 }

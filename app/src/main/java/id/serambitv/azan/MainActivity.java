@@ -201,19 +201,26 @@ public class MainActivity extends Activity {
     }
 
     private static Schedule.Prayer waktu(Baris b) {
-        return b.compareTo(Baris.MUNDUR_SUBUH) < 0 || b.compareTo(Baris.IQOMAH_ISYA) > 0
-                ? null : Schedule.Prayer.values()[(b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) / 2];
+        return b.compareTo(Baris.MUNDUR_SUBUH) < 0 || b.compareTo(Baris.SALAT_ISYA) > 0
+                ? null : Schedule.Prayer.values()[(b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) / 3];
     }
 
-    private static boolean azanHitung(Baris b) {
-        return (b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) % 2 == 0;
+    /** 0 hitung mundur azan, 1 iqomah, 2 lama salat. */
+    private static int jenisWaktu(Baris b) {
+        return (b.ordinal() - Baris.MUNDUR_SUBUH.ordinal()) % 3;
+    }
+
+    private int menitWaktu(Baris b) {
+        MasjidJadwal.Atur a = MasjidSimpan.atur(this);
+        Schedule.Prayer w = waktu(b);
+        return jenisWaktu(b) == 0 ? a.azan(w) : jenisWaktu(b) == 1 ? a.iqomah(w) : a.salat(w);
     }
 
     private String label(Baris b) {
         Schedule.Prayer p = salat(b);
         if (p != null) return getString(R.string.azan_nama, getResources().getStringArray(R.array.salat)[p.ordinal()]);
         Schedule.Prayer w = waktu(b);
-        if (w != null) return getString(azanHitung(b) ? R.string.mundur_azan_nama : R.string.iqomah_nama,
+        if (w != null) return getString(new int[] { R.string.mundur_azan_nama, R.string.iqomah_nama, R.string.salat_nama }[jenisWaktu(b)],
                 getResources().getStringArray(R.array.salat)[w.ordinal()]);
         switch (b) {
             case MODE: return getString(R.string.baris_mode);
@@ -227,7 +234,8 @@ public class MainActivity extends Activity {
             case TANDA: return getString(R.string.baris_tanda);
             case UCAPAN: return getString(R.string.baris_ucapan);
             case GANTI_FOTO: return getString(R.string.baris_ganti_foto);
-            case SALAT_MENIT: return getString(R.string.baris_salat_menit);
+            case TATA_LETAK: return getString(R.string.baris_tata_letak);
+            case TEMA: return getString(R.string.baris_tema);
             case JUMAT_MENIT: return getString(R.string.baris_jumat_menit);
             case TAMPIL_KAS: return getString(R.string.baris_tampil_kas);
             case TAMPIL_INFAK: return getString(R.string.baris_tampil_infak);
@@ -248,7 +256,7 @@ public class MainActivity extends Activity {
             return panah(f == null ? getString(R.string.bawaan) : Sounds.label(f.getName()));
         }
         Schedule.Prayer w = waktu(b);
-        if (w != null) return menit(azanHitung(b) ? MasjidSimpan.atur(this).azan(w) : MasjidSimpan.atur(this).iqomah(w));
+        if (w != null) return menit(menitWaktu(b));
         switch (b) {
             case SAPAAN: {
                 String s = Updater.prefs(this).getString("sapaan", "").trim();
@@ -273,7 +281,9 @@ public class MainActivity extends Activity {
             }
             case TANDA: return panah(getString(Updater.prefs(this).getBoolean("tanda", true) ? R.string.bel : R.string.senyap));
             case UCAPAN: return panah(getString(Updater.prefs(this).getBoolean("ucapan", true) ? R.string.nyala : R.string.padam));
-            case SALAT_MENIT: return menit(MasjidSimpan.atur(this).salat);
+            case TATA_LETAK: return panah(getString(Updater.prefs(this).getBoolean("kolom", false)
+                    ? R.string.letak_kolom : R.string.letak_klasik));
+            case TEMA: return panah(getString(Updater.prefs(this).getBoolean("terang", false) ? R.string.tema_terang : R.string.tema_gelap));
             case JUMAT_MENIT: return menit(MasjidSimpan.atur(this).jumat);
             case BERANDA: return panah(getString(Updater.prefs(this).getBoolean("beranda", true) ? R.string.nyala : R.string.padam));
             case TAMPIL_KAS: return saklar("tampil_kas");
@@ -359,12 +369,14 @@ public class MainActivity extends Activity {
             prefs.edit().putInt("pengingat", berikut(Pengingat.MENIT, prefs.getInt("pengingat", 5), arah)).apply();
         } else if (waktu(b) != null) {
             Schedule.Prayer w = waktu(b);
-            if (azanHitung(b)) putar("hitung_azan_" + w, MasjidSimpan.MENIT_AZAN, MasjidSimpan.atur(this).azan(w), arah);
-            else putar("iqomah_" + w, MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.atur(this).iqomah(w), arah);
+            String[] kunci = { "hitung_azan_", "iqomah_", "salat_" };
+            int[][] pilihan = { MasjidSimpan.MENIT_AZAN, MasjidSimpan.MENIT_IQOMAH, MasjidSimpan.MENIT_SALAT };
+            putar(kunci[jenisWaktu(b)] + w, pilihan[jenisWaktu(b)], menitWaktu(b), arah);
         } else if (b == Baris.SAPAAN) {
             return;
-        } else if (b == Baris.SALAT_MENIT) {
-            putar("salat_menit", MasjidSimpan.MENIT_SALAT, MasjidSimpan.atur(this).salat, arah);
+        } else if (b == Baris.TATA_LETAK || b == Baris.TEMA) {
+            String kunci = b == Baris.TATA_LETAK ? "kolom" : "terang";
+            prefs.edit().putBoolean(kunci, !prefs.getBoolean(kunci, false)).apply();
         } else if (b == Baris.JUMAT_MENIT) {
             putar("jumat_menit", MasjidSimpan.MENIT_JUMAT, MasjidSimpan.atur(this).jumat, arah);
         } else if (b == Baris.TAMPIL_KAS || b == Baris.TAMPIL_INFAK) {

@@ -21,7 +21,7 @@ if [ ! -f "$OUT/awal.txt" ]; then
   } > "$OUT/awal.txt"
 fi
 # Catatan perubahan disalin juga, karena skrip pemulihan menghapus aslinya.
-for n in dimatikan nilai-awal screensaver jam diam beranda; do
+for n in dimatikan nilai-awal screensaver jam diam beranda animasi; do
   [ -f "$DIR/$n-$IP.txt" ] && cp "$DIR/$n-$IP.txt" "$OUT/"
 done
 cat > "$OUT/BACA-SAYA.txt" <<TEKS

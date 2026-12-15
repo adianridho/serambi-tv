@@ -30,4 +30,11 @@ public class PulihkanTest {
         assertEquals(2, Pulihkan.jumlahGagal("GAGAL\nlain\nGAGAL\n"));
         assertEquals(0, Pulihkan.jumlahGagal(""));
     }
+
+    @Test public void kecepatanAnimasiDikembalikan() {
+        assertEquals(Arrays.asList("settings put global window_animation_scale 1.0",
+                "settings delete global animator_duration_scale"),
+                Pulihkan.perintah("atur global window_animation_scale 1.0\natur global animator_duration_scale null\n"));
+        assertEquals(0, Pulihkan.perintah("atur global adb_enabled 1\n").size());
+    }
 }

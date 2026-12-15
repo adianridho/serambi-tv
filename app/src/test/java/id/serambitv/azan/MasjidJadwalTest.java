@@ -29,7 +29,8 @@ public class MasjidJadwalTest {
     @Test public void maghribIqomahSendiri() { assertEquals("IQOMAH MAGHRIB 420", fase("2027-02-10T18:18:00")); }
 
     @Test public void tiapWaktuPunyaHitunganSendiri() {
-        MasjidJadwal.Atur b = new MasjidJadwal.Atur(new int[] { 10, 3, 5, 0, 5 }, new int[] { 15, 8, 12, 5, 7 }, 15, 45);
+        MasjidJadwal.Atur b = new MasjidJadwal.Atur(new int[] { 10, 3, 5, 0, 5 }, new int[] { 15, 8, 12, 5, 7 },
+                new int[] { 15, 15, 15, 15, 15 }, 45);
         assertEquals(MasjidJadwal.Fase.AZAN, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T04:31:00"), b).fase);
         assertEquals(MasjidJadwal.Fase.BIASA, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T12:05:00"), b).fase);
         assertEquals(480, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T12:10:00"), b).sisa);
@@ -48,11 +49,11 @@ public class MasjidJadwalTest {
                 MasjidJadwal.keadaan(Schedule.parse(""), LocalDateTime.parse("2027-02-10T12:10:00"), a).fase);
     }
 
-    @Test public void giliranLayar() {
-        assertEquals(0, MasjidJadwal.layar(10, true, true));
-        assertEquals(1, MasjidJadwal.layar(25, true, true));
-        assertEquals(2, MasjidJadwal.layar(45, true, true));
-        assertEquals(2, MasjidJadwal.layar(25, false, true));
-        assertEquals(0, MasjidJadwal.layar(25, false, false));
+    @Test public void lamaSalatPerWaktu() {
+        MasjidJadwal.Atur b = new MasjidJadwal.Atur(new int[] { 5, 5, 5, 5, 5 }, new int[] { 10, 10, 10, 7, 10 },
+                new int[] { 20, 5, 15, 10, 30 }, 45);
+        assertEquals(1200, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T04:50:00"), b).sisa);
+        assertEquals(300, MasjidJadwal.keadaan(s, LocalDateTime.parse("2027-02-10T12:20:00"), b).sisa);
+        assertEquals(30, b.salat(Schedule.Prayer.ISYA));
     }
 }

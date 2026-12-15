@@ -17,7 +17,8 @@ final class Pulihkan {
     private static final Pattern BERANDA = Pattern.compile("beranda (" + PAKET + "/[\\w.]+)");
     private static final Pattern ATUR = Pattern.compile(
             "atur (secure (?:screensaver_components|enabled_accessibility_services|accessibility_enabled)"
-                    + "|system (?:time_12_24|screen_off_timeout)) ([\\w./:]+)");
+                    + "|system (?:time_12_24|screen_off_timeout)"
+                    + "|global (?:window_animation_scale|transition_animation_scale|animator_duration_scale)) ([\\w./:]+)");
 
     static List<String> perintah(String catatan) {
         List<String> out = new ArrayList<>();

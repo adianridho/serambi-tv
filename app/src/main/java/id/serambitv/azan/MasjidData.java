@@ -9,7 +9,7 @@ import java.util.List;
 
 /** Data masjid yang diisi pengurus lewat HP. Masukan dari luar, jadi dibatasi dan dibersihkan. */
 final class MasjidData {
-    static final int MAKS_TRANSAKSI = 20;
+    static final int MAKS_TRANSAKSI = 20, MAKS_KUTIPAN = 20;
     private static final long MAKS_UANG = 1_000_000_000_000L;
 
     static final class Transaksi {
@@ -20,6 +20,26 @@ final class MasjidData {
             this.ket = ket;
             this.jumlah = jumlah;
         }
+    }
+
+    /** Ayat atau hadis yang diisi pengurus sendiri. */
+    static final class Kutipan {
+        final String sumber, isi;
+        final boolean aktif;
+
+        Kutipan(String sumber, String isi, boolean aktif) {
+            this.sumber = sumber;
+            this.isi = isi;
+            this.aktif = aktif;
+        }
+    }
+
+    final List<Kutipan> kutipan = new ArrayList<>();
+
+    List<Kutipan> kutipanAktif() {
+        List<Kutipan> out = new ArrayList<>();
+        for (Kutipan k : kutipan) if (k.aktif) out.add(k);
+        return out;
     }
 
     String nama = "", alamat = "", teks = "", periode = "", mataUang = "Rp";
@@ -53,6 +73,15 @@ final class MasjidData {
                     d.transaksi.add(new Transaksi(rapikan(x.optString("ket"), 60), angka(x, "jumlah")));
                 }
             }
+            JSONArray q = o.optJSONArray("kutipan");
+            if (q != null) {
+                if (q.length() > MAKS_KUTIPAN) return null;
+                for (int i = 0; i < q.length(); i++) {
+                    JSONObject x = q.getJSONObject(i);
+                    String isi = rapikan(x.optString("isi"), 300);
+                    if (!isi.isEmpty()) d.kutipan.add(new Kutipan(rapikan(x.optString("sumber"), 40), isi, x.optBoolean("aktif", true)));
+                }
+            }
             return d;
         } catch (JSONException e) {
             return null;
@@ -77,7 +106,9 @@ final class MasjidData {
         try {
             JSONArray t = new JSONArray();
             for (Transaksi x : transaksi) t.put(new JSONObject().put("ket", x.ket).put("jumlah", x.jumlah));
-            return new JSONObject().put("nama", nama).put("alamat", alamat).put("teks", teks).put("periode", periode)
+            JSONArray q = new JSONArray();
+            for (Kutipan k : kutipan) q.put(new JSONObject().put("sumber", k.sumber).put("isi", k.isi).put("aktif", k.aktif));
+            return new JSONObject().put("kutipan", q).put("nama", nama).put("alamat", alamat).put("teks", teks).put("periode", periode)
                     .put("mataUang", mataUang).put("bank", bank).put("rekening", rekening).put("atasNama", atasNama)
                     .put("khatib", khatib).put("imam", imam).put("muazin", muazin).put("saldoAwal", saldoAwal)
                     .put("transaksi", t).toString();

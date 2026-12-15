@@ -197,7 +197,12 @@ public class RemoteTest {
             @Override public byte[] halaman() { return "<p>masjid</p>".getBytes(); }
             @Override public String data() { return "{}"; }
             @Override public String simpan(String json) { disimpan[0] = json; return null; }
-            @Override public String unggah(String jenis, byte[] isi) { return null; }
+            @Override public String unggah(String jenis, byte[] isi) {
+                disimpan[0] = jenis + " " + isi.length;
+                return null;
+            }
+            @Override public String daftarPoster() { return "[\"p-1.jpg\"]"; }
+            @Override public byte[] poster(String nama) { return "p-1.jpg".equals(nama) ? "GAMBAR".getBytes() : null; }
         };
         RemoteServer s = new RemoteServer(new RemoteAuth("123456", System::currentTimeMillis),
                 "<p>remote</p>".getBytes(), (k, v) -> null, masjid);
@@ -213,6 +218,16 @@ public class RemoteTest {
             String besar = "{\"teks\":\"" + new String(new char[3000]).replace('\0', 'a') + "\"}";
             assertEquals("200 ok", minta(port, "POST", "/masjid/data", token, besar));
             assertEquals(besar, disimpan[0]);
+            // Poster: hanya dengan PIN.
+            assertEquals("401", minta(port, "GET", "/masjid/poster", null, "").substring(0, 3));
+            assertEquals("401", minta(port, "GET", "/masjid/poster/p-1.jpg", null, "").substring(0, 3));
+            assertEquals("200 [\"p-1.jpg\"]", minta(port, "GET", "/masjid/poster", token, ""));
+            assertEquals("200 GAMBAR", minta(port, "GET", "/masjid/poster/p-1.jpg", token, ""));
+            assertEquals("404", minta(port, "GET", "/masjid/poster/lain.jpg", token, "").substring(0, 3));
+            assertEquals("200 ok", minta(port, "POST", "/masjid/poster", token, "abc"));
+            assertEquals("poster 3", disimpan[0]);
+            assertEquals("200 ok", minta(port, "POST", "/masjid/poster-hapus", token, "p-1.jpg"));
+            assertEquals("poster-hapus 7", disimpan[0]);
         } finally {
             s.stop();
         }
