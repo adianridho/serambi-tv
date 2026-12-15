@@ -240,6 +240,7 @@ public class MainActivity extends Activity {
             case TANDA: return getString(R.string.baris_tanda);
             case UCAPAN: return getString(R.string.baris_ucapan);
             case GANTI_FOTO: return getString(R.string.baris_ganti_foto);
+            case SCREENSAVER: return getString(R.string.baris_screensaver);
             case TATA_LETAK: return getString(R.string.baris_tata_letak);
             case TEMA: return getString(R.string.baris_tema);
             case JUMAT_MENIT: return getString(R.string.baris_jumat_menit);
@@ -300,6 +301,7 @@ public class MainActivity extends Activity {
             case GANTI_FOTO: {
                 return panah(getString(R.string.detik, Latar.detik(this)));
             }
+            case SCREENSAVER: return panah(getString(R.string.menit, menitDiam()));
             case PEMBARUAN: {
                 Pembaruan u = Pasang.tersimpan(this);
                 return Pasang.lebihBaru(this, u) ? getString(R.string.versi_ada, u.versiNama) : Pasang.versi(this);
@@ -402,6 +404,13 @@ public class MainActivity extends Activity {
         } else if (b == Baris.GANTI_FOTO) {
             int detik = Baris.langkah(Latar.detik(this), arah, Latar.DETIK_MIN, Latar.DETIK_MAKS);
             prefs.edit().putInt("ganti_foto", detik).apply();
+        } else if (b == Baris.SCREENSAVER) {
+            diamTertunda = Baris.langkah(menitDiam(), arah, 1, 60);
+            // Tombol kiri/kanan sering ditekan beruntun; tulis ke TV setelah berhenti sebentar.
+            diamHandler.removeCallbacks(terapkanDiam);
+            diamHandler.postDelayed(terapkanDiam, 1500);
+            segar();
+            return;
         } else if (b == Baris.BERANDA) {
             prefs.edit().putBoolean("beranda", !prefs.getBoolean("beranda", true)).apply();
         } else if (b == Baris.TANDA || b == Baris.UCAPAN) {
@@ -467,6 +476,54 @@ public class MainActivity extends Activity {
                 .setPositiveButton(R.string.pulihkan_tombol, (d, i) -> pulihkan())
                 .setNegativeButton(R.string.tutup, null).show()
                 .getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
+    }
+
+    private int diamTertunda = 0;
+    private final android.os.Handler diamHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable terapkanDiam = this::terapkanDiamSekarang;
+
+    @Override protected void onPause() {
+        super.onPause();
+        if (diamTertunda > 0) terapkanDiamSekarang();
+    }
+
+    /** Menit sampai screensaver mulai: nilai yang baru diubah, atau yang sedang dipakai TV. */
+    private int menitDiam() {
+        if (diamTertunda > 0) return diamTertunda;
+        return Baris.menitDiam(android.provider.Settings.System.getInt(getContentResolver(),
+                android.provider.Settings.System.SCREEN_OFF_TIMEOUT, 300000));
+    }
+
+    /** Menulis waktu tunggu ke TV lewat sambungan ADB yang sama dengan pemulihan; nilai awalnya dicatat untuk Pulihkan. */
+    private void terapkanDiamSekarang() {
+        diamHandler.removeCallbacks(terapkanDiam);
+        int menit = diamTertunda;
+        if (menit <= 0) return;
+        int awal = android.provider.Settings.System.getInt(getContentResolver(),
+                android.provider.Settings.System.SCREEN_OFF_TIMEOUT, 300000);
+        File berkas = new File(getExternalFilesDir(null), Pulihkan.BERKAS);
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> {
+            int gagal = Remote.jalankan(app, java.util.Collections.singletonList(
+                    "settings put system screen_off_timeout " + menit * 60000));
+            if (gagal == 0) catatDiamAwal(berkas, awal);
+            runOnUiThread(() -> {
+                if (diamTertunda == menit) diamTertunda = 0;
+                if (!isFinishing() && !isDestroyed()) segar();
+                if (gagal != 0) toast(getString(gagal < 0 ? R.string.pulihkan_izin : R.string.diam_gagal));
+            });
+        }).start();
+    }
+
+    private static void catatDiamAwal(File berkas, int awal) {
+        try {
+            String isi = berkas.exists() ? new String(java.nio.file.Files.readAllBytes(berkas.toPath()),
+                    java.nio.charset.StandardCharsets.UTF_8) : "";
+            if (isi.contains("atur system screen_off_timeout")) return;
+            String tambah = (isi.isEmpty() || isi.endsWith("\n") ? "" : "\n") + "atur system screen_off_timeout " + awal + "\n";
+            java.nio.file.Files.write(berkas.toPath(), tambah.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                    java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+        } catch (java.io.IOException ignored) { }
     }
 
     private void pulihkan() {
@@ -689,12 +746,31 @@ public class MainActivity extends Activity {
         isian.setFilters(new android.text.InputFilter[] { new android.text.InputFilter.LengthFilter(48) });
         isian.setText(Updater.prefs(this).getString("sapaan", ""));
         isian.setHint(R.string.sapaan_petunjuk);
-        new AlertDialog.Builder(this).setTitle(R.string.baris_sapaan).setView(isian)
-                .setPositiveButton(R.string.simpan_sapaan, (d, i) -> {
-                    Updater.prefs(this).edit().putString("sapaan", isian.getText().toString().trim()).apply();
-                    segar();
-                })
-                .setNegativeButton(R.string.tutup, null).show();
+        // Tombol Selesai/OK di keyboard menyimpan dan menutup keyboard, jadi tombol Simpan tidak perlu dikejar.
+        isian.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        Runnable simpan = () -> {
+            Updater.prefs(this).edit().putString("sapaan", isian.getText().toString().trim()).apply();
+            segar();
+        };
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.baris_sapaan).setView(isian)
+                .setPositiveButton(R.string.simpan_sapaan, (d, i) -> simpan.run())
+                .setNegativeButton(R.string.tutup, null).create();
+        isian.setOnEditorActionListener((v, aksi, kejadian) -> {
+            boolean enter = kejadian != null && kejadian.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && kejadian.getAction() == KeyEvent.ACTION_DOWN;
+            if (aksi != android.view.inputmethod.EditorInfo.IME_ACTION_DONE && !enter) return false;
+            simpan.run();
+            dialog.dismiss();
+            return true;
+        });
+        // Jendela dialog menyusut di atas keyboard supaya tombolnya tetap terlihat; keyboard ditutup bersama dialog.
+        dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        dialog.setOnDismissListener(d -> {
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(isian.getWindowToken(), 0);
+        });
+        dialog.show();
         isian.requestFocus();
     }
 

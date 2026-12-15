@@ -24,6 +24,8 @@
     <string name="baris_tanda">Imsak and iftar signal (OK: listen)</string>
     <string name="baris_ucapan">Spoken imsak and iftar (OK: listen)</string>
     <string name="baris_ganti_foto">Change photo every</string>
+    <string name="baris_screensaver">Screensaver starts after</string>
+    <string name="diam_gagal">Could not change the screensaver delay on the TV.</string>
     <string name="menit">%1$d min</string>
     <string name="detik">%1$d s</string>
     <string name="bel">Chime</string>

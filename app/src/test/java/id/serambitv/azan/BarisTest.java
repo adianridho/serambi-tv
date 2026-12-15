@@ -7,10 +7,10 @@ import org.junit.Test;
 
 public class BarisTest {
     @Test public void umumTanpaBarisIbadah() {
-        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.SAPAAN, Baris.LATAR, Baris.GANTI_FOTO, Baris.BERANDA, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
+        assertEquals(Arrays.asList(Baris.MODE, Baris.BAHASA, Baris.SAPAAN, Baris.LATAR, Baris.GANTI_FOTO, Baris.SCREENSAVER, Baris.BERANDA, Baris.REMOTE, Baris.PEMBARUAN, Baris.PULIHKAN), Baris.untuk(Mode.UMUM));
     }
 
-    @Test public void muslimLengkap() { assertEquals(22, Baris.untuk(Mode.MUSLIM).size()); }
+    @Test public void muslimLengkap() { assertEquals(23, Baris.untuk(Mode.MUSLIM).size()); }
 
     @Test public void penetapanHijriahHanyaDiIndonesia() {
         assertEquals(false, Baris.untuk(Mode.MUSLIM, Negara.ID).contains(Baris.LEMBAGA));
@@ -20,7 +20,7 @@ public class BarisTest {
     }
 
     // Pemasangan baru harus bisa memilih kota.
-    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(22, Baris.untuk(null).size()); }
+    @Test public void belumMemilihModeTetapBisaPilihKota() { assertEquals(23, Baris.untuk(null).size()); }
 
     @Test public void geserMelingkar() {
         assertEquals(3, Baris.geser(0, -1, 4));
@@ -52,6 +52,15 @@ public class BarisTest {
         assertEquals(false, Baris.untuk(Mode.MUSLIM).contains(Baris.TEMA));
         // Layar masjid tidak memakai sapaan.
         assertEquals(false, m.contains(Baris.SAPAAN));
+    }
+
+    // Waktu screensaver mulai: milidetik dari pengaturan TV dibulatkan ke menit, 1 sampai 60.
+    @Test public void screensaverMulaiDalamMenit() {
+        assertEquals(5, Baris.menitDiam(300000));
+        assertEquals(2, Baris.menitDiam(90000));
+        assertEquals(1, Baris.menitDiam(15000));
+        assertEquals(1, Baris.menitDiam(0));
+        assertEquals(60, Baris.menitDiam(7200000));
     }
 
     @Test public void angkaNaikTurunPerSatu() {

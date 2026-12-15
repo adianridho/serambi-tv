@@ -24,6 +24,8 @@
     <string name="baris_tanda">Tanda imsak dan berbuka (OK: dengar)</string>
     <string name="baris_ucapan">Ucapan imsak dan berbuka (OK: dengar)</string>
     <string name="baris_ganti_foto">Ganti foto setiap</string>
+    <string name="baris_screensaver">Screensaver mulai setelah</string>
+    <string name="diam_gagal">Waktu screensaver belum bisa diubah di TV.</string>
     <string name="menit">%1$d menit</string>
     <string name="detik">%1$d detik</string>
     <string name="bel">Bel</string>
