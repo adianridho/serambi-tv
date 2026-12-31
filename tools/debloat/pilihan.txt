@@ -7,13 +7,13 @@ com.android.tv.feedbackconsent|matikan|Izin kirim laporan|Menanyakan izin mengir
 com.google.android.tv.bugreportsender|matikan|Pengirim laporan kerusakan|Mengirim laporan kerusakan ke Google.|Matikan. Tidak ada yang berubah di TV.
 com.google.android.partnersetup|matikan|Pencatat iklan mitra|Mencatat asal aplikasi titipan mitra Google.|Matikan. Tidak ada yang berubah di TV.
 com.android.printspooler|matikan|Cetak ke printer|Mencetak dari TV ke printer.|Matikan. TV tidak dipakai mencetak.
-fusion.android.tv.demo|matikan|Video pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.apps.eshow|matikan|Layar pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.apps.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.tcl.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.sony.dtv.multiscreendemo|matikan|Layar pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.sony.dtv.demosupport|matikan|Pendukung pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
-com.sony.dtv.demosystemsupport|matikan|Pendukung pajangan toko Sony 2|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+fusion.android.tv.demo|matikan|Video pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Hanya berguna di toko.
+com.apps.eshow|matikan|Layar pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Hanya berguna di toko.
+com.apps.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Hanya berguna di toko.
+com.tcl.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Hanya berguna di toko.
+com.sony.dtv.multiscreendemo|matikan|Layar pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Hanya berguna di toko.
+com.sony.dtv.demosupport|matikan|Pendukung pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Hanya berguna di toko.
+com.sony.dtv.demosystemsupport|matikan|Pendukung pajangan toko Sony 2|Untuk TV yang dipajang di toko.|Matikan. Hanya berguna di toko.
 com.sony.dtv.promos|matikan|Promosi Sony|Menampilkan tawaran dari Sony.|Matikan. Iklan berkurang.
 com.apps.channels|matikan|Saran tayangan dan iklan (S-Channel)|Menampilkan tayangan titipan di menu TV.|Matikan. Menu TV lebih bersih.
 com.tcl.bi|matikan|Pencatat pemakaian TV (TCL)|Mengirim catatan pemakaian TV ke TCL.|Matikan. Tidak ada yang berubah di TV.
@@ -28,10 +28,10 @@ com.google.android.videos|pilih|Sewa film Google|Membeli dan menyewa film dari G
 com.google.android.apps.tachyon|pilih|Panggilan video (Google Meet)|Panggilan video lewat TV.|Matikan bila tidak menelepon lewat TV.
 com.google.android.syncadapters.calendar|pilih|Kalender Google|Menyalin acara kalender Anda ke TV.|Matikan bila tidak melihat kalender di TV.
 com.google.android.tvrecommendations|pilih|Saran tontonan di menu TV|Baris film dan video yang disarankan di menu.|Matikan bila ingin menu TV lebih sederhana.
-com.google.android.backdrop|pilih|Foto bergantian saat TV diam (Google)|Digantikan oleh layar jam salat Serambi TV.|Matikan bila memakai layar jam salat Serambi.
+com.google.android.backdrop|pilih|Foto bergantian saat TV diam (Google)|Digantikan oleh layar jam salat Serambi TV.|Matikan bila memakai layar Serambi.
 com.apps.wifihotspot|pilih|Berbagi Wi-Fi dari TV|TV menjadi pemancar Wi-Fi untuk HP.|Matikan bila HP tidak memakai Wi-Fi dari TV.
 com.seraphic.hbbtv.app|pilih|Tombol merah siaran TV (HbbTV)|Layanan tambahan siaran TV di Eropa.|Matikan bila Anda tidak tinggal di Eropa.
-android.autoinstalls.config.*|pilih|Pemasang aplikasi titipan|Memasang sendiri aplikasi titipan pabrik TV.|Matikan bila tidak ingin aplikasi muncul sendiri.
+android.autoinstalls.config.*|pilih|Pemasang aplikasi titipan|Memasang sendiri aplikasi titipan pabrik TV.|Matikan bila tidak ingin ada titipan.
 com.apps.function.gdpr|pilih|Halaman izin data pabrik TV|Menampilkan persetujuan data dari pabrik TV.|Matikan bila tidak ingin halaman ini muncul.
 com.tcl.messagebox|pilih|Pesan dari TCL|Menampilkan pemberitahuan dan promosi TCL.|Matikan bila tidak ingin menerima pesan TCL.
 com.tcl.gamebar|pilih|Menu cepat saat main game (TCL)|Menu pengaturan saat bermain game.|Matikan bila TV tidak dipakai main game.
