@@ -47,6 +47,8 @@ Perlu komputer dengan [adb](https://developer.android.com/tools/releases/platfor
 
 ![](docs/gambar/alur-id.svg)
 
+**Di Windows, satu klik:** unduh [Serambi-TV.zip](https://github.com/adianridho/serambi-tv/releases/latest/download/Serambi-TV.zip), ekstrak, lalu klik dua kali `Pasang-Serambi-TV.bat`. Semuanya otomatis: menyiapkan adb, mencari TV, dan memasang. Langkahnya dijelaskan di `BACA-DULU.txt`.
+
 **Dengan Claude:** buka folder ini di Claude Code lalu katakan *"Pasang Serambi TV di TV saya"*.
 
 **Manual:**

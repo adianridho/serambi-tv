@@ -47,6 +47,8 @@ You need a computer with [adb](https://developer.android.com/tools/releases/plat
 
 ![](docs/gambar/alur-en.svg)
 
+**On Windows, one click:** download [Serambi-TV.zip](https://github.com/adianridho/serambi-tv/releases/latest/download/Serambi-TV.zip), extract it, and double-click `Pasang-Serambi-TV.bat`. It fetches adb, finds the TV, and installs everything (the installer is in Indonesian). `BACA-DULU.txt` inside explains each step.
+
 **With Claude:** open this folder in Claude Code and say *"Set up Serambi TV on my TV"*.
 
 **By hand:**
