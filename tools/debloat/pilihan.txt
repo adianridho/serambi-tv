@@ -1,48 +1,48 @@
-# Aplikasi bawaan yang ditawarkan di jendela pilihan pemasang (tools/pilih-aplikasi.ps1).
-# paket (boleh diakhiri *) | golongan | nama | fungsi dan akibat bila dimatikan
-# golongan: saran = dicentang dari awal; boleh = terserah pemilik; tonton = aplikasi hiburan.
+# Aplikasi bawaan yang ditawarkan di jendela pilihan pemasang (tools/pilih-aplikasi.ps1). Ditulis untuk orang awam: tanpa istilah teknis.
+# paket (boleh diakhiri *) | golongan | nama | gunanya | saran
+# golongan: matikan = ikut "Pakai saran kami"; pilih = matikan hanya bila tidak dipakai; biarkan = sebaiknya tetap hidup.
 # lindungi.txt tetap berlaku: yang ada di sana tidak pernah ditawarkan.
-com.google.android.feedback|saran|Laporan masalah Google|Mengirim laporan galat ke Google. Tidak terasa bila dimatikan.
-com.android.tv.feedbackconsent|saran|Izin laporan masalah|Pertanyaan izin kirim laporan. Tidak terasa bila dimatikan.
-com.google.android.tv.bugreportsender|saran|Pengirim laporan galat|Mengirim laporan galat. Tidak terasa bila dimatikan.
-com.google.android.partnersetup|saran|Pelacak mitra Google|Mencatat asal pemasangan aplikasi mitra. Tidak terasa bila dimatikan.
-com.android.printspooler|saran|Layanan cetak|Untuk mencetak ke printer. Hampir tidak pernah dipakai di TV.
-fusion.android.tv.demo|saran|Mode pajangan toko|Video promosi untuk TV yang dipajang di toko.
-com.apps.eshow|saran|Pajangan toko (E-Show)|Tampilan promosi untuk TV yang dipajang di toko.
-com.apps.esticker|saran|Stiker toko (E-Sticker)|Stiker promosi di atas layar untuk TV pajangan toko.
-com.tcl.esticker|saran|Stiker toko (E-Sticker)|Stiker promosi di atas layar untuk TV pajangan toko.
-com.sony.dtv.multiscreendemo|saran|Pajangan toko Sony|Tampilan promosi untuk TV yang dipajang di toko.
-com.sony.dtv.demosupport|saran|Pajangan toko Sony|Pendukung mode pajangan toko.
-com.sony.dtv.demosystemsupport|saran|Pajangan toko Sony|Pendukung mode pajangan toko.
-com.sony.dtv.promos|saran|Promosi Sony|Tawaran dan iklan dari Sony.
-com.apps.channels|saran|S-Channel|Baris tayangan dan iklan di menu bawaan.
-com.tcl.bi|saran|Statistik TCL|Mengirim data pemakaian TV ke TCL.
-com.miui.tv.analytics|saran|Statistik Xiaomi|Mengirim data pemakaian TV ke Xiaomi.
-com.xiaomi.statistic|saran|Statistik Xiaomi|Mengirim data pemakaian TV ke Xiaomi.
-tv.samba.ssm|saran|Pelacak tontonan (Samba)|Mengenali tontonan untuk iklan.
-tv.anoki.acr.anokiacroptin|saran|Pelacak tontonan (Anoki)|Mengenali tontonan untuk iklan.
-tv.anoki.acr.controller|saran|Pelacak tontonan (Anoki)|Mengenali tontonan untuk iklan.
-com.google.android.tvrecommendations|boleh|Baris rekomendasi|Baris saran tontonan di menu bawaan akan hilang.
-com.google.android.backdrop|boleh|Screensaver bawaan Google|Tidak dipakai lagi bila memakai screensaver Serambi.
-com.google.android.videos|boleh|Google TV / Play Film|Beli dan sewa film Google tidak bisa dibuka.
-com.google.android.play.games|boleh|Google Play Game|Profil dan pencapaian game tidak jalan.
-com.google.android.youtube.tvmusic|boleh|YouTube Music|Aplikasi musik YouTube tidak bisa dibuka. YouTube biasa tetap jalan.
-com.google.android.syncadapters.calendar|boleh|Sinkron Kalender Google|Kalender Google tidak disalin ke TV.
-com.google.android.apps.tachyon|boleh|Google Meet|Panggilan video tidak bisa dipakai.
-com.google.android.marvin.talkback|boleh|TalkBack (pembaca layar)|JANGAN dimatikan bila ada pengguna tunanetra.
-com.google.android.katniss|boleh|Google Assistant|Tombol mikrofon dan pencarian suara tidak jalan.
-com.google.android.apps.mediashell|boleh|Chromecast bawaan|Kirim video dari HP ke TV (Cast) tidak jalan.
-com.creative.fastscreen.tv|boleh|FastCast (cermin layar)|Cermin layar HP lewat FastCast tidak jalan.
-com.apps.scast|boleh|SCast (cermin layar)|Cermin layar HP lewat SCast tidak jalan.
-com.apps.wifihotspot|boleh|Hotspot Wi-Fi TV|TV tidak bisa membagi Wi-Fi ke perangkat lain.
-com.apps.function.gdpr|boleh|Persetujuan data pabrikan|Halaman persetujuan data dari pabrikan TV.
-android.autoinstalls.config.*|boleh|Pasang aplikasi mitra otomatis|Aplikasi titipan pabrikan tidak dipasang sendiri lagi.
-com.seraphic.hbbtv.app|boleh|HbbTV|Layanan interaktif siaran TV Eropa.
-com.android.gallery3d|boleh|Galeri foto|Foto dari USB perlu dibuka dengan aplikasi lain.
-com.tcl.messagebox|boleh|Kotak pesan TCL|Pemberitahuan dan promosi TCL tidak muncul.
-com.tcl.gamebar|boleh|Bilah game TCL|Menu cepat saat bermain game tidak muncul.
-com.sony.dtv.sonyselect|boleh|Sony Select|Etalase aplikasi pilihan Sony.
-com.netflix.ninja|tonton|Netflix|Tidak bisa dibuka sampai dihidupkan lagi.
-com.google.android.youtube.tv|tonton|YouTube|Tidak bisa dibuka sampai dihidupkan lagi.
-com.amazon.amazonvideo.livingroom|tonton|Prime Video|Tidak bisa dibuka sampai dihidupkan lagi.
-com.disney.disneyplus|tonton|Disney+|Tidak bisa dibuka sampai dihidupkan lagi.
+com.google.android.feedback|matikan|Pengirim laporan ke Google|Mengirim laporan masalah TV ke Google.|Matikan. Tidak ada yang berubah di TV.
+com.android.tv.feedbackconsent|matikan|Izin kirim laporan|Menanyakan izin mengirim laporan.|Matikan. Tidak ada yang berubah di TV.
+com.google.android.tv.bugreportsender|matikan|Pengirim laporan kerusakan|Mengirim laporan kerusakan ke Google.|Matikan. Tidak ada yang berubah di TV.
+com.google.android.partnersetup|matikan|Pencatat iklan mitra|Mencatat asal aplikasi titipan mitra Google.|Matikan. Tidak ada yang berubah di TV.
+com.android.printspooler|matikan|Cetak ke printer|Mencetak dari TV ke printer.|Matikan. TV tidak dipakai mencetak.
+fusion.android.tv.demo|matikan|Video pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.apps.eshow|matikan|Layar pajangan toko|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.apps.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.tcl.esticker|matikan|Stiker promosi toko|Tempelan promosi di layar TV pajangan toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.sony.dtv.multiscreendemo|matikan|Layar pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.sony.dtv.demosupport|matikan|Pendukung pajangan toko Sony|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.sony.dtv.demosystemsupport|matikan|Pendukung pajangan toko Sony 2|Untuk TV yang dipajang di toko.|Matikan. Tidak berguna di rumah atau masjid.
+com.sony.dtv.promos|matikan|Promosi Sony|Menampilkan tawaran dari Sony.|Matikan. Iklan berkurang.
+com.apps.channels|matikan|Saran tayangan dan iklan (S-Channel)|Menampilkan tayangan titipan di menu TV.|Matikan. Menu TV lebih bersih.
+com.tcl.bi|matikan|Pencatat pemakaian TV (TCL)|Mengirim catatan pemakaian TV ke TCL.|Matikan. Tidak ada yang berubah di TV.
+com.miui.tv.analytics|matikan|Pencatat pemakaian TV (Xiaomi)|Mengirim catatan pemakaian TV ke Xiaomi.|Matikan. Tidak ada yang berubah di TV.
+com.xiaomi.statistic|matikan|Pencatat pemakaian TV (Xiaomi) 2|Mengirim catatan pemakaian TV ke Xiaomi.|Matikan. Tidak ada yang berubah di TV.
+tv.samba.ssm|matikan|Pencatat tontonan untuk iklan (Samba)|Mencatat apa yang Anda tonton untuk iklan.|Matikan. Tidak ada yang berubah di TV.
+tv.anoki.acr.anokiacroptin|matikan|Pencatat tontonan untuk iklan (Anoki)|Mencatat apa yang Anda tonton untuk iklan.|Matikan. Tidak ada yang berubah di TV.
+tv.anoki.acr.controller|matikan|Pencatat tontonan untuk iklan (Anoki) 2|Mencatat apa yang Anda tonton untuk iklan.|Matikan. Tidak ada yang berubah di TV.
+com.google.android.play.games|pilih|Game dari Google (Play Game)|Menyimpan nilai dan pencapaian game.|Matikan bila TV tidak dipakai main game.
+com.google.android.youtube.tvmusic|pilih|YouTube Music|Memutar lagu. Berbeda dari YouTube biasa.|Matikan bila tidak mendengarkan lagu di sini.
+com.google.android.videos|pilih|Sewa film Google|Membeli dan menyewa film dari Google.|Matikan bila tidak menyewa film.
+com.google.android.apps.tachyon|pilih|Panggilan video (Google Meet)|Panggilan video lewat TV.|Matikan bila tidak menelepon lewat TV.
+com.google.android.syncadapters.calendar|pilih|Kalender Google|Menyalin acara kalender Anda ke TV.|Matikan bila tidak melihat kalender di TV.
+com.google.android.tvrecommendations|pilih|Saran tontonan di menu TV|Baris film dan video yang disarankan di menu.|Matikan bila ingin menu TV lebih sederhana.
+com.google.android.backdrop|pilih|Foto bergantian saat TV diam (Google)|Digantikan oleh layar jam salat Serambi TV.|Matikan bila memakai layar jam salat Serambi.
+com.apps.wifihotspot|pilih|Berbagi Wi-Fi dari TV|TV menjadi pemancar Wi-Fi untuk HP.|Matikan bila HP tidak memakai Wi-Fi dari TV.
+com.seraphic.hbbtv.app|pilih|Tombol merah siaran TV (HbbTV)|Layanan tambahan siaran TV di Eropa.|Matikan bila Anda tidak tinggal di Eropa.
+android.autoinstalls.config.*|pilih|Pemasang aplikasi titipan|Memasang sendiri aplikasi titipan pabrik TV.|Matikan bila tidak ingin aplikasi muncul sendiri.
+com.apps.function.gdpr|pilih|Halaman izin data pabrik TV|Menampilkan persetujuan data dari pabrik TV.|Matikan bila tidak ingin halaman ini muncul.
+com.tcl.messagebox|pilih|Pesan dari TCL|Menampilkan pemberitahuan dan promosi TCL.|Matikan bila tidak ingin menerima pesan TCL.
+com.tcl.gamebar|pilih|Menu cepat saat main game (TCL)|Menu pengaturan saat bermain game.|Matikan bila TV tidak dipakai main game.
+com.sony.dtv.sonyselect|pilih|Pilihan aplikasi dari Sony|Menampilkan aplikasi yang disarankan Sony.|Matikan bila tidak dipakai.
+com.google.android.apps.mediashell|biarkan|Kirim video dari HP ke TV (Chromecast)|Memutar YouTube dan lainnya dari HP ke TV.|Biarkan. Banyak orang memakainya.
+com.creative.fastscreen.tv|biarkan|Tampilkan layar HP di TV (FastCast)|Layar HP atau laptop muncul di TV.|Biarkan bila pernah menampilkan layar HP.
+com.apps.scast|biarkan|Tampilkan layar HP di TV (SCast)|Layar HP atau laptop muncul di TV.|Biarkan bila pernah menampilkan layar HP.
+com.google.android.katniss|biarkan|Perintah suara (tombol mikrofon)|Mencari dengan berbicara ke remote.|Biarkan. Tombol mikrofon memakainya.
+com.google.android.marvin.talkback|biarkan|Pembaca layar untuk tunanetra|Membacakan isi layar dengan suara.|Biarkan. Dibutuhkan pengguna tunanetra.
+com.android.gallery3d|biarkan|Pembuka foto|Melihat foto dari flashdisk.|Biarkan bila pernah membuka foto di TV.
+com.google.android.youtube.tv|biarkan|YouTube|Menonton YouTube.|Biarkan.
+com.netflix.ninja|biarkan|Netflix|Menonton Netflix.|Biarkan bila berlangganan.
+com.amazon.amazonvideo.livingroom|biarkan|Prime Video|Menonton Prime Video.|Biarkan bila berlangganan.
+com.disney.disneyplus|biarkan|Disney+|Menonton Disney+.|Biarkan bila berlangganan.

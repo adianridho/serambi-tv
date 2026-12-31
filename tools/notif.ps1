@@ -11,6 +11,7 @@ $s = "${Ip}:5555"
 function Rapi($v) { $r = ("$v" -replace '[^A-Za-z0-9 ._()/-]', '' -replace '^[^A-Za-z0-9]+', '').Trim(); if (-not $r) { $r = 'tidak diketahui' }; if ($r.Length -gt 40) { $r = $r.Substring(0, 40) }; $r }
 function Prop($n) { Rapi (adb -s $s shell getprop $n) }
 if (-not $Negara -and $tanya) {
+    'Pertanyaan terakhir, boleh dilewati dengan Enter: di negara mana TV ini dipasang?'
     $n = Read-Host 'Negara: 1) Indonesia 2) Malaysia 3) Singapura 4) Brunei 5) Lainnya'
     $Negara = @{ '1' = 'Indonesia'; '2' = 'Malaysia'; '3' = 'Singapura'; '4' = 'Brunei' }["$n"]
 }

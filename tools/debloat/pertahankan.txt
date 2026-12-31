@@ -1,21 +1,16 @@
-# Alasan yang ditampilkan di jendela pilihan untuk aplikasi yang dipertahankan. regex | nama | alasan. Yang pertama cocok dipakai.
-# Yang tidak cocok dengan baris mana pun ditulis "Bagian sistem TV".
+# Yang tidak disentuh pemasang, dirangkum per kelompok untuk orang awam. regex | nama | alasan. Yang pertama cocok dipakai.
+# Yang tidak cocok dengan baris mana pun masuk "Bagian dalam TV".
 ^id\.serambitv\.azan$|Serambi TV|Aplikasi azan ini.
-^com\.google\.android\.(tvlauncher|apps\.tv\.launcherx|leanbacklauncher)$|Menu utama bawaan|Tanpa ini TV bisa terbuka ke layar kosong.
-^com\.android\.vending$|Google Play Store|Memasang dan memperbarui aplikasi.
-^com\.google\.android\.(gms|gsf)$|Layanan Google Play|Dibutuhkan YouTube, Netflix, dan aplikasi lain.
-^com\.google\.android\.tv\.remote\.service$|Remote dari HP|Remote Google TV di HP memakainya.
+^com\.google\.android\.(tvlauncher|apps\.tv\.launcherx|leanbacklauncher)$|Menu utama TV|Layar pertama saat TV dinyalakan.
+^com\.android\.vending$|Toko aplikasi (Play Store)|Untuk memasang aplikasi baru.
+^com\.google\.android\.(gms|gsf)$|Layanan Google|YouTube dan Netflix tidak jalan tanpa ini.
+^com\.google\.android\.tv\.remote\.service$|Remote dari HP|Memakai HP sebagai remote.
 inputmethod|Papan ketik|Untuk mengetik di TV.
-webview|Penampil halaman web|Dipakai banyak aplikasi.
-^com\.google\.android\.tts$|Suara pembaca|Membacakan teks.
-setupwraith|Penyiap TV|Pada sebagian TV menyimpan Wi-Fi.
-^com\.android\.(tv\.settings|settings)|Pengaturan TV|Tanpa ini TV tidak bisa diatur.
-([.](ota|authota)$|updat|[Uu]pgrader)|Pembaruan TV|Perbaikan keamanan dan sistem dari pabrikan.
-(bluetooth|smartkey|virtualkey|fivekey|keyintercept|inputdevices)|Remote dan Bluetooth|Tombol remote bisa berhenti jalan.
-(puresound|audiolink|media\.notification)|Pengaturan suara|Suara TV memakainya.
-(usbmediaplayer|externalstorage|providers\.media|providers\.downloads)|USB dan berkas|Membaca flashdisk dan berkas.
-(networkstack|captiveportal|wifi|tethering|proxyhandler|vpn|pacprocessor|hotspot2)|Jaringan|Sambungan internet TV.
-(tvinput|hdmi|\.passthrough|realtek\.(tv|dtv|dtmb|menu|power|display|hw)|livetv|mediatek\.(tis|tv))|Siaran TV, HDMI, dan daya|Antena, HDMI, dan tombol daya memakainya.
-factory|Menu pabrik|Tidak disentuh: salah ubah bisa merusak setelan TV.
-^com\.android\.(systemui|shell|keychain|certinstaller|location|providers|se$)|Inti Android|TV tidak jalan tanpa ini.
-^(android$|com\.google\.android\.(ext|overlay|permissioncontroller|packageinstaller|modulemetadata))|Inti Android|TV tidak jalan tanpa ini.
+^com\.google\.android\.tts$|Suara TV berbicara|Membacakan teks.
+^com\.android\.(tv\.settings|settings)|Pengaturan TV|Untuk mengatur TV.
+([.](ota|authota)$|updat|[Uu]pgrader)|Pembaruan TV|Menjaga TV tetap aman.
+(bluetooth|smartkey|virtualkey|fivekey|keyintercept|inputdevices)|Tombol remote dan Bluetooth|Remote bisa berhenti bekerja tanpa ini.
+(puresound|audiolink|media\.notification)|Suara TV|Mengatur suara.
+(usbmediaplayer|externalstorage|providers\.media|providers\.downloads)|Flashdisk dan berkas|Membuka video dan foto dari flashdisk.
+(networkstack|captiveportal|wifi|tethering|proxyhandler|vpn|pacprocessor|hotspot2|setupwraith)|Wi-Fi dan internet|TV tidak tersambung tanpa ini.
+(tvinput|hdmi|\.passthrough|realtek\.(tv|dtv|dtmb|menu|power|display|hw)|livetv|mediatek\.(tis|tv))|Siaran TV, HDMI, dan tombol daya|Antena dan kabel HDMI memakainya.
