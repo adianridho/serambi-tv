@@ -22,8 +22,6 @@ $a = @(Isi 'nilai-awal')
 if ($a.Count -eq 2) { $baris += "atur secure enabled_accessibility_services $($a[0])"; $baris += "atur secure accessibility_enabled $($a[1])" }
 $tmp = New-TemporaryFile
 [IO.File]::WriteAllText($tmp.FullName, (($baris -join "`n") + "`n"))
-$dir = '/sdcard/Android/data/id.serambitv.azan/files'
-adb -s $s shell mkdir -p $dir | Out-Null
-adb -s $s push $tmp.FullName "$dir/pulihkan.txt" 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) { Write-Warning "Catatan pemulihan tidak bisa ditulis ke TV. Pemulihan tetap bisa dari komputer ini." }
+. "$PSScriptRoot\berkas.ps1"
+if (-not (Kirim-Berkas $s $tmp.FullName 'pulihkan.txt')) { Write-Warning "Catatan pemulihan tidak bisa ditulis ke TV. Pemulihan tetap bisa dari komputer ini." }
 Remove-Item $tmp.FullName

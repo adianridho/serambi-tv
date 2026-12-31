@@ -1,0 +1,48 @@
+# Aplikasi bawaan yang ditawarkan di jendela pilihan pemasang (tools/pilih-aplikasi.ps1).
+# paket (boleh diakhiri *) | golongan | nama | fungsi dan akibat bila dimatikan
+# golongan: saran = dicentang dari awal; boleh = terserah pemilik; tonton = aplikasi hiburan.
+# lindungi.txt tetap berlaku: yang ada di sana tidak pernah ditawarkan.
+com.google.android.feedback|saran|Laporan masalah Google|Mengirim laporan galat ke Google. Tidak terasa bila dimatikan.
+com.android.tv.feedbackconsent|saran|Izin laporan masalah|Pertanyaan izin kirim laporan. Tidak terasa bila dimatikan.
+com.google.android.tv.bugreportsender|saran|Pengirim laporan galat|Mengirim laporan galat. Tidak terasa bila dimatikan.
+com.google.android.partnersetup|saran|Pelacak mitra Google|Mencatat asal pemasangan aplikasi mitra. Tidak terasa bila dimatikan.
+com.android.printspooler|saran|Layanan cetak|Untuk mencetak ke printer. Hampir tidak pernah dipakai di TV.
+fusion.android.tv.demo|saran|Mode pajangan toko|Video promosi untuk TV yang dipajang di toko.
+com.apps.eshow|saran|Pajangan toko (E-Show)|Tampilan promosi untuk TV yang dipajang di toko.
+com.apps.esticker|saran|Stiker toko (E-Sticker)|Stiker promosi di atas layar untuk TV pajangan toko.
+com.tcl.esticker|saran|Stiker toko (E-Sticker)|Stiker promosi di atas layar untuk TV pajangan toko.
+com.sony.dtv.multiscreendemo|saran|Pajangan toko Sony|Tampilan promosi untuk TV yang dipajang di toko.
+com.sony.dtv.demosupport|saran|Pajangan toko Sony|Pendukung mode pajangan toko.
+com.sony.dtv.demosystemsupport|saran|Pajangan toko Sony|Pendukung mode pajangan toko.
+com.sony.dtv.promos|saran|Promosi Sony|Tawaran dan iklan dari Sony.
+com.apps.channels|saran|S-Channel|Baris tayangan dan iklan di menu bawaan.
+com.tcl.bi|saran|Statistik TCL|Mengirim data pemakaian TV ke TCL.
+com.miui.tv.analytics|saran|Statistik Xiaomi|Mengirim data pemakaian TV ke Xiaomi.
+com.xiaomi.statistic|saran|Statistik Xiaomi|Mengirim data pemakaian TV ke Xiaomi.
+tv.samba.ssm|saran|Pelacak tontonan (Samba)|Mengenali tontonan untuk iklan.
+tv.anoki.acr.anokiacroptin|saran|Pelacak tontonan (Anoki)|Mengenali tontonan untuk iklan.
+tv.anoki.acr.controller|saran|Pelacak tontonan (Anoki)|Mengenali tontonan untuk iklan.
+com.google.android.tvrecommendations|boleh|Baris rekomendasi|Baris saran tontonan di menu bawaan akan hilang.
+com.google.android.backdrop|boleh|Screensaver bawaan Google|Tidak dipakai lagi bila memakai screensaver Serambi.
+com.google.android.videos|boleh|Google TV / Play Film|Beli dan sewa film Google tidak bisa dibuka.
+com.google.android.play.games|boleh|Google Play Game|Profil dan pencapaian game tidak jalan.
+com.google.android.youtube.tvmusic|boleh|YouTube Music|Aplikasi musik YouTube tidak bisa dibuka. YouTube biasa tetap jalan.
+com.google.android.syncadapters.calendar|boleh|Sinkron Kalender Google|Kalender Google tidak disalin ke TV.
+com.google.android.apps.tachyon|boleh|Google Meet|Panggilan video tidak bisa dipakai.
+com.google.android.marvin.talkback|boleh|TalkBack (pembaca layar)|JANGAN dimatikan bila ada pengguna tunanetra.
+com.google.android.katniss|boleh|Google Assistant|Tombol mikrofon dan pencarian suara tidak jalan.
+com.google.android.apps.mediashell|boleh|Chromecast bawaan|Kirim video dari HP ke TV (Cast) tidak jalan.
+com.creative.fastscreen.tv|boleh|FastCast (cermin layar)|Cermin layar HP lewat FastCast tidak jalan.
+com.apps.scast|boleh|SCast (cermin layar)|Cermin layar HP lewat SCast tidak jalan.
+com.apps.wifihotspot|boleh|Hotspot Wi-Fi TV|TV tidak bisa membagi Wi-Fi ke perangkat lain.
+com.apps.function.gdpr|boleh|Persetujuan data pabrikan|Halaman persetujuan data dari pabrikan TV.
+android.autoinstalls.config.*|boleh|Pasang aplikasi mitra otomatis|Aplikasi titipan pabrikan tidak dipasang sendiri lagi.
+com.seraphic.hbbtv.app|boleh|HbbTV|Layanan interaktif siaran TV Eropa.
+com.android.gallery3d|boleh|Galeri foto|Foto dari USB perlu dibuka dengan aplikasi lain.
+com.tcl.messagebox|boleh|Kotak pesan TCL|Pemberitahuan dan promosi TCL tidak muncul.
+com.tcl.gamebar|boleh|Bilah game TCL|Menu cepat saat bermain game tidak muncul.
+com.sony.dtv.sonyselect|boleh|Sony Select|Etalase aplikasi pilihan Sony.
+com.netflix.ninja|tonton|Netflix|Tidak bisa dibuka sampai dihidupkan lagi.
+com.google.android.youtube.tv|tonton|YouTube|Tidak bisa dibuka sampai dihidupkan lagi.
+com.amazon.amazonvideo.livingroom|tonton|Prime Video|Tidak bisa dibuka sampai dihidupkan lagi.
+com.disney.disneyplus|tonton|Disney+|Tidak bisa dibuka sampai dihidupkan lagi.

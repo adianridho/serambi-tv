@@ -2,14 +2,14 @@ param([Parameter(Mandatory)][string]$Ip, [Parameter(Mandatory)][string]$Folder, 
 # adb dari Android SDK bila belum ada di PATH.
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
-$tujuan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
+. "$PSScriptRoot\berkas.ps1"
 adb connect $s | Out-Null
 if (-not "$(adb -s $s shell pm path id.serambitv.azan)".Trim()) { throw "Serambi TV belum terpasang di TV. Pasang dulu dengan install.ps1." }
-adb -s $s shell mkdir -p "$tujuan/subuh"
-foreach ($f in Get-ChildItem $Folder -File -Filter *.mp3) { adb -s $s push $f.FullName "$tujuan/$($f.Name)" | Out-Null }
+$gagal = 0
+foreach ($f in Get-ChildItem $Folder -File -Filter *.mp3) { if (-not (Kirim-Berkas $s $f.FullName "adzan/$($f.Name)")) { $gagal++; Write-Warning "Gagal menyalin $($f.Name)" } }
 $dirSubuh = Join-Path $Folder $Subuh
 if (Test-Path $dirSubuh) {
-    foreach ($f in Get-ChildItem $dirSubuh -File -Filter *.mp3) { adb -s $s push $f.FullName "$tujuan/subuh/$($f.Name)" | Out-Null }
+    foreach ($f in Get-ChildItem $dirSubuh -File -Filter *.mp3) { if (-not (Kirim-Berkas $s $f.FullName "adzan/subuh/$($f.Name)")) { $gagal++; Write-Warning "Gagal menyalin $($f.Name)" } }
 }
-"Umum : $(@(adb -s $s shell ls $tujuan | Select-String '\.mp3').Count)"
-"Subuh: $(@(adb -s $s shell ls "$tujuan/subuh" | Select-String '\.mp3').Count)"
+$isi = @(Isi-Berkas $s)
+"Rekaman azan di TV: $(@($isi | Where-Object { $_ -match 'letak=adzan/[^/]+\.mp3$' }).Count) umum, $(@($isi | Where-Object { $_ -match 'letak=adzan/subuh/' }).Count) Subuh$(if ($gagal) { ", $gagal gagal" })"

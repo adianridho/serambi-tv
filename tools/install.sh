@@ -62,7 +62,7 @@ if [ -n "$BERANDA" ]; then
 fi
 # Folder aplikasi sudah dibuat oleh layar persiapan, jadi berkas bisa disalin ke dalamnya.
 # Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
-if [ -d "$DIR/../suara-azan" ] && ! sh_tv ls /sdcard/Android/data/id.serambitv.azan/files/adzan 2>/dev/null | grep -q '\.mp3'; then
+if [ -d "$DIR/../suara-azan" ] && ! (S="$IP:5555"; . "$DIR/berkas.sh"; isi_berkas) | grep -q '\.mp3'; then
   bash "$DIR/suara.sh" "$IP" "$DIR/../suara-azan" subuh
 fi
 if [ -n "$DAFTAR" ]; then

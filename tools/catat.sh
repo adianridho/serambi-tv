@@ -24,7 +24,6 @@ TMP="$(mktemp)"
   lama="$(isi nilai-awal | sed -n 1p)"; on="$(isi nilai-awal | sed -n 2p)"
   [ -z "$on" ] || { echo "atur secure enabled_accessibility_services $lama"; echo "atur secure accessibility_enabled $on"; }
 } > "$TMP"
-D=/sdcard/Android/data/id.serambitv.azan/files
-adb -s "$S" shell mkdir -p "$D" </dev/null >/dev/null
-adb -s "$S" push "$TMP" "$D/pulihkan.txt" >/dev/null 2>&1 || echo "Catatan pemulihan tidak bisa ditulis ke TV. Pemulihan tetap bisa dari komputer ini." >&2
+. "$DIR/berkas.sh"
+kirim_berkas "$TMP" pulihkan.txt || echo "Catatan pemulihan tidak bisa ditulis ke TV. Pemulihan tetap bisa dari komputer ini." >&2
 rm -f "$TMP"

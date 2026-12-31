@@ -67,8 +67,8 @@ if ($Beranda) {
 # Folder aplikasi sudah dibuat oleh layar persiapan, jadi berkas bisa disalin ke dalamnya.
 # Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
 $suara = Join-Path $PSScriptRoot '..\suara-azan'
-$adzan = "/sdcard/Android/data/id.serambitv.azan/files/adzan"
-if ((Test-Path $suara) -and -not (adb -s $s shell ls $adzan 2>$null | Select-String '\.mp3')) { & "$PSScriptRoot\suara.ps1" -Ip $Ip -Folder $suara -Subuh subuh }
+. "$PSScriptRoot\berkas.ps1"
+if ((Test-Path $suara) -and -not (Isi-Berkas $s | Select-String '\.mp3')) { & "$PSScriptRoot\suara.ps1" -Ip $Ip -Folder $suara -Subuh subuh }
 if ($Daftar) {
     Layar 3
     try { & "$PSScriptRoot\debloat.ps1" -Ip $Ip -Daftar $Daftar -Ikut $Ikut -Terapkan }
