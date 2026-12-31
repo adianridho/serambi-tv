@@ -25,6 +25,7 @@ final class MasjidSimpan implements RemoteServer.Masjid {
     static volatile String cobaKonten;
     static volatile MasjidData.Redup cobaRedup;
     private static final Object UNGGAH = new Object();
+    private static final String[] KUNCI_KOTA = { "negara", "prov", "kabko", "zona_my", "negeri_my", "distrik_bn", "hijriah", "hijriah_repo", "jadwal_tanda" };
 
     private final Context c;
 
@@ -463,6 +464,10 @@ final class MasjidSimpan implements RemoteServer.Masjid {
             if (kota.isEmpty() && n != Negara.SG || prov.length() > 80 || kota.length() > 80 || (prov + kota).matches(".*\\p{Cntrl}.*"))
                 return teks.getString(R.string.data_ditolak);
             SharedPreferences p = Updater.prefs(c);
+            // Dicatat dulu: bila unduhan gagal, kota dan jadwal lama dipulihkan agar azan tidak ikut mati.
+            String jadwalLama = Updater.read(c);
+            java.util.Map<String, Object> lama = new java.util.HashMap<>();
+            for (String k : KUNCI_KOTA) lama.put(k, p.getAll().get(k));
             SharedPreferences.Editor e = p.edit().putString("negara", n.name());
             if (n != Negara.saved(p)) e.remove("hijriah").remove("hijriah_repo");
             if (n == Negara.ID) e.putString("prov", prov).putString("kabko", kota);
@@ -471,7 +476,17 @@ final class MasjidSimpan implements RemoteServer.Masjid {
             e.commit();
             // Jadwal kota lama tidak boleh dipakai di kota baru.
             Updater.file(c).delete();
-            return Updater.update(c) ? null : teks.getString(R.string.gagal_unduh);
+            if (Updater.update(c)) return null;
+            SharedPreferences.Editor pulih = p.edit();
+            for (String k : KUNCI_KOTA) {
+                Object v = lama.get(k);
+                if (v instanceof Integer) pulih.putInt(k, (Integer) v);
+                else if (v instanceof String) pulih.putString(k, (String) v);
+                else pulih.remove(k);
+            }
+            pulih.commit();
+            if (!jadwalLama.isEmpty()) tulis(Updater.file(c), jadwalLama.getBytes(StandardCharsets.UTF_8));
+            return teks.getString(R.string.gagal_unduh);
         } catch (org.json.JSONException | IllegalArgumentException e) {
             return teks.getString(R.string.data_ditolak);
         }

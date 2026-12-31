@@ -324,7 +324,7 @@ function isian(judul,o,nilai,ubah){
   i.id='i'+(++nomor);
   return[el('label',{c:'l',htmlFor:i.id},judul),i];
 }
-var nomor=0;
+var nomor=0,unggahan=false;
 function tandai(){kotor=true;if(bar)bar.hidden=false}
 function tombolSimpan(simpan,ke){
   var b=el('button',{c:'tbl',type:'button',on:{click:function(){
@@ -370,8 +370,8 @@ function kirimVideo(files,w){
   var f=files[0];
   if(f.size>K.maksVideo)return pesan(t('videoBesar',besar(K.maksVideo)),true);
   if(f.size>K.ruang)return pesan(t('ruangHabis'),true);
-  var x=new XMLHttpRequest(),akhir=function(s,g){w.tulis('');kotor=false;pesan(s,g);kontenLagi().catch(galat)};
-  kotor=true;x.open('POST','/masjid/video');x.setRequestHeader('X-Token',token);x.setRequestHeader('X-Nama',encodeURIComponent(f.name.slice(0,80)));
+  var x=new XMLHttpRequest(),akhir=function(s,g){w.tulis('');unggahan=false;pesan(s,g);kontenLagi().catch(galat)};
+  unggahan=true;x.open('POST','/masjid/video');x.setRequestHeader('X-Token',token);x.setRequestHeader('X-Nama',encodeURIComponent(f.name.slice(0,80)));
   x.upload.onprogress=function(e){w.tulis(e.loaded<e.total?t('mengirim',Math.floor(e.loaded*100/e.total)):t('memeriksa'))};
   x.onload=function(){x.status===200?akhir(t('tersimpan')):akhir(x.responseText,true)};
   x.onerror=function(){akhir(t('putus'),true)};
@@ -584,7 +584,7 @@ H.kota=function(){
     var kota=el('div');
     isi.textContent='';
     isi.append(el('label',{c:'l'},t('negara')),pilihan(A.daftarNegara.map(function(x){return[x.id,x.nama]}),u.negara,function(v){u={negara:v,prov:'',kota:''};bar.hidden=true;lukis()}));
-    var pilih=function(v){u.kota=v;if(v)tandai();else bar.hidden=true};
+    var pilih=function(v){u.kota=v;if(v)tandai();else{kotor=false;bar.hidden=true}};
     if(u.negara==='ID'||u.negara==='MY')isi.append.apply(isi,daftar(t('provinsi'),'','negara='+u.negara,function(p){u.prov=p;u.kota='';if(bar)bar.hidden=true;kota.textContent='';if(p)kota.append.apply(kota,daftar(t('kota'),'','negara='+u.negara+'&prov='+encodeURIComponent(p),pilih))}));
     else setTimeout(function(){kota.append.apply(kota,daftar(t('kota'),'','negara='+u.negara,pilih))});
     isi.append(kota);
@@ -641,7 +641,7 @@ addEventListener('hashchange',function(){
   kotor=false;sini=ke;lukisHalaman();scrollTo(0,0);
   if(!ke)muat().then(gambarUlang,galat);
 });
-addEventListener('beforeunload',function(e){if(kotor)e.preventDefault()});
+addEventListener('beforeunload',function(e){if(kotor||unggahan)e.preventDefault()});
 function tampilMasuk(){
   kotor=false;app.textContent='';bar=null;
   var i=el('input',{inputMode:'numeric',maxLength:6,autocomplete:'off','aria-label':'PIN',placeholder:'000000'}),b=el('button',{c:'tbl'},t('masuk'));
