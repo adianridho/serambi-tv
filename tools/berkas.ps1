@@ -11,3 +11,19 @@ function Kirim-Berkas($s, $berkas, $letak) {
     $ukuran = (Get-Item -LiteralPath $berkas).Length
     return [bool](@(Isi-Berkas $s) | Where-Object { $_ -like "*ukuran=$ukuran, letak=*" -and $_.EndsWith("letak=$letak") })
 }
+# Catatan perubahan di TV disalin ke komputer ini. Tanpa ini, TV yang berganti IP atau dipasang dari folder lain tidak bisa dikembalikan.
+function Ambil-Catatan($s, $Ip) {
+    $baris = @(adb -s $s shell content read --uri "$UriBerkas/pulihkan.txt" 2>$null | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^(paket|beranda|atur) \S' })
+    if (-not $baris) { return }
+    function Tulis-Catatan($nama, $isi) { Set-Content (Join-Path $PSScriptRoot "$nama-$Ip.txt") $isi -Encoding ascii }
+    $f = Join-Path $PSScriptRoot "dimatikan-$Ip.txt"
+    $paket = @($baris | Where-Object { $_ -match '^paket ' } | ForEach-Object { $_.Substring(6) }) + @(if (Test-Path $f) { Get-Content $f | ForEach-Object { $_.Trim() } | Where-Object { $_ } })
+    if ($paket) { Tulis-Catatan 'dimatikan' @($paket | Select-Object -Unique) }
+    $b = @($baris | Where-Object { $_ -match '^beranda ' }); if ($b) { Tulis-Catatan 'beranda' $b[0].Substring(8) }
+    $atur = @{}
+    foreach ($x in $baris) { if ($x -match '^atur (\S+) (\S+) ?(.*)$') { $atur[$Matches[2]] = $Matches[3] } }
+    foreach ($k in @(@('screensaver', 'screensaver_components'), @('jam', 'time_12_24'), @('diam', 'screen_off_timeout'))) { if ($atur.ContainsKey($k[1])) { Tulis-Catatan $k[0] $atur[$k[1]] } }
+    $animasi = 'window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'
+    if (@($animasi | Where-Object { $atur.ContainsKey($_) }).Count -eq 3) { Tulis-Catatan 'animasi' @($animasi | ForEach-Object { $atur[$_] }) }
+    if ($atur.ContainsKey('accessibility_enabled')) { Tulis-Catatan 'nilai-awal' @($atur['enabled_accessibility_services'], $atur['accessibility_enabled']) }
+}

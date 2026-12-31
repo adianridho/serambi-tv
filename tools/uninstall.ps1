@@ -3,6 +3,8 @@ param([Parameter(Mandatory)][string]$Ip)
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { $env:Path += ";$env:LOCALAPPDATA\Android\Sdk\platform-tools" }
 $s = "${Ip}:5555"
 adb connect $s | Out-Null
+. "$PSScriptRoot\berkas.ps1"
+Ambil-Catatan $s $Ip
 function Baca($nama) { $f = "$PSScriptRoot\$nama-$Ip.txt"; if (Test-Path $f) { @(Get-Content $f); Remove-Item $f } }
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
 $asal = @(if (Test-Path "$PSScriptRoot\beranda-$Ip.txt") { ("$(@(Get-Content "$PSScriptRoot\beranda-$Ip.txt")[0])" -split '/')[0].Trim() }) | Where-Object { $_ }

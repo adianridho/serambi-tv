@@ -10,6 +10,8 @@ function Baris($nama) { @(Get-Content (Join-Path $PSScriptRoot "debloat\$nama") 
 function Paket($pilih) { @((adb -s $s shell pm list packages $pilih) | ForEach-Object { "$_".Trim() -replace '^package:', '' } | Where-Object { $_ -match '\.|^android$' }) }
 
 adb connect $s | Out-Null
+. "$PSScriptRoot\berkas.ps1"
+Ambil-Catatan $s $Ip
 $hidup = @(Paket '-e'); $sendiri = @(Paket '-3')
 if ($hidup.Count -lt 5) { throw 'Tidak bisa membaca daftar aplikasi dari TV. Tidak ada yang diubah.' }
 $mati = @(if (Test-Path $catatan) { Get-Content $catatan | ForEach-Object { $_.Trim() } | Where-Object { $_ } })

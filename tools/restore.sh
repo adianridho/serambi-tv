@@ -5,6 +5,7 @@ IP="${1:?pakai: restore.sh <ip-tv>}"; S="$IP:5555"
 DIR="$(cd "$(dirname "$0")" && pwd)"
 CATATAN="$DIR/dimatikan-$IP.txt"
 adb connect "$S" >/dev/null
+. "$DIR/berkas.sh"; ambil_catatan
 [ -f "$CATATAN" ] || { echo "Tidak ada yang perlu dikembalikan."; exit 0; }
 SISA=
 for p in $(tr -d '\r' < "$CATATAN"); do

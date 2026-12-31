@@ -24,13 +24,18 @@ SVC=id.serambitv.azan/id.serambitv.azan.WatchService
 sh_tv() { adb -s "$S" shell "$@" </dev/null | tr -d '\r'; }
 simpan() { local f="$DIR/$1-$IP.txt"; shift; [ -f "$f" ] || printf '%s\n' "$@" > "$f"; }
 adb connect "$S" >/dev/null
+. "$DIR/berkas.sh"; ambil_catatan
 bash "$DIR/cadangan.sh" "$IP" || exit 1
 adb -s "$S" install -r "$APK" || { bash "$DIR/notif.sh" "$IP" gagal "$NEGARA" "$NOTIF"; echo "Pemasangan gagal" >&2; exit 1; }
 # Layar "menyiapkan TV": membuka atau memajukan langkahnya (1-4).
 layar() { sh_tv am start -W -n id.serambitv.azan/.PersiapanActivity --ei langkah "$1" >/dev/null; }
 layar 2
 lama="$(sh_tv settings get secure enabled_accessibility_services)"
-simpan nilai-awal "$lama" "$(sh_tv settings get secure accessibility_enabled)"
+on="$(sh_tv settings get secure accessibility_enabled)"
+# layanan Serambi sendiri bukan keadaan awal TV
+lain="$(printf '%s\n' "$lama" | tr ':' '\n' | grep -vxF -e null -e "$SVC" -e '' | paste -sd: -)"
+if [ -z "$lain" ]; then case "$lama" in *serambitv*) on=0 ;; esac; fi
+simpan nilai-awal "${lain:-null}" "$on"
 daftar="$( { printf '%s\n' "$lama" | tr ':' '\n' | grep -vxF -e null -e "$SVC" -e ''; echo "$SVC"; } | paste -sd: - )"
 sh_tv settings put secure enabled_accessibility_services "$daftar"
 sh_tv settings put secure accessibility_enabled 1

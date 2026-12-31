@@ -33,8 +33,11 @@ public class BerkasProvider extends ContentProvider {
 
     @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         String letak = tujuan(uri.getPathSegments());
-        if (letak == null || !mode.startsWith("w")) throw new FileNotFoundException("tidak diizinkan");
+        if (letak == null) throw new FileNotFoundException("tidak diizinkan");
         File f = new File(getContext().getExternalFilesDir(null), letak);
+        // Catatan pemulihan dibaca lagi oleh pemasang dari komputer atau folder lain.
+        if (mode.equals("r") && letak.equals(Pulihkan.BERKAS)) return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
+        if (!mode.startsWith("w")) throw new FileNotFoundException("tidak diizinkan");
         MainActivity.siapkanFolder(getContext());
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_WRITE_ONLY
                 | ParcelFileDescriptor.MODE_CREATE | ParcelFileDescriptor.MODE_TRUNCATE);

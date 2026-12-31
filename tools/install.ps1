@@ -18,6 +18,8 @@ if (-not $Apk) {
 $s = "${Ip}:5555"
 $svc = "id.serambitv.azan/id.serambitv.azan.WatchService"
 adb connect $s | Out-Null
+. "$PSScriptRoot\berkas.ps1"
+Ambil-Catatan $s $Ip
 & "$PSScriptRoot\cadangan.ps1" -Ip $Ip
 adb -s $s install -r $Apk
 if ($LASTEXITCODE -ne 0) { & "$PSScriptRoot\notif.ps1" -Ip $Ip -Status gagal -Negara $Negara -Notif $Notif; throw "Pemasangan gagal" }
@@ -28,9 +30,10 @@ function Layar($n) { adb -s $s shell am start -W -n id.serambitv.azan/.Persiapan
 Layar 2
 $lama = "$(adb -s $s shell settings get secure enabled_accessibility_services)".Trim()
 $on = "$(adb -s $s shell settings get secure accessibility_enabled)".Trim()
-Simpan 'nilai-awal' @($lama, $on)
-# layanan lain yang sudah aktif tetap dipertahankan
-$layanan = @($lama -split ':' | Where-Object { $_ -and $_ -ne 'null' -and $_ -ne $svc }) + $svc
+# layanan lain yang sudah aktif tetap dipertahankan; layanan Serambi sendiri bukan keadaan awal TV
+$lain = @($lama -split ':' | Where-Object { $_ -and $_ -ne 'null' -and $_ -ne $svc })
+if ($lain) { Simpan 'nilai-awal' @(($lain -join ':'), $on) } else { Simpan 'nilai-awal' @('null', $(if ($lama -match 'serambitv') { '0' } else { $on })) }
+$layanan = $lain + $svc
 adb -s $s shell settings put secure enabled_accessibility_services ($layanan -join ':')
 adb -s $s shell settings put secure accessibility_enabled 1
 Simpan 'screensaver' "$(adb -s $s shell settings get secure screensaver_components)".Trim()
@@ -67,7 +70,6 @@ if ($Beranda) {
 # Folder aplikasi sudah dibuat oleh layar persiapan, jadi berkas bisa disalin ke dalamnya.
 # Rekaman azan bawaan paket, hanya bila TV belum punya rekaman sendiri.
 $suara = Join-Path $PSScriptRoot '..\suara-azan'
-. "$PSScriptRoot\berkas.ps1"
 if ((Test-Path $suara) -and -not (Isi-Berkas $s | Select-String '\.mp3')) { & "$PSScriptRoot\suara.ps1" -Ip $Ip -Folder $suara -Subuh subuh }
 if ($Daftar) {
     Layar 3

@@ -5,6 +5,7 @@ IP="${1:?pakai: uninstall.sh <ip-tv>}"; DIR="$(cd "$(dirname "$0")" && pwd)"; S=
 sh_tv() { adb -s "$S" shell "$@" </dev/null | tr -d '\r'; }
 baris() { sed -n "$2p" "$DIR/$1-$IP.txt" 2>/dev/null | tr -d '\r'; }
 adb connect "$S" >/dev/null
+. "$DIR/berkas.sh"; ambil_catatan
 # Menu bawaan dihidupkan dulu agar TV tidak tanpa menu utama.
 asal="$(baris beranda 1 | cut -d/ -f1)"
 for p in com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.google.android.leanbacklauncher com.mitv.tvhome.atv $asal; do sh_tv pm enable "$p" >/dev/null 2>&1; done
