@@ -70,28 +70,12 @@ public class MainActivity extends Activity {
     /** Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya. */
     static void siapkanFolder(android.content.Context c) {
         new File(soundRoot(c), "subuh").mkdirs();
-        folder(c, "album");
-        folder(c, "video");
-    }
-
-    static File folder(android.content.Context c, String nama) {
-        return folder(c.getExternalFilesDir(null), nama);
-    }
-
-    /**
-     * Folder di penyimpanan aplikasi. Sisa pemasangan lama bisa bukan milik aplikasi lagi dan tidak bisa
-     * dipindah maupun dihapus, jadi dipakai nama berikutnya yang bisa ditulisi.
-     */
-    static File folder(File akar, String nama) {
-        for (int i = 1; i <= 5; i++) {
-            File f = new File(akar, i == 1 ? nama : nama + "-" + i);
-            if ((f.isDirectory() || f.mkdirs()) && f.canRead() && f.canWrite()) return f;
-        }
-        return new File(akar, nama);
+        Folder.di(c, "album");
+        Folder.di(c, "video");
     }
 
     static File soundRoot(android.content.Context c) {
-        return folder(c, "adzan");
+        return Folder.di(c, "adzan");
     }
 
     private void draw() {
