@@ -35,7 +35,11 @@ public class BerandaActivity extends Activity {
     private Context2 gaya;
     private ImageView latar;
     private Slide slide;
-    private TextView sapa, jam, tanggal, hijriah, ramadan, kredit;
+    private TextView sapa, jam, tanggal, hijriah, menuju, ramadan, kredit;
+    private final TextView[] waktu = new TextView[5];
+    private LinearLayout barisSalat;
+    private TextView ajakan;
+    private long jadwalPada = -1;
     private Context teks;
     private boolean muslim;
     private GarisLangit garis;
@@ -124,6 +128,10 @@ public class BerandaActivity extends Activity {
         hijriah = tulisan(24, EMAS);
         hari.addView(tanggal);
         hari.addView(hijriah);
+        menuju = tulisan(22, gaya.teks);
+        menuju.setFontFeatureSettings("tnum");
+        menuju.setVisibility(View.GONE);
+        hari.addView(menuju);
         baris.addView(hari, new LinearLayout.LayoutParams(0, -2, 1));
         baris.addView(tombol(R.string.tombol_input, this::masukan));
         baris.addView(tombol(R.string.tombol_wifi, this::jaringan));
@@ -131,13 +139,16 @@ public class BerandaActivity extends Activity {
         page.addView(baris);
 
         page.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
+        if (muslim) page.addView(salat(), new LinearLayout.LayoutParams(-1, -2));
+        page.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
         TextView nama = tulisan(30, gaya.teks);
         nama.setPadding(dp(8), 0, 0, dp(4));
         nama.setSingleLine(true);
         page.addView(nama);
         View pertama = deretan(page, nama);
         garis = new GarisLangit(this);
-        jadwal = muslim ? Schedule.parse(Updater.read(this)) : null;
+        jadwal = null;
+        jadwalPada = -1;
         LinearLayout.LayoutParams lg = new LinearLayout.LayoutParams(-1, dp(24));
         lg.setMargins(0, dp(2), 0, 0);
         page.addView(garis, lg);
@@ -147,9 +158,67 @@ public class BerandaActivity extends Activity {
         page.addView(kredit, new LinearLayout.LayoutParams(-1, -2));
 
         setContentView(root);
-        if (pertama != null) pertama.requestFocus();
         slide = new Slide(this);
         segar();
+        // Kota belum dipilih: ajakannya disorot dulu, karena tanpa kota azan tidak berbunyi.
+        View awal = muslim && tanpaKota() ? ajakan : pertama;
+        if (awal == null) return;
+        awal.requestFocus();
+        // Diminta lagi setelah tersusun: fokus bawaan bisa merebut ke tombol pertama.
+        awal.post(awal::requestFocus);
+    }
+
+    private boolean tanpaKota() {
+        return Negara.wilayah(Updater.prefs(this)).isEmpty();
+    }
+
+    /** Lima waktu salat hari ini; diganti ajakan bila kota belum dipilih atau jadwalnya belum terunduh. */
+    private View salat() {
+        FrameLayout wadah = new FrameLayout(this);
+        barisSalat = new LinearLayout(this);
+        for (int i = 0; i < 5; i++) {
+            waktu[i] = tulisan(20, gaya.teks);
+            waktu[i].setGravity(Gravity.CENTER);
+            waktu[i].setSingleLine(true);
+            waktu[i].setPadding(dp(4), dp(9), dp(4), dp(9));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+            lp.setMargins(i == 0 ? 0 : dp(5), 0, i == 4 ? 0 : dp(5), 0);
+            barisSalat.addView(waktu[i], lp);
+        }
+        wadah.addView(barisSalat, new FrameLayout.LayoutParams(-1, -2));
+        ajakan = tombol(R.string.pilih_lokasi, v -> buka(new Intent(this, MainActivity.class).putExtra("kota", tanpaKota())));
+        ajakan.setTextSize(20);
+        wadah.addView(ajakan, new FrameLayout.LayoutParams(-2, -2));
+        return wadah;
+    }
+
+    private void segarSalat(LocalDateTime now) {
+        // Jadwal dibaca ulang hanya bila berkasnya berubah.
+        long pada = Updater.file(this).lastModified();
+        if (jadwal == null || pada != jadwalPada) {
+            jadwalPada = pada;
+            jadwal = Schedule.parse(Updater.read(this));
+        }
+        java.time.LocalTime[] hariIni = jadwal.times(now.toLocalDate());
+        boolean ada = hariIni != null && !tanpaKota();
+        barisSalat.setVisibility(ada ? View.VISIBLE : View.GONE);
+        ajakan.setVisibility(ada ? View.GONE : View.VISIBLE);
+        String hitung = ada ? JadwalDream.menuju(this, teks, jadwal, now) : "";
+        menuju.setText(hitung);
+        menuju.setVisibility(hitung.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!ada) {
+            ajakan.setText(teks.getString(tanpaKota() ? R.string.pilih_lokasi : R.string.jadwal_belum));
+            return;
+        }
+        String[] nama = teks.getResources().getStringArray(R.array.salat);
+        Schedule.Next n = jadwal.next(now);
+        for (int i = 0; i < 5; i++) {
+            boolean sorot = n != null && n.prayer.ordinal() == i;
+            // Lewat Isya, yang disorot adalah Subuh besok beserta jamnya.
+            waktu[i].setText(nama[i] + "  " + (sorot ? n.at.toLocalTime() : hariIni[i]));
+            waktu[i].setTextColor(sorot ? gaya.dasar : gaya.teks);
+            waktu[i].setBackground(sorot ? bulat(EMAS, EMAS, 14) : bulat(Color.argb(210, 23, 59, 48), Color.TRANSPARENT, 14, 0));
+        }
     }
 
     private void segar() {
@@ -167,6 +236,7 @@ public class BerandaActivity extends Activity {
         if (sisa > 0) ramadan.setText(teks.getResources().getQuantityString(R.plurals.ramadan_lagi, sisa, sisa));
         // Muslim memakai terbit dan Maghrib dari jadwal resmi; selain itu jam 6 pagi dan 6 sore.
         java.time.LocalTime terbit = java.time.LocalTime.of(6, 0), tenggelam = java.time.LocalTime.of(18, 0);
+        if (muslim) segarSalat(now);
         if (jadwal != null) {
             java.time.LocalTime[] salat = jadwal.times(now.toLocalDate()), lain = jadwal.extras(now.toLocalDate());
             if (salat != null) tenggelam = salat[Schedule.Prayer.MAGHRIB.ordinal()];

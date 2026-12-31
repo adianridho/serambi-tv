@@ -23,7 +23,8 @@ public class MainActivity extends Activity {
     private static final int LATAR_LAYAR = Color.rgb(15, 42, 34);
     private static final int ISI_BARIS = Color.rgb(22, 56, 46);
     private static final int EMAS = Color.rgb(218, 180, 106);
-    private static final int TEKS = Color.rgb(246, 241, 228);
+    private static final int TEKS = Color.rgb(246, 241, 228);
+
     private static final String[] LEMBAGA = { "ID", "NU", "MD" };
     private static final String[] BAHASA = { "id", "ms", "en" };
     private static final String[] NAMA_BAHASA = { "Indonesia", "Melayu", "English" };
@@ -34,9 +35,10 @@ public class MainActivity extends Activity {
     private final Suara suara = new Suara();
     private File root;
     private final java.util.Map<Baris, TextView> nilai = new java.util.EnumMap<>(Baris.class);
-    private final java.util.Map<Baris, View> kotak = new java.util.EnumMap<>(Baris.class);
     private TextView hariIni;
     private Baris fokus;
+    /** Halaman yang terbuka (null: halaman depan) dan halaman yang terakhir disorot. */
+    private Kelompok halaman, asal;
 
     @Override protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(Bahasa.wrap(base));
@@ -47,7 +49,12 @@ public class MainActivity extends Activity {
         root = soundRoot(this);
         siapkanFolder(this);
         if (state != null && state.getString("fokus") != null) fokus = Baris.valueOf(state.getString("fokus"));
+        if (state != null && state.getString("halaman") != null) halaman = Kelompok.valueOf(state.getString("halaman"));
+        boolean kota = state == null && getIntent().getBooleanExtra("kota", false);
+        if (kota) fokus = Baris.LOKASI;
         draw();
+        // Dibuka dari ajakan di beranda: langsung ke daftar kota.
+        if (kota) pilihWilayah();
     }
 
     private void pilihMode() {
@@ -57,6 +64,7 @@ public class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         if (fokus != null) state.putString("fokus", fokus.name());
+        if (halaman != null) state.putString("halaman", halaman.name());
     }
 
     /** Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya. */
@@ -72,28 +80,35 @@ public class MainActivity extends Activity {
 
     private void draw() {
         nilai.clear();
-        kotak.clear();
         hariIni = null;
         Mode mode = Mode.saved(this);
         boolean ibadah = mode != Mode.UMUM;
+        List<Baris> semua = Baris.untuk(mode, Negara.saved(Updater.prefs(this)));
+        List<Kelompok> kelompok = Kelompok.untuk(mode, semua);
+        // Mode bisa baru diganti: halaman yang tidak ada di mode ini ditutup.
+        if (!kelompok.contains(halaman)) halaman = null;
+        List<Baris> daftar = kelompok.isEmpty() ? semua : Kelompok.isi(semua, halaman);
 
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(48), dp(16), dp(48), dp(12));
-        TextView judul = teks(26, EMAS);
-        judul.setText(mode == null ? getString(R.string.judul_awal) : getString(R.string.judul_pengaturan, namaMode(mode)));
+        TextView judul = teks(28, EMAS);
+        judul.setText(halaman != null ? namaKelompok(halaman) : mode == null ? getString(R.string.judul_awal) : getString(R.string.judul_pengaturan, namaMode(mode)));
         page.addView(judul);
-        TextView petunjuk = teks(13, TEKS);
-        petunjuk.setText(R.string.petunjuk);
+        TextView petunjuk = teks(15, TEKS);
+        petunjuk.setText(halaman != null ? R.string.petunjuk_halaman : kelompok.isEmpty() ? R.string.petunjuk : R.string.petunjuk_depan);
         petunjuk.setPadding(0, dp(2), 0, dp(6));
         page.addView(petunjuk);
 
         // Di atas daftar supaya tetap terlihat tanpa menggulir.
-        if (ibadah) {
-            TextView contoh = teks(12, Color.LTGRAY);
+        if (halaman == Kelompok.AZAN) {
+            TextView contoh = teks(15, Color.LTGRAY);
             contoh.setText(R.string.petunjuk_azan);
+            contoh.setPadding(0, 0, 0, dp(6));
             page.addView(contoh);
-            hariIni = teks(12, Color.LTGRAY);
+        }
+        if (ibadah && halaman == null) {
+            hariIni = teks(14, Color.LTGRAY);
             hariIni.setPadding(0, dp(2), 0, dp(6));
             page.addView(hariIni);
         }
@@ -104,29 +119,44 @@ public class MainActivity extends Activity {
             fix.setAllCaps(false);
             fix.setText(ibadah ? R.string.peringatan_layanan : R.string.peringatan_remote);
             fix.setTextColor(Color.rgb(255, 196, 107));
+            Huruf.pakai(fix, 500);
             fix.setId(View.generateViewId());
             fix.setOnClickListener(v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)));
             page.addView(fix);
             peringatan = fix;
         }
 
-        List<Baris> daftar = Baris.untuk(mode, Negara.saved(Updater.prefs(this)));
         // Satu kolom: kiri dan kanan hanya untuk mengganti nilai, bukan pindah kolom.
         LinearLayout kolom = new LinearLayout(this);
         kolom.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams tengah = new LinearLayout.LayoutParams(dp(640), -2);
+        LinearLayout.LayoutParams tengah = new LinearLayout.LayoutParams(dp(720), -2);
         tengah.gravity = Gravity.CENTER_HORIZONTAL;
         page.addView(kolom, tengah);
-        for (Baris b : daftar) kolom.addView(baris(b));
+        List<View> urutan = new java.util.ArrayList<>();
+        View awal = null;
+        for (Baris b : daftar) {
+            View v = baris(b);
+            // Jarak kecil memisahkan satu waktu salat dari yang berikutnya.
+            if (halaman == Kelompok.WAKTU && !urutan.isEmpty() && (b == Baris.JUMAT_MENIT || jenisWaktu(b) == 0))
+                ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = dp(14);
+            kolom.addView(v);
+            urutan.add(v);
+            if (b == fokus) awal = v;
+        }
+        if (halaman == null) for (Kelompok k : kelompok) {
+            View v = barisKelompok(k);
+            kolom.addView(v);
+            urutan.add(v);
+            if (k == asal) awal = v;
+        }
 
         // Kiri dan kanan dipakai untuk nilai, jadi atas dan bawah melewati semua baris berurutan.
-        for (int i = 0; i < daftar.size(); i++) {
-            View v = kotak.get(daftar.get(i));
-            View atas = i > 0 ? kotak.get(daftar.get(i - 1)) : peringatan;
+        for (int i = 0; i < urutan.size(); i++) {
+            View v = urutan.get(i), atas = i > 0 ? urutan.get(i - 1) : peringatan;
             if (atas != null) v.setNextFocusUpId(atas.getId());
-            v.setNextFocusDownId(i + 1 < daftar.size() ? kotak.get(daftar.get(i + 1)).getId() : v.getId());
+            v.setNextFocusDownId(i + 1 < urutan.size() ? urutan.get(i + 1).getId() : v.getId());
         }
-        if (peringatan != null) peringatan.setNextFocusDownId(kotak.get(daftar.get(0)).getId());
+        if (peringatan != null) peringatan.setNextFocusDownId(urutan.get(0).getId());
 
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.setFillViewport(true);
@@ -134,28 +164,79 @@ public class MainActivity extends Activity {
         scroll.addView(page);
         setContentView(scroll);
         segar();
-        View awal = fokus == null ? null : kotak.get(fokus);
-        if (awal == null) awal = kotak.get(daftar.get(0));
-        awal.requestFocus();
+        View sorotan = awal == null ? urutan.get(0) : awal;
+        sorotan.requestFocus();
+        sorotan.post(sorotan::requestFocus);
     }
 
-    private View baris(Baris b) {
+    private String namaKelompok(Kelompok k) {
+        return getResources().getStringArray(R.array.kelompok)[k.ordinal()];
+    }
+
+    /** Baris yang membuka halaman lain dengan OK atau kanan. */
+    private View barisKelompok(Kelompok k) {
+        LinearLayout v = kotakBaris(namaKelompok(k));
+        ((TextView) v.getChildAt(1)).setText("\u25b6");
+        v.setOnFocusChangeListener((view, ada) -> {
+            sorot(v, ada);
+            if (ada) {
+                fokus = null;
+                asal = k;
+            }
+        });
+        v.setOnKeyListener((view, kode, e) -> {
+            if (kode != KeyEvent.KEYCODE_DPAD_LEFT && kode != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+            if (e.getAction() == KeyEvent.ACTION_DOWN && kode == KeyEvent.KEYCODE_DPAD_RIGHT) masuk(k);
+            return true;
+        });
+        v.setOnClickListener(view -> masuk(k));
+        return v;
+    }
+
+    private void masuk(Kelompok k) {
+        halaman = k;
+        fokus = null;
+        draw();
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (halaman == null) {
+            super.onBackPressed();
+            return;
+        }
+        stop();
+        asal = halaman;
+        halaman = null;
+        fokus = null;
+        draw();
+    }
+
+    private LinearLayout kotakBaris(String nama) {
         LinearLayout v = new LinearLayout(this);
         v.setId(View.generateViewId());
         v.setFocusable(true);
         v.setDefaultFocusHighlightEnabled(false); // sorotan digambar sendiri
         v.setClickable(true);
         v.setGravity(Gravity.CENTER_VERTICAL);
-        v.setPadding(dp(14), dp(3), dp(14), dp(3));
-        v.setMinimumHeight(dp(32));
-        TextView label = teks(15, TEKS), isi = teks(15, TEKS);
-        label.setText(label(b));
+        v.setPadding(dp(16), dp(3), dp(16), dp(3));
+        v.setMinimumHeight(dp(38));
+        TextView label = teks(18, TEKS), isi = teks(18, TEKS);
+        label.setText(nama);
         isi.setGravity(Gravity.END);
-        isi.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        Huruf.pakai(isi, 600);
         v.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
         v.addView(isi);
-        isi.setMaxWidth(dp(360));
+        isi.setMaxWidth(dp(400));
         sorot(v, false);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(2), 0, dp(2));
+        v.setLayoutParams(lp);
+        return v;
+    }
+
+    private View baris(Baris b) {
+        LinearLayout v = kotakBaris(label(b));
         v.setOnFocusChangeListener((view, ada) -> {
             sorot(v, ada);
             if (ada) fokus = b;
@@ -168,11 +249,7 @@ public class MainActivity extends Activity {
             return true;
         });
         v.setOnClickListener(view -> tekan(b));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(0, dp(2), 0, dp(2));
-        v.setLayoutParams(lp);
-        nilai.put(b, isi);
-        kotak.put(b, v);
+        nilai.put(b, (TextView) v.getChildAt(1));
         return v;
     }
 
@@ -189,6 +266,7 @@ public class MainActivity extends Activity {
         TextView t = new TextView(this);
         t.setTextSize(size);
         t.setTextColor(color);
+        Huruf.pakai(t, 400);
         return t;
     }
 

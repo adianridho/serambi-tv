@@ -42,7 +42,9 @@ public class KutipanBawaanTest {
             List<MasjidData.Kutipan> k = KutipanBawaan.baca(json, kode);
             assertTrue(kode, k.size() >= 7);
             for (MasjidData.Kutipan q : k) {
-                assertTrue(q.sumber, q.sumber.contains("Enc.com"));
+                // Syarat IslamHouse: ayat memuat nama terjemahan, versi, dan sumber; hadis memuat sumber.
+                assertTrue(q.sumber, q.sumber.matches(".+ · (Terjemahan Kemenag|Rowwad Translation Center) v[\\d.]+ · (Sumber|Source): QuranEnc\\.com"
+                        + "|.+ · (Sumber|Source): HadeethEnc\\.com #\\d+"));
                 assertTrue(q.sumber, q.isi.length() > 20 && q.isi.length() <= 400);
                 assertTrue(q.sumber, !q.isi.matches("(?s).*\\[\\d+].*"));
             }

@@ -171,6 +171,7 @@ public class WatchService extends AccessibilityService {
         Context teks = Bahasa.wrap(this);
         android.widget.TextView v = new android.widget.TextView(this);
         v.setTextSize(20);
+        Huruf.pakai(v, 600);
         v.setTextColor(android.graphics.Color.rgb(16, 42, 34));
         int d = Math.round(getResources().getDisplayMetrics().density * 12);
         v.setPadding(2 * d, d, 2 * d, d);

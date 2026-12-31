@@ -76,6 +76,8 @@
     <string name="judul_awal">Serambi TV — Settings</string>
     <string name="judul_pengaturan">%1$s mode settings</string>
     <string name="petunjuk">Choose a row, then press left or right on the remote</string>
+    <string name="petunjuk_depan">Up or down picks a row. OK opens it, left or right changes the value.</string>
+    <string name="petunjuk_halaman">Left or right changes the value. Back returns to the main settings.</string>
     <string name="petunjuk_azan">Press OK on an adhan row to hear a sample</string>
     <string name="mode_umum">General</string>
     <string name="mode_muslim">Muslim</string>
@@ -158,6 +160,13 @@
         <item>Adhan, iqamah and prayer mode</item>
         <item>Cash report and donations</item>
         <item>Edited from a phone</item>
+    </string-array>
+    <string-array name="kelompok">
+        <item>Adhan and reminders</item>
+        <item>Iqamah and prayer length</item>
+        <item>Screen display</item>
+        <item>Mosque details</item>
+        <item>TV and app</item>
     </string-array>
     <string-array name="salat">
         <item>Fajr</item>

@@ -7,10 +7,13 @@ import android.content.SharedPreferences;
 enum Mode {
     UMUM, MUSLIM, MASJID;
 
-    /** Pemasangan baru langsung Umum. Pemasangan lama yang sudah punya kota dianggap Muslim. */
-    static Mode dari(String simpanan, boolean adaKota) {
+    /**
+     * Pemasangan baru langsung Muslim. TV yang diperbarui dari versi lama tanpa pernah memilih mode
+     * dan kota tetap Umum, agar tampilannya tidak berubah sendiri.
+     */
+    static Mode dari(String simpanan, boolean adaKota, boolean pembaruan) {
         for (Mode m : values()) if (m.name().equals(simpanan)) return m;
-        return adaKota ? MUSLIM : UMUM;
+        return pembaruan && !adaKota ? UMUM : MUSLIM;
     }
 
     /** Mode yang bisa dipilih di layar. */
@@ -24,6 +27,20 @@ enum Mode {
 
     static Mode saved(Context c) {
         SharedPreferences p = Updater.prefs(c);
-        return dari(p.getString("mode", ""), !p.getString("kabko", "").isEmpty());
+        String simpanan = p.getString("mode", "");
+        if (!simpanan.isEmpty()) return dari(simpanan, false, false);
+        Mode m = dari("", !p.getString("kabko", "").isEmpty(), pembaruan(c));
+        // Disimpan sekali, supaya pembaruan berikutnya tidak mengubah mode pemasangan baru.
+        p.edit().putString("mode", m.name()).apply();
+        return m;
+    }
+
+    private static boolean pembaruan(Context c) {
+        try {
+            android.content.pm.PackageInfo i = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+            return i.lastUpdateTime != i.firstInstallTime;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 }

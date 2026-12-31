@@ -76,6 +76,8 @@
     <string name="judul_awal">Serambi TV — Tetapan</string>
     <string name="judul_pengaturan">Tetapan mod %1$s</string>
     <string name="petunjuk">Pilih baris, kemudian tekan kiri atau kanan pada alat kawalan</string>
+    <string name="petunjuk_depan">Pilih baris dengan atas atau bawah. OK membuka, kiri atau kanan menukar nilai.</string>
+    <string name="petunjuk_halaman">Kiri atau kanan menukar nilai. Butang Kembali ke tetapan utama.</string>
     <string name="petunjuk_azan">Tekan OK pada baris azan untuk mendengar contoh suaranya</string>
     <string name="mode_umum">Umum</string>
     <string name="mode_muslim">Muslim</string>
@@ -157,7 +159,14 @@
     <string-array name="kartu_masjid">
         <item>Azan, iqamah dan mod solat</item>
         <item>Laporan kewangan dan infak</item>
-        <item>Diisi pengurus dari telefon</item>
+        <item>Diurus melalui telefon</item>
+    </string-array>
+    <string-array name="kelompok">
+        <item>Azan dan peringatan</item>
+        <item>Iqamah dan tempoh solat</item>
+        <item>Paparan skrin</item>
+        <item>Data masjid</item>
+        <item>TV dan aplikasi</item>
     </string-array>
     <string-array name="salat">
         <item>Subuh</item>

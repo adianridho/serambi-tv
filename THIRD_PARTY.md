@@ -17,7 +17,7 @@
 
 ## Ayat dan hadis bawaan (app/src/main/assets/kutipan.json, dibuat tools/kutipan.ps1)
 
-Disalin tanpa diubah. Nomor versi terjemahan tampil di layar; jalankan ulang skrip untuk memperbarui. Bukan bagian lisensi MIT.
+Disalin tanpa diubah. Nama terjemahan, nomor versi, dan sumber tampil di layar; jalankan ulang skrip untuk memperbarui. Bukan bagian lisensi MIT.
 
 - Al-Qur'an: https://quranenc.com (indonesian_affairs, english_rwwad)
 - Hadis Bukhari/Muslim: https://hadeethenc.com (Indonesia, Melayu, Inggris)

@@ -187,24 +187,26 @@ public class JadwalDream extends DreamService {
             updateMinute(now);
         }
         if (video == null) slide.tampil(background, kredit);
-        Schedule.Next next = ibadah() ? schedule.next(now) : null;
-        if (next == null) {
-            countdown.setText("");
-            return;
-        }
-        String target = nama(PRAYER_CARD[next.prayer.ordinal()]);
+        countdown.setText(ibadah() ? menuju(this, teks, schedule, now) : "");
+    }
+
+    /** "Menuju Maghrib 01:47:24", atau kosong bila jadwalnya belum ada. Dipakai juga oleh beranda. */
+    static String menuju(Context c, Context teks, Schedule jadwal, LocalDateTime now) {
+        Schedule.Next next = jadwal == null ? null : jadwal.next(now);
+        if (next == null) return "";
+        String target = teks.getResources().getStringArray(R.array.salat)[next.prayer.ordinal()];
         LocalDateTime at = next.at;
         // Saat Ramadan: hitung mundur ke imsak sebelum subuh, dan "berbuka" menjelang maghrib.
-        if (Hijri.isRamadan(at.toLocalDate(), Hijri.saved(this))) {
-            LocalTime[] extra = schedule.extras(at.toLocalDate());
+        if (Hijri.isRamadan(at.toLocalDate(), Hijri.saved(c))) {
+            LocalTime[] extra = jadwal.extras(at.toLocalDate());
             if (next.prayer == Schedule.Prayer.SUBUH && extra != null && now.isBefore(at.toLocalDate().atTime(extra[0]))) {
-                target = nama(0);
+                target = teks.getString(R.string.imsak);
                 at = at.toLocalDate().atTime(extra[0]);
             } else if (next.prayer == Schedule.Prayer.MAGHRIB) {
                 target = teks.getString(R.string.berbuka);
             }
         }
-        countdown.setText(teks.getString(R.string.menuju, target, Schedule.hms(Duration.between(now, at))));
+        return teks.getString(R.string.menuju, target, Schedule.hms(Duration.between(now, at)));
     }
 
     private void updateMinute(LocalDateTime now) {

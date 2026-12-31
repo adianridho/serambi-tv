@@ -175,7 +175,7 @@ public class MasjidActivity extends Activity {
         diAksen = t ? Color.WHITE : Color.rgb(15, 42, 34);
         teduhW = t ? Color.argb(224, 246, 241, 228) : Color.argb(214, 8, 30, 23);
         chip = t ? Color.argb(240, 255, 255, 255) : Color.argb(230, 8, 30, 23);
-        redupTeks = Color.rgb(92, 88, 78);
+        redupTeks = t ? Color.rgb(92, 88, 78) : Color.rgb(176, 184, 172);
     }
 
     private String namaSalat(Schedule.Prayer p, LocalDateTime pada) {
@@ -226,7 +226,7 @@ public class MasjidActivity extends Activity {
     // Redup malam: hanya jam samar, posisinya bergeser tiap menit agar tidak membekas di layar.
     private void malam(LocalDateTime now) {
         int menit = now.getMinute();
-        jam = tulis("", 240 + menit % 7 * 80, 160 + menit % 5 * 70, 320, 100, 80, redupTeks, 200, Gravity.CENTER_HORIZONTAL);
+        jam = tulis("", 240 + menit % 7 * 80, 160 + menit % 5 * 70, 320, 100, 80, Color.rgb(92, 88, 78), 200, Gravity.CENTER_HORIZONTAL);
     }
 
     // Jadwal ringkas di bawah poster dan kutipan, agar waktu salat tetap terlihat.
@@ -268,7 +268,8 @@ public class MasjidActivity extends Activity {
         t.setEllipsize(null);
         // Kutipan panjang mengecil sampai muat.
         t.setAutoSizeTextTypeUniformWithConfiguration(Math.round(18 * k), Math.round(ukuran * k), 1, TypedValue.COMPLEX_UNIT_PX);
-        tulis(q.sumber, left, top + tinggi - 52, lebar, 44, 26, aksen, 600, Gravity.CENTER_HORIZONTAL);
+        // Nama terjemahan, versi, dan sumber wajib tampil utuh (syarat QuranEnc dan HadeethEnc).
+        muatSatuBaris(tulis(q.sumber, left, top + tinggi - 52, lebar, 44, 26, aksen, 600, Gravity.CENTER_HORIZONTAL));
     }
 
     private void kepala(LocalDateTime now, int lebarNama) {
@@ -395,25 +396,25 @@ public class MasjidActivity extends Activity {
 
     private void mundur(LocalDateTime now, String arab, String judul, MasjidJadwal.Keadaan s,
             java.time.LocalTime sasaran, String pesan) {
-        tulis(arab, 0, 36, 1280, 76, 52, aksen, 700, Gravity.CENTER_HORIZONTAL);
-        tulis(judul + "  •  " + sasaran, 0, 116, 1280, 56, 42, teksW, 500, Gravity.CENTER_HORIZONTAL);
-        hitung = tulis("", 0, 176, 1280, 260, 230, teksW, 200, Gravity.CENTER_HORIZONTAL);
+        tulis(arab, 0, 22, 1280, 64, 46, aksen, 700, Gravity.CENTER_HORIZONTAL);
+        tulis(judul + "  •  " + sasaran, 0, 88, 1280, 52, 40, teksW, 500, Gravity.CENTER_HORIZONTAL);
+        hitung = tulis("", 0, 138, 1280, 196, 176, teksW, 300, Gravity.CENTER_HORIZONTAL);
         hitung.setFontFeatureSettings("tnum");
-        kotak(240, 444, 800, 12, terang ? Color.argb(46, 23, 50, 42) : Color.argb(46, 246, 241, 228), 0, 6);
-        isian = kotak(240, 444, 1, 12, aksen, 0, 6);
+        kotak(240, 342, 800, 12, terang ? Color.argb(46, 23, 50, 42) : Color.argb(46, 246, 241, 228), 0, 6);
+        isian = kotak(240, 342, 1, 12, aksen, 0, 6);
         // Ikon dan ajakan ditaruh di tengah sebagai satu kesatuan, berapa pun panjang bahasanya.
-        TextView ajakan = tulis(teks.getString(R.string.senyapkan_hp), 0, 478, 1000, 56, 30, teksW, 500, Gravity.START);
+        TextView ajakan = tulis(teks.getString(R.string.senyapkan_hp), 0, 368, 1000, 52, 30, teksW, 500, Gravity.START);
         int lebar = (int) Math.ceil(ajakan.getPaint().measureText(ajakan.getText().toString()) / k) + 4;
         int kiri = (1280 - (56 + 18 + lebar)) / 2;
-        letak(new IkonSenyap(this, teksW), kiri, 478, 56, 56);
+        letak(new IkonSenyap(this, teksW), kiri, 366, 56, 56);
         ((FrameLayout.LayoutParams) ajakan.getLayoutParams()).leftMargin = Math.round((kiri + 74) * k);
-        kotak(120, 556, 1040, 2, aksen, 0, 0);
+        kotak(120, 434, 1040, 2, aksen, 0, 0);
         List<MasjidData.Kutipan> aktif = data.kutipanTayang(bawaan, System.currentTimeMillis() / 1000);
-        // Bidang bawah hanya dua baris lebih: kutipan panjang dilewati agar tidak terpotong.
+        // Kutipan yang terlalu panjang dilewati, agar hurufnya tetap terbaca dari saf belakang.
         List<Integer> muat = new ArrayList<>();
-        for (int i = 0; i < aktif.size(); i++) if (aktif.get(i).isi.length() <= 250) muat.add(i);
-        if (muat.isEmpty()) tulis(pesan, 40, 590, 1200, 46, 28, aksen, 400, Gravity.CENTER_HORIZONTAL);
-        else kutipan(muat.get((int) (System.currentTimeMillis() / 1000 / Tayang.DETIK % muat.size())), 140, 568, 1000, 140, 28);
+        for (int i = 0; i < aktif.size(); i++) if (aktif.get(i).isi.length() <= 330) muat.add(i);
+        if (muat.isEmpty()) tulis(pesan, 40, 530, 1200, 60, 40, aksen, 400, Gravity.CENTER_HORIZONTAL);
+        else kutipan(muat.get((int) (System.currentTimeMillis() / 1000 / Tayang.DETIK % muat.size())), 50, 446, 1180, 268, 38);
         jam = tulis("", 1060, 30, 180, 48, 32, redupTeks, 400, Gravity.END);
     }
 

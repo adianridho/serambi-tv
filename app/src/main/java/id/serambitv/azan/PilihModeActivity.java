@@ -26,9 +26,9 @@ public class PilihModeActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
         page.setBackgroundColor(LATAR);
-        page.addView(teks(getString(R.string.pilih_judul), 30, TEKS));
-        TextView petunjuk = teks(getString(R.string.pilih_petunjuk), 14, Color.LTGRAY);
-        petunjuk.setPadding(0, dp(4), 0, dp(20));
+        page.addView(teks(getString(R.string.pilih_judul), 34, TEKS));
+        TextView petunjuk = teks(getString(R.string.pilih_petunjuk), 18, Color.LTGRAY);
+        petunjuk.setPadding(0, dp(4), 0, dp(12));
         page.addView(petunjuk);
         LinearLayout deret = new LinearLayout(this);
         deret.setGravity(Gravity.CENTER);
@@ -41,7 +41,7 @@ public class PilihModeActivity extends Activity {
         View fokus = null;
         for (Mode m : Mode.ditawarkan()) {
             View k = kartu(m, m == kini);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(260), -1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(264), -1);
             lp.setMargins(dp(12), 0, dp(12), 0);
             deret.addView(k, lp);
             if (fokus == null || m == kini) fokus = k;
@@ -65,16 +65,16 @@ public class PilihModeActivity extends Activity {
         k.setClipToOutline(true);
         k.addView(new GambarMode(this, m), new LinearLayout.LayoutParams(-1, dp(150)));
         TextView nama = teks(getString(umum ? R.string.mode_umum : masjid ? R.string.mode_masjid : R.string.mode_muslim), 28, aksen);
-        nama.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        Huruf.pakai(nama, 700);
         nama.setPadding(0, dp(12), 0, dp(6));
         k.addView(nama);
         for (String baris : getResources().getStringArray(umum ? R.array.kartu_umum : masjid ? R.array.kartu_masjid : R.array.kartu_muslim)) {
-            TextView t = teks(baris, 14, TEKS);
-            t.setPadding(dp(10), dp(3), dp(10), 0);
+            TextView t = teks(baris, 17, TEKS);
+            t.setPadding(dp(8), dp(3), dp(8), 0);
             k.addView(t);
         }
         if (dipakai) {
-            TextView tanda = teks(getString(R.string.dipakai), 12, LATAR);
+            TextView tanda = teks(getString(R.string.dipakai), 15, LATAR);
             tanda.setPadding(dp(14), dp(3), dp(14), dp(3));
             GradientDrawable g = new GradientDrawable();
             g.setColor(aksen);
@@ -94,7 +94,7 @@ public class PilihModeActivity extends Activity {
         return k;
     }
 
-    // Kartu yang disorot menyala dan membesar; yang lain meredup.
+    // Kartu yang disorot menyala dan membesar; yang lain tetap terang agar terbaca dari jauh.
     private void sorot(View v, int aksen, boolean ada) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(ada ? Color.rgb(30, 62, 50) : ISI);
@@ -105,7 +105,6 @@ public class PilihModeActivity extends Activity {
         bingkai.setCornerRadius(dp(20));
         bingkai.setStroke(dp(ada ? 5 : 1), ada ? aksen : Color.rgb(70, 96, 86));
         v.setForeground(bingkai);
-        v.setAlpha(ada ? 1f : 0.6f);
         v.setScaleX(ada ? 1.08f : 1f);
         v.setScaleY(ada ? 1.08f : 1f);
         v.setElevation(ada ? dp(16) : 0);
@@ -117,6 +116,7 @@ public class PilihModeActivity extends Activity {
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
+        Huruf.pakai(t, 400);
         return t;
     }
 
