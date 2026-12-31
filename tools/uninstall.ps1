@@ -27,6 +27,6 @@ for ($i = 0; $i -lt $a.Count; $i++) {
     if ($v -eq 'null') { adb -s $s shell settings delete global $animasi[$i] } elseif ($v) { adb -s $s shell settings put global $animasi[$i] $v }
 }
 Baca 'beranda' | Out-Null
-adb -s $s uninstall id.serambi.tvhome
+adb -s $s uninstall id.serambi.tvhome 2>$null | Out-Null # beranda versi 1.0, biasanya tidak ada
 adb -s $s uninstall id.serambitv.azan
 Write-Host "Selesai. Untuk menghidupkan aplikasi yang didebloat: .\tools\restore.ps1 -Ip $Ip"
