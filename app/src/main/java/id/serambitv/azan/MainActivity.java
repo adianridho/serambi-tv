@@ -69,9 +69,14 @@ public class MainActivity extends Activity {
 
     /** Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya. */
     static void siapkanFolder(android.content.Context c) {
-        new File(soundRoot(c), "subuh").mkdirs();
-        new File(c.getExternalFilesDir(null), "album").mkdirs();
-        new File(c.getExternalFilesDir(null), "video").mkdirs();
+        for (File f : new File[] { soundRoot(c), new File(soundRoot(c), "subuh"),
+                new File(c.getExternalFilesDir(null), "album"), new File(c.getExternalFilesDir(null), "video") }) siapkan(f);
+    }
+
+    /** Folder sisa pemasangan lama bisa bukan milik aplikasi lagi; disingkirkan, lalu dibuat baru. */
+    static void siapkan(File f) {
+        if (f.isDirectory() && !f.canWrite()) f.renameTo(new File(f.getParentFile(), f.getName() + "-lama-" + System.currentTimeMillis()));
+        f.mkdirs();
     }
 
     static File soundRoot(android.content.Context c) {

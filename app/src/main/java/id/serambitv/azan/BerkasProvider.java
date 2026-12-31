@@ -35,7 +35,7 @@ public class BerkasProvider extends ContentProvider {
         String letak = tujuan(uri.getPathSegments());
         if (letak == null || !mode.startsWith("w")) throw new FileNotFoundException("tidak diizinkan");
         File f = new File(getContext().getExternalFilesDir(null), letak);
-        f.getParentFile().mkdirs();
+        MainActivity.siapkanFolder(getContext());
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_WRITE_ONLY
                 | ParcelFileDescriptor.MODE_CREATE | ParcelFileDescriptor.MODE_TRUNCATE);
     }
