@@ -243,7 +243,12 @@
     <string name="letak_kolom">Kolom</string>
     <string name="tema_gelap">Gelap</string>
     <string name="tema_terang">Terang</string>
-    <string name="poster_penuh">Poster sudah penuh (12). Hapus yang lama dulu.</string>
+    <string name="poster_penuh">Poster sudah penuh (30). Hapus yang lama dulu.</string>
+    <string name="video_penuh">Video sudah penuh (%1$d). Hapus yang lama dulu.</string>
+    <string name="video_besar">Video terlalu besar. Paling besar %1$d MB.</string>
+    <string name="ruang_habis">Ruang TV tidak cukup. Hapus video lama dulu.</string>
+    <string name="video_ditolak">Video ini tidak bisa diputar di TV. Pakai format MP4.</string>
+    <string name="buka_layar_dulu">Buka layar masjid di TV dulu, lalu coba lagi.</string>
     <string name="tutup_kembali">Tekan Kembali untuk menutup</string>
     <string name="siap_judul">Sedang menyiapkan TV Anda</string>
     <string name="siap_selesai">TV Anda sudah siap</string>

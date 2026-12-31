@@ -246,7 +246,12 @@
     <string name="letak_kolom">Columns</string>
     <string name="tema_gelap">Dark</string>
     <string name="tema_terang">Light</string>
-    <string name="poster_penuh">Posters are full (12). Delete an old one first.</string>
+    <string name="poster_penuh">Posters are full (30). Delete an old one first.</string>
+    <string name="video_penuh">Video list is full (%1$d). Delete an old one first.</string>
+    <string name="video_besar">Video is too large. The limit is %1$d MB.</string>
+    <string name="ruang_habis">Not enough space on the TV. Delete an old video first.</string>
+    <string name="video_ditolak">The TV cannot play this video. Use an MP4 file.</string>
+    <string name="buka_layar_dulu">Open the mosque screen on the TV first, then try again.</string>
     <string name="tutup_kembali">Press Back to close</string>
     <string name="siap_judul">Setting up your TV</string>
     <string name="siap_selesai">Your TV is ready</string>

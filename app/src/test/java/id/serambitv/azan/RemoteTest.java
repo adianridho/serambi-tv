@@ -197,12 +197,24 @@ public class RemoteTest {
             @Override public byte[] halaman() { return "<p>masjid</p>".getBytes(); }
             @Override public String data() { return "{}"; }
             @Override public String simpan(String json) { disimpan[0] = json; return null; }
-            @Override public String unggah(String jenis, byte[] isi) {
+            @Override public String unggah(String jenis, String nama, byte[] isi) {
                 disimpan[0] = jenis + " " + isi.length;
                 return null;
             }
-            @Override public String daftarPoster() { return "[\"p-1.jpg\"]"; }
-            @Override public byte[] poster(String nama) { return "p-1.jpg".equals(nama) ? "GAMBAR".getBytes() : null; }
+            @Override public String video(String nama, long panjang, InputStream isi) throws java.io.IOException {
+                long n = 0;
+                while (n < panjang && isi.read() >= 0) n++;
+                disimpan[0] = "video " + nama + " " + n;
+                return null;
+            }
+            @Override public String konten() { return "[\"p-1.jpg\"]"; }
+            @Override public String atur() { return "{}"; }
+            @Override public String simpanAtur(String json) { return null; }
+            @Override public String daftarKota(String kueri) { return kueri.equals("negara=ID") ? "[]" : null; }
+            @Override public String simpanKota(String json) { return null; }
+            @Override public String coba(String json) { return null; }
+            @Override public byte[] huruf() { return new byte[0]; }
+            @Override public byte[] gambar(String nama) { return "p-1.jpg".equals(nama) ? "GAMBAR".getBytes() : null; }
         };
         RemoteServer s = new RemoteServer(new RemoteAuth("123456", System::currentTimeMillis),
                 "<p>remote</p>".getBytes(), (k, v) -> null, masjid);
@@ -219,15 +231,25 @@ public class RemoteTest {
             assertEquals("200 ok", minta(port, "POST", "/masjid/data", token, besar));
             assertEquals(besar, disimpan[0]);
             // Poster: hanya dengan PIN.
-            assertEquals("401", minta(port, "GET", "/masjid/poster", null, "").substring(0, 3));
-            assertEquals("401", minta(port, "GET", "/masjid/poster/p-1.jpg", null, "").substring(0, 3));
-            assertEquals("200 [\"p-1.jpg\"]", minta(port, "GET", "/masjid/poster", token, ""));
-            assertEquals("200 GAMBAR", minta(port, "GET", "/masjid/poster/p-1.jpg", token, ""));
-            assertEquals("404", minta(port, "GET", "/masjid/poster/lain.jpg", token, "").substring(0, 3));
+            assertEquals("401", minta(port, "GET", "/masjid/konten", null, "").substring(0, 3));
+            assertEquals("401", minta(port, "GET", "/masjid/gambar/p-1.jpg", null, "").substring(0, 3));
+            assertEquals("200 [\"p-1.jpg\"]", minta(port, "GET", "/masjid/konten", token, ""));
+            assertEquals("200 GAMBAR", minta(port, "GET", "/masjid/gambar/p-1.jpg", token, ""));
+            assertEquals("404", minta(port, "GET", "/masjid/gambar/lain.jpg", token, "").substring(0, 3));
             assertEquals("200 ok", minta(port, "POST", "/masjid/poster", token, "abc"));
             assertEquals("poster 3", disimpan[0]);
             assertEquals("200 ok", minta(port, "POST", "/masjid/poster-hapus", token, "p-1.jpg"));
             assertEquals("poster-hapus 7", disimpan[0]);
+            // Video lebih besar dari batas gambar dialirkan, dan hanya dengan PIN.
+            for (String jalur : new String[] { "/masjid/atur", "/masjid/konten", "/masjid/kota?negara=ID" })
+                assertEquals(jalur, "401", minta(port, "GET", jalur, null, "").substring(0, 3));
+            for (String jalur : new String[] { "/masjid/atur", "/masjid/kota", "/masjid/coba", "/masjid/video", "/masjid/video-hapus" })
+                assertEquals(jalur, "401", minta(port, "POST", jalur, "salah", "x").substring(0, 3));
+            String film = new String(new char[RemoteServer.MAKS_GAMBAR + 10]).replace('\0', 'v');
+            assertEquals("200 ok", minta(port, "POST", "/masjid/video", token + "\r\nX-Nama: kajian%20subuh.mp4", film));
+            assertEquals("video kajian subuh.mp4 " + film.length(), disimpan[0]);
+            assertEquals("200 []", minta(port, "GET", "/masjid/kota?negara=ID", token, ""));
+            assertEquals("503", minta(port, "GET", "/masjid/kota?negara=X", token, "").substring(0, 3));
         } finally {
             s.stop();
         }

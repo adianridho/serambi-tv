@@ -58,7 +58,9 @@ public class MasjidActivity extends Activity {
     private boolean terang, kolom;
     // Teks yang berubah tiap detik.
     private TextView jam, hitung, pil;
-    private List<String> poster = new ArrayList<>();
+    private List<String> poster = new ArrayList<>(), video = new ArrayList<>();
+    /** Video yang tidak bisa diputar TV ini; dilewati sampai layar dibuka lagi. */
+    private final List<String> rusak = new ArrayList<>();
     private View isian;
 
     private final Runnable tick = new Runnable() {
@@ -111,41 +113,51 @@ public class MasjidActivity extends Activity {
 
     private void segar() {
         // Data dari HP atau jadwal baru dibaca ulang hanya bila berkasnya berubah.
+        SharedPreferences p = Updater.prefs(this);
         long ubah = MasjidSimpan.berkas(this).lastModified() * 31 + MasjidSimpan.qris(this).lastModified() * 7
-                + MasjidSimpan.folderPoster(this).lastModified() * 13 + Updater.file(this).lastModified();
+                + MasjidSimpan.folderPoster(this).lastModified() * 13 + MasjidSimpan.folderVideo(this).lastModified() * 17
+                + Updater.file(this).lastModified() + p.getLong("panel_ubah", 0) * 19;
         if (ubah != dibaca) {
             dibaca = ubah;
             data = MasjidSimpan.baca(this);
             bawaan = KutipanBawaan.muat(this);
             jadwal = Schedule.parse(Updater.read(this));
             poster = MasjidSimpan.posters(this);
+            video = MasjidSimpan.videos(this);
+            video.removeAll(rusak);
             kunci = "";
         }
         LocalDateTime now = LocalDateTime.now(Negara.zona(this));
         MasjidJadwal.Keadaan s = MasjidJadwal.keadaan(jadwal, now, MasjidSimpan.atur(this));
-        SharedPreferences p = Updater.prefs(this);
         long detik = System.currentTimeMillis() / 1000;
-        boolean redup = s.fase == MasjidJadwal.Fase.BIASA && p.getBoolean("redup", false)
-                && Tayang.redup(jadwal, now, MasjidSimpan.angkaHp(this, 2), MasjidSimpan.angkaHp(this, 3));
+        boolean biasa = s.fase == MasjidJadwal.Fase.BIASA;
+        // Redup tidak pernah menutupi hitung mundur azan, iqomah, dan salat.
+        boolean coba = biasa && System.currentTimeMillis() < MasjidSimpan.cobaSampai;
+        String cobaKonten = coba ? MasjidSimpan.cobaKonten : null;
+        MasjidData.Redup redup = !biasa || cobaKonten != null ? null : coba ? MasjidSimpan.cobaRedup : data.redupKini(jadwal, now);
         kolom = p.getBoolean("kolom", false);
         String layar = "utama", area = "";
-        if (s.fase == MasjidJadwal.Fase.BIASA && !redup
+        if (cobaKonten != null) {
+            List<String> satu = Tayang.jabarkan(Collections.singletonList(cobaKonten), poster, video, 1);
+            if (!satu.isEmpty()) layar = satu.get(0);
+        } else if (biasa && (redup == null || redup.gaya == MasjidData.Gaya.REDUP)
                 && Tayang.boleh(jadwal, now, MasjidSimpan.angkaHp(this, 0), MasjidSimpan.angkaHp(this, 1))) {
-            boolean kas = p.getBoolean("tampil_kas", false), infak = p.getBoolean("tampil_infak", false);
-            int kutipan = data.kutipanTayang(bawaan, System.currentTimeMillis() / 1000).size();
-            // Pada tata letak kolom, poster dan kutipan tampil di area besar, bukan selayar penuh.
-            layar = Tayang.layar(Tayang.giliran(kas, infak, kolom ? Collections.<String>emptyList() : poster, kolom ? 0 : kutipan), detik);
-            if (kolom) {
-                List<String> isiArea = new ArrayList<>();
-                for (String n : poster) isiArea.add("poster:" + n);
-                for (int i = 0; i < kutipan; i++) isiArea.add("kutipan:" + i);
-                if (!isiArea.isEmpty()) area = Tayang.layar(isiArea, detik);
-            }
+            int kutipan = data.kutipanTayang(bawaan, detik).size();
+            List<String> isi = Tayang.jabarkan(data.jadwalAktif ? data.isiKini(jadwal, now)
+                    : Tayang.semua(p.getBoolean("tampil_kas", false), p.getBoolean("tampil_infak", false), poster, video), poster, video, kutipan);
+            List<String> penuh = new ArrayList<>(), isiArea = new ArrayList<>();
+            // Pada tata letak kolom, hanya kas dan infak yang selayar penuh; sisanya di area besar.
+            for (String i : isi) (kolom && !i.equals("kas") && !i.equals("infak") ? isiArea : penuh).add(i);
+            layar = Tayang.layar(Tayang.giliran(penuh, data.selingi || kolom), data.lama, detik);
+            if (!isiArea.isEmpty()) area = Tayang.layar(isiArea, data.lama, detik);
         }
         // Digambar ulang saat layar berganti; di antaranya cukup angka yang diperbarui.
         boolean hitungMundur = s.fase == MasjidJadwal.Fase.AZAN || s.fase == MasjidJadwal.Fase.IQOMAH;
+        // Kutipan bawaan berganti tiap menit; layar lain (terutama video) tidak perlu digambar ulang.
+        boolean adaKutipan = layar.startsWith("kutipan:") || area.startsWith("kutipan:");
         String baru = s.fase + "/" + s.salat + "/" + layar + "/" + area + "/" + now.toLocalDate()
-                + "/" + (redup ? now.getMinute() + 1 : 0) + "/" + (hitungMundur ? detik / Tayang.DETIK : 0) + "/" + (data.bawaan ? detik / 60 : 0);
+                + "/" + (redup == null ? "" : redup.gaya + "" + redup.terang + (redup.gaya == MasjidData.Gaya.JAM ? now.getMinute() : ""))
+                + "/" + (hitungMundur ? detik / Tayang.DETIK : 0) + "/" + (data.bawaan && adaKutipan ? detik / 60 : 0);
         if (!baru.equals(kunci)) {
             kunci = baru;
             warna(p.getBoolean("terang", false));
@@ -183,12 +195,12 @@ public class MasjidActivity extends Activity {
         return teks.getResources().getStringArray(R.array.salat)[p.ordinal()];
     }
 
-    private void gambar(LocalDateTime now, MasjidJadwal.Keadaan s, String layar, String area, boolean redup) {
+    private void gambar(LocalDateTime now, MasjidJadwal.Keadaan s, String layar, String area, MasjidData.Redup redup) {
         panggung = new FrameLayout(this);
         jam = hitung = pil = null;
         isian = null;
         slide = null;
-        panggung.setBackgroundColor(redup ? Color.BLACK : s.fase == MasjidJadwal.Fase.SALAT ? Color.rgb(5, 13, 10) : dasar);
+        panggung.setBackgroundColor(redup != null && redup.gaya != MasjidData.Gaya.REDUP ? Color.BLACK : s.fase == MasjidJadwal.Fase.SALAT ? Color.rgb(5, 13, 10) : dasar);
         setContentView(panggung);
         switch (s.fase) {
             case AZAN:
@@ -208,11 +220,15 @@ public class MasjidActivity extends Activity {
                 jumat(now, s);
                 break;
             default:
-                if (redup) malam(now);
+                if (redup != null && redup.gaya == MasjidData.Gaya.GELAP) break;
+                if (redup != null && redup.gaya == MasjidData.Gaya.JAM) malam(now);
                 else if (layar.equals("kas")) kas();
                 else if (layar.equals("infak")) infak();
                 else if (layar.startsWith("poster:")) {
                     poster(layar.substring(7), 0, 0, 1280, 606);
+                    pita(now);
+                } else if (layar.startsWith("video:")) {
+                    video(layar.substring(6), 0, 0, 1280, 606);
                     pita(now);
                 } else if (layar.startsWith("kutipan:")) {
                     foto();
@@ -220,7 +236,33 @@ public class MasjidActivity extends Activity {
                     pita(now);
                 } else if (kolom) berkolom(now, area);
                 else utama(now);
+                if (redup != null && redup.gaya == MasjidData.Gaya.REDUP) {
+                    View gelap = new View(this);
+                    gelap.setBackgroundColor(Color.argb(Math.round(255 * (100 - redup.terang) / 100f), 0, 0, 0));
+                    panggung.addView(gelap, new FrameLayout.LayoutParams(-1, -1));
+                }
         }
+    }
+
+    /** Video diputar berulang sampai gilirannya habis; lamanya sudah dihitung di urutan tayang. */
+    private void video(String nama, int left, int top, int lebar, int tinggi) {
+        kotak(left, top, lebar, tinggi, Color.BLACK, 0, 0);
+        FrameLayout wadah = letak(new FrameLayout(this), left, top, lebar, tinggi);
+        android.widget.VideoView v = new android.widget.VideoView(this);
+        boolean suara = data.suaraVideo;
+        if (!suara) v.setAudioFocusRequest(android.media.AudioManager.AUDIOFOCUS_NONE);
+        v.setOnPreparedListener(m -> {
+            if (!suara) m.setVolume(0, 0);
+            m.setLooping(true);
+            v.start();
+        });
+        v.setOnErrorListener((m, a, b) -> {
+            rusak.add(nama);
+            dibaca = -1;
+            return true;
+        });
+        v.setVideoPath(new File(MasjidSimpan.folderVideo(this), nama).getPath());
+        wadah.addView(v, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
     }
 
     // Redup malam: hanya jam samar, posisinya bergeser tiap menit agar tidak membekas di layar.
@@ -369,7 +411,8 @@ public class MasjidActivity extends Activity {
         if (ramadan > 0) m.append(m.length() == 0 ? "" : "   •   ").append(teks.getString(R.string.ramadan))
                 .append(": ").append(ramadan).append(' ').append(teks.getString(R.string.hari_lagi));
         tulis(m.toString(), 424, 176, 824, 30, 20, aksen, 500, Gravity.CENTER_HORIZONTAL);
-        if (area.startsWith("poster:")) poster(area.substring(7), 424, 214, 824, 436);
+        if (area.startsWith("video:")) video(area.substring(6), 424, 214, 824, 436);
+        else if (area.startsWith("poster:")) poster(area.substring(7), 424, 214, 824, 436);
         else if (area.startsWith("kutipan:")) {
             kotak(424, 214, 824, 436, isi_, aksen, 18);
             kutipan(Integer.parseInt(area.substring(8)), 460, 238, 752, 396, 36);

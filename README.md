@@ -34,7 +34,7 @@ Photos of a real TV (Xiaomi MiTV-AXSO2, 1920x1080). The Muslim and Mosque screen
 - **Three modes:** General (no azan), Muslim, and Mosque
 - **Official schedules:** Bimas Islam (Indonesia), JAKIM (Malaysia), MUIS (Singapore), KHEU (Brunei), saved for offline use
 - Automatic azan while the TV is on, a sound per prayer with its own Fajr azan, reminders, imsak and iftar (MUIS publishes no imsak time)
-- **Mosque mode:** azan and iqamah countdowns, prayer and Friday screens, cash report and donation QR, posters and announcements, verses and hadith, content that pauses around prayer times, night dimming, two layouts and a light or dark theme; content is entered from a phone, layout and theme on the TV
+- **Mosque mode:** azan and iqamah countdowns, prayer and Friday screens, cash report and donation QR, pictures and videos, verses and hadith, content schedules, screen dimming on any schedule (clock or prayer times, days, how dark), two layouts and a light or dark theme; all of it is managed from a phone through a PIN-protected panel
 - Phone web remote, for when the TV remote is lost
 - Debloat with the plan shown first; system apps are disabled, never removed
 - **Restore** everything from the TV itself

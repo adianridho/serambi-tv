@@ -25,15 +25,26 @@ final class RemoteServer {
         String data();
         /** Null bila berhasil, selain itu pesan untuk ditampilkan. */
         String simpan(String json);
-        /** jenis: "qris", "foto", "foto-hapus", "poster", atau "poster-hapus" (isi: nama berkas). */
-        String unggah(String jenis, byte[] isi);
-        /** Daftar nama poster sebagai larik JSON. */
-        String daftarPoster();
-        /** Gambar poster, atau null bila tidak ada. */
-        byte[] poster(String nama);
+        /** jenis: "qris", "foto", "foto-hapus", "poster", "poster-hapus", atau "video-hapus" (isi: nama berkas). */
+        String unggah(String jenis, String nama, byte[] isi);
+        /** Video dialirkan langsung ke berkas, tidak ditampung di memori. */
+        String video(String nama, long panjang, InputStream isi) throws IOException;
+        /** Daftar gambar dan video beserta sisa ruang, sebagai JSON. */
+        String konten();
+        /** Gambar kecil poster, video, atau "qris"; null bila tidak ada. */
+        byte[] gambar(String nama);
+        /** Setelan TV yang bisa diubah dari HP. */
+        String atur();
+        String simpanAtur(String json);
+        /** Daftar provinsi atau kota; kueri mentah seperti "negara=ID&prov=...". Null bila sumbernya tidak terjangkau. */
+        String daftarKota(String kueri);
+        String simpanKota(String json);
+        /** Memperlihatkan redup atau satu konten sebentar di TV. */
+        String coba(String json);
+        byte[] huruf();
     }
 
-    static final int MAKS_DATA = 32_768, MAKS_GAMBAR = 3 * 1024 * 1024;
+    static final int MAKS_DATA = 128 * 1024, MAKS_GAMBAR = 3 * 1024 * 1024;
 
     private final Masjid masjid;
     private final RemoteAuth auth;
@@ -86,8 +97,8 @@ final class RemoteServer {
             InputStream in = new BufferedInputStream(socket.getInputStream());
             String[] first = line(in).split(" ");
             if (first.length < 2) return;
-            String token = null;
-            int length = 0;
+            String token = null, nama = "";
+            long panjang = 0;
             for (int i = 0; i < 50; i++) {
                 String h = line(in);
                 if (h.isEmpty()) break;
@@ -96,12 +107,20 @@ final class RemoteServer {
                 String name = h.substring(0, colon).trim();
                 String value = h.substring(colon + 1).trim();
                 if (name.equalsIgnoreCase("X-Token")) token = value;
-                if (name.equalsIgnoreCase("Content-Length")) length = Integer.parseInt(value);
+                if (name.equalsIgnoreCase("Content-Length")) panjang = Long.parseLong(value);
+                if (name.equalsIgnoreCase("X-Nama")) nama = value;
+            }
+            if (masjid != null && first[0].equals("POST") && first[1].equals("/masjid/video") && auth.valid(token)) {
+                // Wi-Fi HP bisa tersendat di tengah berkas besar.
+                socket.setSoTimeout(30_000);
+                balas(socket.getOutputStream(), masjid.video(uraikan(nama), panjang, in));
+                return;
             }
             // Badan besar hanya diterima dari yang sudah memasukkan PIN.
             int maks = 2048;
             if (masjid != null && first[1].startsWith("/masjid/") && auth.valid(token))
                 maks = first[1].equals("/masjid/data") ? MAKS_DATA : MAKS_GAMBAR;
+            int length = (int) Math.max(-1, Math.min(Integer.MAX_VALUE, panjang));
             if (length < 0 || length > maks) {
                 // Dibaca sampai habis agar balasan penolakan sempat diterima.
                 if (length > 0 && length <= 64 * 1024) for (int sisa = length; sisa > 0 && in.read() >= 0; sisa--) { }
@@ -113,15 +132,15 @@ final class RemoteServer {
                 n = in.read(body, off, length - off);
                 if (n < 0) return;
             }
-            respond(socket.getOutputStream(), first[0], first[1], token, body);
+            respond(socket.getOutputStream(), first[0], first[1], token, uraikan(nama), body);
         } catch (Exception ignored) {
             // Permintaan rusak atau putus: diabaikan.
         }
     }
 
-    private void respond(OutputStream out, String method, String path, String token, byte[] isi) throws IOException {
+    private void respond(OutputStream out, String method, String path, String token, String nama, byte[] isi) throws IOException {
         if (masjid != null && path.startsWith("/masjid")) {
-            masjid(out, method, path, token, isi);
+            masjid(out, method, path, token, nama, isi);
             return;
         }
         String body = new String(isi, StandardCharsets.UTF_8);
@@ -146,26 +165,52 @@ final class RemoteServer {
         }
     }
 
-    private void masjid(OutputStream out, String method, String path, String token, byte[] isi) throws IOException {
+    private void masjid(OutputStream out, String method, String path, String token, String nama, byte[] isi) throws IOException {
         if (method.equals("GET") && path.equals("/masjid")) {
             write(out, 200, "text/html", masjid.halaman());
+        } else if (method.equals("GET") && path.equals("/masjid/huruf")) {
+            write(out, 200, "font/ttf", masjid.huruf());
         } else if (!auth.valid(token)) {
             text(out, 401, "Masukkan PIN");
         } else if (method.equals("GET") && path.equals("/masjid/data")) {
             write(out, 200, "application/json", masjid.data().getBytes(StandardCharsets.UTF_8));
         } else if (method.equals("POST") && path.equals("/masjid/data")) {
             balas(out, masjid.simpan(new String(isi, StandardCharsets.UTF_8)));
-        } else if (method.equals("GET") && path.equals("/masjid/poster")) {
-            write(out, 200, "application/json", masjid.daftarPoster().getBytes(StandardCharsets.UTF_8));
-        } else if (method.equals("GET") && path.startsWith("/masjid/poster/")) {
-            byte[] gambar = masjid.poster(path.substring("/masjid/poster/".length()));
+        } else if (method.equals("GET") && path.equals("/masjid/konten")) {
+            json(out, masjid.konten());
+        } else if (method.equals("GET") && path.startsWith("/masjid/gambar/")) {
+            byte[] gambar = masjid.gambar(path.substring("/masjid/gambar/".length()));
             if (gambar == null) text(out, 404, "tidak ada");
             else write(out, 200, "image/jpeg", gambar);
-        } else if (method.equals("POST") && (path.equals("/masjid/qris") || path.equals("/masjid/foto")
-                || path.equals("/masjid/foto-hapus") || path.equals("/masjid/poster") || path.equals("/masjid/poster-hapus"))) {
-            balas(out, masjid.unggah(path.substring("/masjid/".length()), isi));
+        } else if (method.equals("GET") && path.equals("/masjid/atur")) {
+            json(out, masjid.atur());
+        } else if (method.equals("POST") && path.equals("/masjid/atur")) {
+            balas(out, masjid.simpanAtur(new String(isi, StandardCharsets.UTF_8)));
+        } else if (method.equals("GET") && path.startsWith("/masjid/kota?")) {
+            String daftar = masjid.daftarKota(path.substring("/masjid/kota?".length()));
+            if (daftar == null) text(out, 503, "sumber jadwal tidak terjangkau");
+            else json(out, daftar);
+        } else if (method.equals("POST") && path.equals("/masjid/kota")) {
+            balas(out, masjid.simpanKota(new String(isi, StandardCharsets.UTF_8)));
+        } else if (method.equals("POST") && path.equals("/masjid/coba")) {
+            balas(out, masjid.coba(new String(isi, StandardCharsets.UTF_8)));
+        } else if (method.equals("POST") && path.matches("/masjid/(qris|foto|foto-hapus|poster|poster-hapus|video-hapus)")) {
+            balas(out, masjid.unggah(path.substring("/masjid/".length()), nama, isi));
         } else {
             text(out, 404, "tidak ada");
+        }
+    }
+
+    private static void json(OutputStream out, String isi) throws IOException {
+        write(out, 200, "application/json", isi.getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Nama berkas dari HP dikirim dalam bentuk %XX. */
+    static String uraikan(String s) {
+        try {
+            return java.net.URLDecoder.decode(s, "UTF-8");
+        } catch (IllegalArgumentException | java.io.UnsupportedEncodingException e) {
+            return "";
         }
     }
 

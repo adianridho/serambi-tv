@@ -13,17 +13,41 @@ public class TayangTest {
 
     private static LocalDateTime t(String jam) { return LocalDateTime.parse("2027-02-10T" + jam); }
 
+    private static final java.util.List<String> KOSONG = Collections.emptyList();
+
     @Test public void layarUtamaDiselingiKonten() {
+        java.util.List<String> isi = Tayang.jabarkan(Tayang.semua(true, true, Collections.singletonList("p-1.jpg"), KOSONG),
+                Collections.singletonList("p-1.jpg"), KOSONG, 1);
         assertEquals(Arrays.asList("utama", "kas", "utama", "infak", "utama", "poster:p-1.jpg", "utama", "kutipan:0"),
-                Tayang.giliran(true, true, Collections.singletonList("p-1.jpg"), 1));
-        assertEquals(Collections.singletonList("utama"), Tayang.giliran(false, false, Collections.<String>emptyList(), 0));
+                Tayang.giliran(isi, true));
+        assertEquals(isi, Tayang.giliran(isi, false));
+        assertEquals(Collections.singletonList("utama"), Tayang.giliran(KOSONG, true));
     }
 
-    @Test public void gantiTiapDuaPuluhDetik() {
-        java.util.List<String> g = Tayang.giliran(true, false, Collections.<String>emptyList(), 0);
-        assertEquals("utama", Tayang.layar(g, 19));
-        assertEquals("kas", Tayang.layar(g, 20));
-        assertEquals("utama", Tayang.layar(g, 40));
+    @Test public void gantiSesuaiLamanya() {
+        java.util.List<String> g = Arrays.asList("utama", "kas");
+        assertEquals("utama", Tayang.layar(g, 20, 19));
+        assertEquals("kas", Tayang.layar(g, 20, 20));
+        assertEquals("utama", Tayang.layar(g, 20, 40));
+        // Video tayang sampai habis, tidak ikut lama gambar.
+        g = Arrays.asList("utama", "video:v-1-90.mp4");
+        assertEquals("video:v-1-90.mp4", Tayang.layar(g, 20, 20));
+        assertEquals("video:v-1-90.mp4", Tayang.layar(g, 20, 109));
+        assertEquals("utama", Tayang.layar(g, 20, 110));
+    }
+
+    @Test public void berkasTerhapusDilewati() {
+        assertEquals(Arrays.asList("kas", "kutipan:0", "kutipan:1"),
+                Tayang.jabarkan(Arrays.asList("poster:p-9.jpg", "kas", "video:v-9-5.mp4", "kutipan"), KOSONG, KOSONG, 2));
+    }
+
+    @Test public void namaVideoDibatasi() {
+        assertEquals(true, Tayang.namaVideo("v-1765766400000-95.mp4"));
+        assertEquals(95, Tayang.detikVideo("v-1765766400000-95.mp4"));
+        for (String jahat : new String[] { "../v-1-1.mp4", "v-1.mp4", "v-1-1.mp4/..", "v-1-999999.mp4", "" })
+            assertEquals(jahat, false, Tayang.namaVideo(jahat));
+        assertEquals(false, Tayang.namaIsi("video:../x"));
+        assertEquals(false, Tayang.namaIsi("utama"));
     }
 
     // Jarak dihitung dari waktu azan: "Ashar +20 sampai Maghrib -5".
@@ -36,17 +60,6 @@ public class TayangTest {
         assertEquals(true, Tayang.boleh(s, t("01:00:00"), 5, 20));
         assertEquals(true, Tayang.boleh(s, t("15:25:30"), 0, 0));
         assertEquals(true, Tayang.boleh(Schedule.parse(""), t("10:00:00"), 5, 20));
-    }
-
-    @Test public void redupDariIsyaSampaiSubuh() {
-        // Mulai 60 menit sesudah Isya, selesai 30 menit sebelum Subuh.
-        assertEquals(false, Tayang.redup(s, t("20:27:59"), 60, 30));
-        assertEquals(true, Tayang.redup(s, t("20:28:00"), 60, 30));
-        assertEquals(true, Tayang.redup(s, t("00:30:00"), 60, 30));
-        assertEquals(true, Tayang.redup(s, t("04:09:59"), 60, 30));
-        assertEquals(false, Tayang.redup(s, t("04:10:00"), 60, 30));
-        assertEquals(false, Tayang.redup(s, t("12:00:00"), 60, 30));
-        assertEquals(false, Tayang.redup(Schedule.parse(""), t("23:00:00"), 60, 30));
     }
 
     // Nama poster datang dari HP: tidak boleh keluar dari folder poster.
