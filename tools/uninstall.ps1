@@ -31,4 +31,4 @@ for ($i = 0; $i -lt $a.Count; $i++) {
 Baca 'beranda' | Out-Null
 adb -s $s uninstall id.serambi.tvhome 2>$null | Out-Null # beranda versi 1.0, biasanya tidak ada
 adb -s $s uninstall id.serambitv.azan
-Write-Host "Selesai. Untuk menghidupkan aplikasi yang didebloat: .\tools\restore.ps1 -Ip $Ip"
+"Selesai. Untuk menghidupkan aplikasi yang didebloat: .\tools\restore.ps1 -Ip $Ip"

@@ -8,6 +8,6 @@ filter Ramah {
     elseif ($t -match '^GAGAL\s+(\S+) :') { "  Dilewati (ditolak TV): $(Nama-Ramah $Matches[1])" }
     elseif ($t -match '^Rekaman azan di TV: .*gagal') { '  Sebagian rekaman azan tidak tersalin. Azan tetap berbunyi dengan suara bawaan aplikasi.' }
     elseif ($t -match '^Rekaman azan di TV: ') { '  Rekaman azan sudah disalin ke TV.' }
-    elseif ($t -match '^(MATIKAN|LINDUNGI|LEWATI|TANYA)\s|^(Performing |Success$|Cadangan tersimpan|Selesai\. Untuk menghidupkan)') { }
+    elseif ($t -match '^(MATIKAN|LINDUNGI|LEWATI|TANYA)\s|^(Performing |Success$|Deleted \d+ rows|Cadangan tersimpan|Selesai\. Untuk menghidupkan)') { }
     else { $t }
 }
