@@ -49,17 +49,6 @@ final class Tayang {
         return layar.startsWith("video:") ? Math.max(1, detikVideo(layar.substring(6))) : detik;
     }
 
-    static String layar(List<String> giliran, int lama, long detik) {
-        long total = 0;
-        for (String g : giliran) total += lama(g, lama);
-        long pos = detik % total;
-        for (String g : giliran) {
-            pos -= lama(g, lama);
-            if (pos < 0) return g;
-        }
-        return giliran.get(0);
-    }
-
     /** Konten tambahan hanya tayang bila sudah lewat "sesudah" menit dari azan terakhir dan belum masuk "sebelum" menit. */
     static boolean boleh(Schedule s, LocalDateTime now, int sebelum, int sesudah) {
         for (LocalDate hari : new LocalDate[] { now.toLocalDate().minusDays(1), now.toLocalDate(), now.toLocalDate().plusDays(1) }) {

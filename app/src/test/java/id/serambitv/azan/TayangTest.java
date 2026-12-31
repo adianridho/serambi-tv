@@ -25,15 +25,9 @@ public class TayangTest {
     }
 
     @Test public void gantiSesuaiLamanya() {
-        java.util.List<String> g = Arrays.asList("utama", "kas");
-        assertEquals("utama", Tayang.layar(g, 20, 19));
-        assertEquals("kas", Tayang.layar(g, 20, 20));
-        assertEquals("utama", Tayang.layar(g, 20, 40));
+        assertEquals(20, Tayang.lama("kas", 20));
         // Video tayang sampai habis, tidak ikut lama gambar.
-        g = Arrays.asList("utama", "video:v-1-90.mp4");
-        assertEquals("video:v-1-90.mp4", Tayang.layar(g, 20, 20));
-        assertEquals("video:v-1-90.mp4", Tayang.layar(g, 20, 109));
-        assertEquals("utama", Tayang.layar(g, 20, 110));
+        assertEquals(90, Tayang.lama("video:v-1-90.mp4", 20));
     }
 
     @Test public void berkasTerhapusDilewati() {

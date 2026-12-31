@@ -9,7 +9,7 @@ import java.util.List;
 
 /** Data masjid yang diisi pengurus lewat HP. Masukan dari luar, jadi dibatasi dan dibersihkan. */
 final class MasjidData {
-    static final int MAKS_TRANSAKSI = 20, MAKS_KUTIPAN = 20, MAKS_JADWAL = 12, MAKS_ISI = 40;
+    static final int MAKS_TRANSAKSI = 20, MAKS_KUTIPAN = 20, MAKS_JADWAL = 12, MAKS_ISI = 150;
     static final int LAMA_MIN = 5, LAMA_MAKS = 120;
     private static final long MAKS_UANG = 1_000_000_000_000L;
 
@@ -61,8 +61,11 @@ final class MasjidData {
         final boolean aktif;
         final Rentang rentang;
         final List<String> isi;
+        /** Bunyikan video pada jadwal ini. */
+        final boolean suara;
 
-        Acara(String nama, boolean aktif, Rentang rentang, List<String> isi) {
+        Acara(String nama, boolean aktif, Rentang rentang, List<String> isi, boolean suara) {
+            this.suara = suara;
             this.nama = nama;
             this.aktif = aktif;
             this.rentang = rentang;
@@ -93,6 +96,12 @@ final class MasjidData {
         List<String> out = new ArrayList<>();
         for (Acara a : jadwal) if (a.aktif && a.rentang.berlaku(s, now)) for (String i : a.isi) if (!out.contains(i)) out.add(i);
         return out;
+    }
+
+    /** Video ini dibunyikan bila salah satu jadwal yang sedang berlaku memintanya. */
+    boolean bersuara(String isi, Schedule s, java.time.LocalDateTime now) {
+        for (Acara a : jadwal) if (a.aktif && a.suara && a.isi.contains(isi) && a.rentang.berlaku(s, now)) return true;
+        return false;
     }
 
     final List<Kutipan> kutipan = new ArrayList<>();
@@ -172,7 +181,7 @@ final class MasjidData {
                     List<String> isi = new ArrayList<>();
                     for (int n = 0; y != null && n < Math.min(MAKS_ISI, y.length()); n++)
                         if (Tayang.namaIsi(y.optString(n)) && !isi.contains(y.optString(n))) isi.add(y.optString(n));
-                    d.jadwal.add(new Acara(rapikan(x.optString("nama"), 40), x.optBoolean("aktif", true), Rentang.baca(x), isi));
+                    d.jadwal.add(new Acara(rapikan(x.optString("nama"), 40), x.optBoolean("aktif", true), Rentang.baca(x), isi, x.optBoolean("suara", false)));
                 }
             }
             d.jadwalAktif = o.optBoolean("jadwalAktif", false);
@@ -207,7 +216,7 @@ final class MasjidData {
             for (Kutipan k : kutipan) q.put(new JSONObject().put("sumber", k.sumber).put("isi", k.isi).put("aktif", k.aktif));
             JSONArray r = new JSONArray(), j = new JSONArray();
             for (Redup x : redup) r.put(x.rentang.json().put("nama", x.nama).put("aktif", x.aktif).put("gaya", x.gaya.name()).put("terang", x.terang));
-            for (Acara x : jadwal) j.put(x.rentang.json().put("nama", x.nama).put("aktif", x.aktif).put("isi", new JSONArray(x.isi)));
+            for (Acara x : jadwal) j.put(x.rentang.json().put("nama", x.nama).put("aktif", x.aktif).put("isi", new JSONArray(x.isi)).put("suara", x.suara));
             return new JSONObject().put("redupJadwal", r).put("jadwal", j).put("jadwalAktif", jadwalAktif).put("selingi", selingi)
                     .put("suaraVideo", suaraVideo).put("lama", lama).put("kutipan", q).put("bawaan", bawaan).put("nama", nama).put("alamat", alamat).put("teks", teks).put("periode", periode)
                     .put("mataUang", mataUang).put("bank", bank).put("rekening", rekening).put("atasNama", atasNama)

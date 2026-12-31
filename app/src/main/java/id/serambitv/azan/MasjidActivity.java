@@ -62,6 +62,10 @@ public class MasjidActivity extends Activity {
     /** Video yang tidak bisa diputar TV ini; dilewati sampai layar dibuka lagi. */
     private final List<String> rusak = new ArrayList<>();
     private View isian;
+    private final Putaran putarPenuh = new Putaran(), putarArea = new Putaran();
+    /** Detik awal dan suara untuk video yang akan digambar. */
+    private int mulaiVideo;
+    private boolean bunyikan;
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -137,6 +141,7 @@ public class MasjidActivity extends Activity {
         MasjidData.Redup redup = !biasa || cobaKonten != null ? null : coba ? MasjidSimpan.cobaRedup : data.redupKini(jadwal, now);
         kolom = p.getBoolean("kolom", false);
         String layar = "utama", area = "";
+        mulaiVideo = 0;
         if (cobaKonten != null) {
             List<String> satu = Tayang.jabarkan(Collections.singletonList(cobaKonten), poster, video, 1);
             if (!satu.isEmpty()) layar = satu.get(0);
@@ -148,8 +153,12 @@ public class MasjidActivity extends Activity {
             List<String> penuh = new ArrayList<>(), isiArea = new ArrayList<>();
             // Pada tata letak kolom, hanya kas dan infak yang selayar penuh; sisanya di area besar.
             for (String i : isi) (kolom && !i.equals("kas") && !i.equals("infak") ? isiArea : penuh).add(i);
-            layar = Tayang.layar(Tayang.giliran(penuh, data.selingi || kolom), data.lama, detik);
-            if (!isiArea.isEmpty()) area = Tayang.layar(isiArea, data.lama, detik);
+            layar = putarPenuh.layar(Tayang.giliran(penuh, data.selingi || kolom), data.lama, detik);
+            mulaiVideo = putarPenuh.berjalan(detik);
+            if (!isiArea.isEmpty()) {
+                area = putarArea.layar(isiArea, data.lama, detik);
+                if (area.startsWith("video:")) mulaiVideo = putarArea.berjalan(detik);
+            }
         }
         // Digambar ulang saat layar berganti; di antaranya cukup angka yang diperbarui.
         boolean hitungMundur = s.fase == MasjidJadwal.Fase.AZAN || s.fase == MasjidJadwal.Fase.IQOMAH;
@@ -161,6 +170,8 @@ public class MasjidActivity extends Activity {
         if (!baru.equals(kunci)) {
             kunci = baru;
             warna(p.getBoolean("terang", false));
+            String film = layar.startsWith("video:") ? layar : area;
+            bunyikan = data.jadwalAktif && cobaKonten == null ? data.bersuara(film, jadwal, now) : data.suaraVideo;
             gambar(now, s, layar, area, redup);
         }
         if (jam != null) jam.setText(now.format(DateTimeFormatter.ofPattern("HH:mm")));
@@ -249,11 +260,14 @@ public class MasjidActivity extends Activity {
         kotak(left, top, lebar, tinggi, Color.BLACK, 0, 0);
         FrameLayout wadah = letak(new FrameLayout(this), left, top, lebar, tinggi);
         android.widget.VideoView v = new android.widget.VideoView(this);
-        boolean suara = data.suaraVideo;
+        boolean suara = bunyikan;
+        int dari = mulaiVideo;
         if (!suara) v.setAudioFocusRequest(android.media.AudioManager.AUDIOFOCUS_NONE);
         v.setOnPreparedListener(m -> {
             if (!suara) m.setVolume(0, 0);
             m.setLooping(true);
+            // Layar digambar ulang di tengah video: lanjutkan, jangan mengulang.
+            if (dari > 1) v.seekTo(dari * 1000);
             v.start();
         });
         v.setOnErrorListener((m, a, b) -> {

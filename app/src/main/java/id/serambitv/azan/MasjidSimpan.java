@@ -14,7 +14,7 @@ import java.nio.file.StandardCopyOption;
 final class MasjidSimpan implements RemoteServer.Masjid {
     /** Batas bawah dan atas, dalam menit; diatur satu per satu. */
     static final int[] BATAS_AZAN = { 0, 30 }, BATAS_IQOMAH = { 1, 30 }, BATAS_SALAT = { 1, 60 }, BATAS_JUMAT = { 1, 120 };
-    static final int MAKS_FOTO = 30, MAKS_POSTER = 30, MAKS_VIDEO = 20;
+    static final int MAKS_FOTO = 30, MAKS_POSTER = 30, MAKS_VIDEO = 100;
     static final long MAKS_UKURAN_VIDEO = 300L << 20, SISA_RUANG = 300L << 20;
     /** Jarak tayang konten dari waktu azan, dalam menit, diisi dari HP. */
     static final String[] ANGKA_HP = { "jedaSebelum", "jedaSesudah" };

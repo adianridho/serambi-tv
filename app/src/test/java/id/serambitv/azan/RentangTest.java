@@ -61,6 +61,10 @@ public class RentangTest {
         // Nama yang tidak sah dan pengulangan dibuang.
         assertEquals(java.util.Arrays.asList("kas", "poster:p-1.jpg"), d.isiKini(s, t("16:00:00")));
         assertEquals(0, d.isiKini(s, t("18:14:00")).size());
+        assertEquals(false, d.bersuara("kas", s, t("16:00:00")));
+        MasjidData bunyi = MasjidData.baca(MasjidData.baca(isi.replace("\"nama\":\"Sore\"", "\"suara\":true")).json());
+        assertEquals(true, bunyi.bersuara("kas", s, t("16:00:00")));
+        assertEquals(false, bunyi.bersuara("kas", s, t("18:14:00")));
         assertNull(MasjidData.baca("{\"redupJadwal\":[{\"mulai\":{\"salat\":\"X\",\"menit\":1},\"selesai\":{\"menit\":1}}]}"));
     }
 }
