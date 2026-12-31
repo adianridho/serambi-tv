@@ -43,10 +43,10 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $f = New-Object Windows.Forms.Form -Property @{ Text = 'Serambi TV: aplikasi bawaan TV'; ClientSize = '900,620'; MinimumSize = '700,480'; StartPosition = 'CenterScreen'; Font = (New-Object Drawing.Font 'Segoe UI', 10); BackColor = 'White' }
 $atas = New-Object Windows.Forms.Label -Property @{ Dock = 'Top'; Height = 62; Padding = '14,10,14,0'; Text = "Centang aplikasi yang ingin DIMATIKAN. Yang tidak dicentang tetap hidup.`nAplikasi hanya dimatikan, tidak dihapus, dan bisa dihidupkan lagi kapan saja dari jendela ini." }
 $tab = New-Object Windows.Forms.TabControl -Property @{ Dock = 'Fill' }
-$bawah = New-Object Windows.Forms.Panel -Property @{ Dock = 'Bottom'; Height = 60 }
+$bawah = New-Object Windows.Forms.Panel -Property @{ Size = '900,60'; Dock = 'Bottom' }
 function Tabel($centang) {
     $l = New-Object Windows.Forms.ListView -Property @{ Dock = 'Fill'; View = 'Details'; FullRowSelect = $true; CheckBoxes = $centang; ShowGroups = $centang; BorderStyle = 'None'; ShowItemToolTips = $true; HeaderStyle = 'Nonclickable' }
-    $lebar = 230, 400, 235; $i = 0
+    $lebar = 220, 425, 225; $i = 0
     foreach ($k in 'Aplikasi', $(if ($centang) { 'Fungsi, dan akibat bila dimatikan' } else { 'Alasan dipertahankan' }), 'Nama paket') { $l.Columns.Add($k, $lebar[$i++]) | Out-Null }
     return $l
 }
