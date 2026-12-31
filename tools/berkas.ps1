@@ -9,7 +9,12 @@ function Kirim-Berkas($s, $berkas, $letak) {
     adb -s $s push $berkas $sementara 2>$null | Out-Null
     adb -s $s shell "content write --uri '$uri' < $sementara; rm -f $sementara" 2>$null | Out-Null
     $ukuran = (Get-Item -LiteralPath $berkas).Length
-    return [bool](@(Isi-Berkas $s) | Where-Object { $_ -like "*ukuran=$ukuran, letak=*" -and $_.EndsWith("letak=$letak") })
+    $isi = @(Isi-Berkas $s)
+    if ($isi | Where-Object { $_ -like "*ukuran=$ukuran, letak=*" -and $_.EndsWith("letak=$letak") }) { return $true }
+    # Aplikasi 1.2 ke bawah belum punya pintu ini: salin langsung seperti dulu.
+    if ("$(adb -s $s shell dumpsys package id.serambitv.azan)" -match 'BerkasProvider') { return $false }
+    adb -s $s push $berkas "/sdcard/Android/data/id.serambitv.azan/files/$letak" 2>$null | Out-Null
+    return $LASTEXITCODE -eq 0
 }
 # Catatan perubahan di TV disalin ke komputer ini. Tanpa ini, TV yang berganti IP atau dipasang dari folder lain tidak bisa dikembalikan.
 function Ambil-Catatan($s, $Ip) {

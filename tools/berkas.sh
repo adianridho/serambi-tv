@@ -10,7 +10,10 @@ kirim_berkas() { # <berkas> <letak>
   done
   adb -s "$S" push "$1" "$sementara" </dev/null >/dev/null 2>&1
   adb -s "$S" shell "content write --uri '$URI_BERKAS/$uri' < $sementara; rm -f $sementara" </dev/null >/dev/null 2>&1
-  isi_berkas | grep -F "ukuran=$(wc -c < "$1" | tr -d ' '), letak=" | grep -qF "letak=$2"
+  isi_berkas | grep -F "ukuran=$(wc -c < "$1" | tr -d ' '), letak=" | grep -qF "letak=$2" && return 0
+  # Aplikasi 1.2 ke bawah belum punya pintu ini: salin langsung seperti dulu.
+  case "$(adb -s "$S" shell dumpsys package id.serambitv.azan </dev/null 2>/dev/null)" in *BerkasProvider*) return 1 ;; esac
+  adb -s "$S" push "$1" "/sdcard/Android/data/id.serambitv.azan/files/$2" </dev/null >/dev/null 2>&1
 }
 # Catatan perubahan di TV disalin ke komputer ini (TV berganti IP, atau dipasang dari folder lain). Memerlukan $S, $DIR, $IP.
 ambil_catatan() {

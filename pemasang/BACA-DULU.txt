@@ -1,0 +1,63 @@
+SERAMBI TV (versi uji 1.3)
+Azan tepat waktu di TV Anda. Gratis.
+
+
+LANGKAH 1. SIAPKAN TV (cukup sekali)
+  a. Pastikan TV dan komputer memakai Wi-Fi yang sama.
+  b. Di TV, buka Pengaturan, lalu cari menu "Tentang" (About).
+  c. Cari tulisan "Build", lalu tekan OK tujuh kali
+     sampai muncul pesan bahwa Anda sudah menjadi pengembang.
+  d. Kembali ke Pengaturan, buka "Opsi pengembang" (Developer options).
+  e. Nyalakan "USB debugging". Bila ada "Network debugging", nyalakan juga.
+  Letak menu bisa sedikit berbeda di tiap merek TV.
+
+LANGKAH 2. PASANG DARI KOMPUTER
+  a. Ekstrak dulu ZIP ini: klik kanan, lalu pilih Extract All.
+  b. Klik dua kali  Pasang-Serambi-TV.bat
+  c. Ketik 1.
+  d. Bila TV bertanya "Izinkan USB debugging?", pilih "Selalu izinkan", lalu OK.
+  e. Muncul jendela "Rapikan aplikasi bawaan TV".
+     Kalau bingung, klik "Pakai saran kami".
+  f. Tunggu sampai muncul tulisan SELESAI.
+
+LANGKAH 3. ATUR DI TV
+  Pilih kota Anda lewat ajakan di layar TV. Selesai, azan akan berbunyi sendiri
+  selama TV menyala.
+
+  Untuk masjid: buka kartu Serambi TV, pilih "Pindah mode", lalu "Masjid".
+  Tekan OK di layar masjid, pilih "Data masjid", lalu "Isi data masjid dari HP".
+  Setelah itu semuanya diatur dari HP.
+
+
+SETELAH SELESAI
+  Matikan lagi "USB debugging" di TV, supaya komputer lain di Wi-Fi yang sama
+  tidak bisa mengendalikan TV Anda.
+
+INGIN MENGUBAH ATAU MEMBATALKAN?
+  Klik dua kali  Pasang-Serambi-TV.bat , lalu ketik:
+  2  untuk mematikan atau menghidupkan lagi aplikasi bawaan TV
+  3  untuk mengembalikan TV seperti semula
+  Tidak ada aplikasi bawaan yang dihapus. Semuanya bisa dihidupkan lagi.
+  Bila sudah dimatikan, nyalakan dulu "USB debugging" di TV.
+
+TV TIDAK DITEMUKAN?
+  - Periksa lagi: Wi-Fi sama, dan USB debugging menyala.
+  - Matikan lalu nyalakan TV, kemudian coba lagi.
+  - Alamat IP TV bisa dilihat di TV: Pengaturan > Jaringan. Ketik saat diminta.
+
+AZAN TIDAK BERBUNYI?
+  - TV harus menyala. Saat TV mati, azan tidak berbunyi.
+  - Periksa volume TV dan kota yang dipilih.
+
+MASIH BERMASALAH?
+  Laporkan di  github.com/adianridho/serambi-tv/issues
+  Sertakan merek TV dan foto layarnya.
+
+DATA ANDA
+  Aplikasi tidak mengirim data tentang Anda. Setelah memasang, Anda ditanya apakah
+  mau mengirim kabar pemasangan (merek TV dan negara). Boleh menjawab tidak.
+  Sambungan dari HP ke TV tidak dienkripsi, jadi pakai hanya di Wi-Fi sendiri.
+
+
+Untuk yang paham komputer, SHA-256 berkas\serambi-tv.apk:
+  @HASH@

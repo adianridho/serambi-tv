@@ -36,7 +36,7 @@ Tangkapan layar dari TV sungguhan (Xiaomi MiTV-AXSO2, 1920x1080). Tampilan Musli
 - Azan otomatis selama TV hidup, suara per waktu salat dengan azan Subuh tersendiri, pengingat, imsak dan berbuka (MUIS tidak menerbitkan waktu imsak)
 - **Mode Masjid:** hitung mundur azan dan iqomah, layar salat dan Jumat, laporan kas dan QR infak, gambar dan video, ayat dan hadis, jadwal konten per rentang waktu, redup layar yang bebas diatur (jam atau waktu salat, hari, dan tingkat gelapnya), dua tata letak dan tema terang atau gelap; semuanya diatur dari HP lewat panel ber-PIN
 - Remote lewat browser HP, untuk saat remote TV hilang
-- Debloat dengan rencana ditampilkan dulu; aplikasi bawaan hanya dimatikan, tidak dihapus
+- Debloat dengan nama yang mudah dipahami dan saran untuk tiap aplikasi; aplikasi bawaan hanya dimatikan, tidak dihapus (`tools/pilih-aplikasi.ps1` di Windows)
 - **Kembalikan seperti semula** langsung dari TV
 - Ralat jadwal dan versi baru ditarik sendiri oleh TV dari GitHub; aplikasi baru dipasang hanya setelah Anda setuju (TV meminta sekali izin memasang dari Serambi TV)
 - Tampilan bahasa Indonesia, Melayu, dan Inggris
@@ -72,7 +72,7 @@ Aplikasi tidak mengirim apa pun tentang Anda. Pemasang bisa menawarkan memberi t
 
 Debugging membuat komputer yang diizinkan di jaringan yang sama bisa mengendalikan TV. Matikan setelah selesai; remote web berhenti bila dimatikan. Remote web tidak terenkripsi, pakai hanya di jaringan yang Anda percaya.
 
-Diuji di Xiaomi MiTV-AXSO2 (Android 11): tiga mode, azan, iqomah, dan pemasangan dari awal; versi awal juga diuji di Xiaomi MiTV-MOSR4. Merek TV lain belum diuji.
+Diuji di Xiaomi MiTV-AXSO2 (Android 11): tiga mode, azan, iqomah, dan pemasangan dari awal; versi awal juga diuji di Xiaomi MiTV-MOSR4. Di Panasonic 2KTV-2TH (Android 11): pemasangan, pilihan aplikasi, beranda, dan azan uji bersuara. Merek TV lain belum diuji.
 
 ## Kredit dan lisensi
 

@@ -36,7 +36,7 @@ Photos of a real TV (Xiaomi MiTV-AXSO2, 1920x1080). The Muslim and Mosque screen
 - Automatic azan while the TV is on, a sound per prayer with its own Fajr azan, reminders, imsak and iftar (MUIS publishes no imsak time)
 - **Mosque mode:** azan and iqamah countdowns, prayer and Friday screens, cash report and donation QR, pictures and videos, verses and hadith, content schedules, screen dimming on any schedule (clock or prayer times, days, how dark), two layouts and a light or dark theme; all of it is managed from a phone through a PIN-protected panel
 - Phone web remote, for when the TV remote is lost
-- Debloat with the plan shown first; system apps are disabled, never removed
+- Debloat with plain-language names and a recommendation for every app; system apps are disabled, never removed (`tools/pilih-aplikasi.ps1` on Windows)
 - **Restore** everything from the TV itself
 - Schedule corrections and new versions are pulled from GitHub by the TV itself; an app update installs only after you agree (the TV asks once to allow installs from Serambi TV)
 - Screens in Indonesian, Malay and English
@@ -72,7 +72,7 @@ The app sends nothing about you. The installer may ask to tell the author about 
 
 Debugging lets an authorised computer on the same network control the TV. Switch it off when you are done; the web remote stops working if you do. The web remote is not encrypted, so use it only on a network you trust.
 
-Tested on a Xiaomi MiTV-AXSO2 (Android 11): all three modes, the azan, the iqomah countdown and a clean install; an earlier version was also tested on a Xiaomi MiTV-MOSR4. Other TV brands have not been tested.
+Tested on a Xiaomi MiTV-AXSO2 (Android 11): all three modes, the azan, the iqomah countdown and a clean install; an earlier version was also tested on a Xiaomi MiTV-MOSR4. On a Panasonic 2KTV-2TH (Android 11): install, app choices, home screen and a triggered azan with sound. Other TV brands have not been tested.
 
 ## Credits and licence
 

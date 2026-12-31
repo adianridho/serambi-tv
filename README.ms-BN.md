@@ -72,7 +72,7 @@ Aplikasi tidak menghantar apa-apa tentang anda. Pemasang mungkin meminta izin un
 
 Nyahpepijat membolehkan komputer yang dibenarkan pada rangkaian yang sama mengawal TV. Matikan selepas selesai; alat kawalan web berhenti jika dimatikan. Alat kawalan web tidak disulitkan, gunakan hanya pada rangkaian yang dipercayai.
 
-Diuji pada Xiaomi MiTV-AXSO2 (Android 11): ketiga-tiga mod, azan, kiraan detik iqamah dan pemasangan dari awal; versi awal turut diuji pada Xiaomi MiTV-MOSR4. Jenama TV lain belum diuji.
+Diuji pada Xiaomi MiTV-AXSO2 (Android 11): ketiga-tiga mod, azan, kiraan detik iqamah dan pemasangan dari awal; versi awal turut diuji pada Xiaomi MiTV-MOSR4. Pada Panasonic 2KTV-2TH (Android 11): pemasangan, pilihan aplikasi, skrin utama dan azan percubaan dengan bunyi. Jenama TV lain belum diuji.
 
 ## Kredit dan lesen
 
