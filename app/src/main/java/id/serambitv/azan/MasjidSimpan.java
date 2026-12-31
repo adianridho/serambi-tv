@@ -330,6 +330,8 @@ final class MasjidSimpan implements RemoteServer.Masjid {
         return f;
     }
 
+    // Berkas huruf dibaca mentah untuk panel HP.
+    @android.annotation.SuppressLint("ResourceType")
     @Override public byte[] huruf() {
         try (java.io.InputStream in = c.getResources().openRawResource(R.font.outfit)) {
             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
