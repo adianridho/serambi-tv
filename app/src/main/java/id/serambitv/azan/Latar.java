@@ -44,12 +44,12 @@ final class Latar {
 
     /** Folder album pemilik: Android/data/id.serambitv.azan/files/album. */
     static File album(Context c) {
-        return new File(c.getExternalFilesDir(null), "album");
+        return MainActivity.folder(c, "album");
     }
 
     /** Berkas video pilihan itu, atau null bila pilihannya foto atau videonya belum dikirim ke TV. */
     static File video(Context c, String id) {
-        File f = new File(c.getExternalFilesDir(null), "video/" + id + ".webm");
+        File f = new File(MainActivity.folder(c, "video"), id + ".webm");
         return f.isFile() ? f : null;
     }
 }

@@ -34,7 +34,8 @@ public class BerkasProvider extends ContentProvider {
     @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         String letak = tujuan(uri.getPathSegments());
         if (letak == null) throw new FileNotFoundException("tidak diizinkan");
-        File f = new File(getContext().getExternalFilesDir(null), letak);
+        File f = letak.startsWith("adzan/") ? new File(MainActivity.soundRoot(getContext()), letak.substring(6))
+                : new File(getContext().getExternalFilesDir(null), letak);
         // Catatan pemulihan dibaca lagi oleh pemasang dari komputer atau folder lain.
         if (mode.equals("r") && letak.equals(Pulihkan.BERKAS)) return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
         if (!mode.startsWith("w")) throw new FileNotFoundException("tidak diizinkan");
@@ -46,12 +47,16 @@ public class BerkasProvider extends ContentProvider {
     /** Daftar berkas yang sudah ada, agar pemasang bisa memastikan salinannya utuh. */
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String order) {
         MatrixCursor c = new MatrixCursor(new String[] { "ukuran", "letak" });
-        File akar = getContext().getExternalFilesDir(null);
-        for (String folder : new String[] { "", "adzan/", "adzan/subuh/" }) {
-            File[] isi = new File(akar, folder).listFiles(File::isFile);
-            if (isi != null) for (File f : isi) c.addRow(new Object[] { f.length(), folder + f.getName() });
-        }
+        File suara = MainActivity.soundRoot(getContext());
+        tambah(c, getContext().getExternalFilesDir(null), "");
+        tambah(c, suara, "adzan/");
+        tambah(c, new File(suara, "subuh"), "adzan/subuh/");
         return c;
+    }
+
+    private static void tambah(MatrixCursor c, File folder, String awalan) {
+        File[] isi = folder.listFiles(File::isFile);
+        if (isi != null) for (File f : isi) c.addRow(new Object[] { f.length(), awalan + f.getName() });
     }
 
     @Override public String getType(Uri uri) { return null; }

@@ -69,18 +69,29 @@ public class MainActivity extends Activity {
 
     /** Folder harus dibuat aplikasi sendiri: yang dibuat lewat adb tidak bisa dibacanya. */
     static void siapkanFolder(android.content.Context c) {
-        for (File f : new File[] { soundRoot(c), new File(soundRoot(c), "subuh"),
-                new File(c.getExternalFilesDir(null), "album"), new File(c.getExternalFilesDir(null), "video") }) siapkan(f);
+        new File(soundRoot(c), "subuh").mkdirs();
+        folder(c, "album");
+        folder(c, "video");
     }
 
-    /** Folder sisa pemasangan lama bisa bukan milik aplikasi lagi; disingkirkan, lalu dibuat baru. */
-    static void siapkan(File f) {
-        if (f.isDirectory() && !f.canWrite()) f.renameTo(new File(f.getParentFile(), f.getName() + "-lama-" + System.currentTimeMillis()));
-        f.mkdirs();
+    static File folder(android.content.Context c, String nama) {
+        return folder(c.getExternalFilesDir(null), nama);
+    }
+
+    /**
+     * Folder di penyimpanan aplikasi. Sisa pemasangan lama bisa bukan milik aplikasi lagi dan tidak bisa
+     * dipindah maupun dihapus, jadi dipakai nama berikutnya yang bisa ditulisi.
+     */
+    static File folder(File akar, String nama) {
+        for (int i = 1; i <= 5; i++) {
+            File f = new File(akar, i == 1 ? nama : nama + "-" + i);
+            if ((f.isDirectory() || f.mkdirs()) && f.canRead() && f.canWrite()) return f;
+        }
+        return new File(akar, nama);
     }
 
     static File soundRoot(android.content.Context c) {
-        return new File(c.getExternalFilesDir(null), "adzan");
+        return folder(c, "adzan");
     }
 
     private void draw() {
